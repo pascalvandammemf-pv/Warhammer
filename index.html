@@ -356,6 +356,67 @@ select{cursor:pointer}
 .weapons-header{display:grid;grid-template-columns:1fr 70px 55px 75px 90px 60px;gap:3px;font-size:9px;font-weight:700;color:var(--blood);margin-bottom:4px;font-family:'Cinzel',serif;text-transform:uppercase;letter-spacing:0.5px}
 .weapon-row{display:grid;grid-template-columns:1fr 70px 55px 75px 90px 60px 24px;gap:3px;margin-bottom:3px;align-items:center}
 
+/* ═══ ONGLET ARMES (arsenal) ═══ */
+.ars-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ars-tools input[type=text]{flex:2 1 180px;font-size:16px;padding:8px 10px}
+.ars-tools select{flex:1 1 160px;font-size:16px;padding:8px 10px}
+.ars-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}
+.ars-side{position:sticky;top:10px}
+.ars-group{font-family:'Cinzel',serif;font-size:12px;font-weight:700;color:var(--blood);border-bottom:1px solid var(--gold2);padding:10px 2px 4px;margin-bottom:4px}
+.ars-item{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;margin-bottom:3px;background:rgba(255,248,220,0.55);border:1px solid rgba(196,162,68,0.6);font-family:'IM Fell English',Georgia,serif;font-size:16px;color:var(--ink);text-align:left;cursor:pointer}
+.ars-item:hover{background:rgba(154,117,32,0.18)}
+.ars-item:focus-visible{outline:2px solid var(--blood);outline-offset:1px}
+.ars-item.sel{background:var(--blood);border-color:var(--blood);color:var(--parch)}
+.ars-item .ars-dg{font-weight:700;white-space:nowrap;font-size:14px}
+.ars-card{border:2px solid var(--gold);background:rgba(255,248,220,0.75);padding:14px;margin-bottom:8px}
+.ars-card h3{font-family:'Cinzel',serif;font-size:20px;color:var(--blood);line-height:1.2}
+.ars-sub{font-size:14px;color:#5a3508;margin:3px 0 10px}
+.ars-dmg{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px solid var(--gold2);border-bottom:1px solid var(--gold2);padding:8px 0;margin-bottom:8px}
+.ars-dmg strong{font-family:'Cinzel',serif;font-size:24px;color:var(--blood)}
+.ars-dmg span{font-size:14px;color:#3a2008}
+.ars-stats{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}
+.ars-stats th{text-align:left;font-weight:400;color:#5a3508;padding:4px 8px 4px 0;width:42%;vertical-align:top}
+.ars-stats td{padding:4px 0;font-weight:700}
+.ars-stats tr+tr th,.ars-stats tr+tr td{border-top:1px solid rgba(196,162,68,0.4)}
+.ars-q{font-size:15px;line-height:1.45;margin-bottom:7px}
+.ars-q b{color:#3a5a10}
+.ars-q.def b{color:var(--blood2)}
+.ars-note{font-size:14px;line-height:1.45;border-left:3px solid var(--gold);padding:4px 0 4px 10px;margin:8px 0}
+.ars-card .btn{font-size:13px;padding:10px 14px;margin-top:6px}
+.ars-ok{font-size:14px;color:#3a5a10;margin-left:8px}
+.ars-empty{font-size:15px;font-style:italic;color:#5a3508;text-align:center;padding:24px 12px;border:1px dashed var(--gold2)}
+@media(max-width:700px){.ars-layout{grid-template-columns:minmax(0,1fr)}.ars-side{display:none}}
+@media print{.main-view:not(#view-perso),.main-nav,.char-bar{display:none!important}#view-perso{display:block!important}}
+
+/* ═══ NAVIGATION PRINCIPALE + FICHES ═══ */
+.main-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;position:relative}
+.main-tab{flex:1 1 130px;min-height:48px;padding:10px 14px;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--blood);background:rgba(255,248,220,0.55);border:2px solid var(--gold2);cursor:pointer}
+.main-tab:hover{background:rgba(154,117,32,0.2)}
+.main-tab.active{background:var(--blood);border-color:var(--blood);color:var(--parch)}
+.main-tab:focus-visible,.char-chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dom-fam{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--blood);margin:16px 0 8px}
+.dom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.dom-btn{display:grid;grid-template-columns:16px minmax(0,1fr);gap:2px 10px;align-items:center;min-height:64px;padding:10px 12px;text-align:left;background:rgba(255,248,220,0.6);border:1px solid var(--gold2);cursor:pointer;font-family:'IM Fell English',Georgia,serif;color:var(--ink)}
+.dom-btn:hover{background:rgba(154,117,32,0.18)}
+.dom-btn:focus-visible{outline:2px solid var(--blood);outline-offset:1px}
+.dom-btn i{width:16px;height:16px;border:1px solid var(--ink2);transform:rotate(45deg) scale(.75)}
+.dom-btn b{font-size:17px}
+.dom-btn span{grid-column:2;font-size:14px;color:#5a3508}
+.dom-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.dom-head h3{font-family:'Cinzel',serif;font-size:20px;color:var(--blood)}
+.dom-head .btn{font-size:13px;padding:10px 14px}
+.cat-legend{font-size:14px;line-height:1.5;color:#5a3508;margin:10px 0}
+.svc{width:100%;border-collapse:collapse;font-size:15px}
+.svc th,.svc td{padding:6px 8px 6px 0;text-align:left;vertical-align:top;border-top:1px solid rgba(196,162,68,0.4)}
+.svc thead th{border-top:none;color:var(--blood)}
+.svc-wrap{overflow-x:auto}
+.main-view{display:none}.main-view.active{display:block}
+.char-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;position:relative}
+.char-chip{min-height:44px;max-width:100%;padding:8px 14px;font-family:'IM Fell English',Georgia,serif;font-size:16px;color:var(--ink);background:rgba(255,248,220,0.55);border:1px solid var(--gold2);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.char-chip:hover{background:rgba(154,117,32,0.18)}
+.char-chip.active{border:2px solid var(--blood);background:rgba(255,248,220,0.95);color:var(--blood);font-weight:700}
+.char-chip.new{border-style:dashed;color:#5a3508}
+
 /* ═══ IMPRESSION ═══ */
 @media print{
   body{background:white;padding:0}
@@ -376,6 +437,19 @@ select{cursor:pointer}
 <div class="outer-frame">
 <div class="corner-br"></div><div class="corner-bl"></div>
 <div class="parchment">
+
+  <!-- NAVIGATION PRINCIPALE : pour un nouvel onglet, ajouter un bouton ici et un bloc .main-view plus bas -->
+  <div class="main-nav no-print">
+    <button type="button" class="main-tab active" data-view="perso" aria-pressed="true" onclick="showMain('perso')">Personnages</button>
+    <button type="button" class="main-tab" data-view="armes" aria-pressed="false" onclick="showMain('armes')">Armes</button>
+    <button type="button" class="main-tab" data-view="armures" aria-pressed="false" onclick="showMain('armures')">Armures</button>
+    <button type="button" class="main-tab" data-view="equip" aria-pressed="false" onclick="showMain('equip')">Équipement</button>
+    <button type="button" class="main-tab" data-view="sorts" aria-pressed="false" onclick="showMain('sorts')">Sorts</button>
+  </div>
+
+  <!-- ═══ VUE PERSONNAGES ═══ -->
+  <div id="view-perso" class="main-view active">
+  <div class="char-bar no-print" id="char_bar"></div>
 
   <div class="title-bar">
     <div class="wh-logo">✦ Warhammer Fantasy Roleplay ✦</div>
@@ -404,6 +478,7 @@ select{cursor:pointer}
     <input type="file" id="import_json" accept=".json" style="display:none" onchange="importJSON(event)">
     <button class="btn btn-sm btn-print" onclick="printSheet()">🖨 Imprimer</button>
     <button class="btn btn-sm btn-danger" onclick="confirmReset()">🗑 Réinitialiser</button>
+    <button class="btn btn-sm btn-danger" onclick="deleteChar()">✕ Supprimer la fiche</button>
   </div>
 
   <div class="tabs no-print">
@@ -784,6 +859,74 @@ select{cursor:pointer}
     </div>
   </div>
 
+  </div><!-- /view-perso -->
+
+  <!-- ARMES (arsenal du livre de base) -->
+  <div id="view-armes" class="main-view no-print">
+    <div class="section">
+      <div class="section-title">Armes du livre de base</div>
+      <div class="ars-tools">
+        <input type="text" id="ars_search" placeholder="Chercher une arme ou un atout" aria-label="Chercher une arme ou un atout" oninput="arsRenderList()">
+        <select id="ars_group" aria-label="Groupe d'armes" onchange="arsRenderList()"></select>
+      </div>
+      <div class="ars-layout">
+        <div id="ars_list"></div>
+        <div class="ars-side" id="ars_side"><div class="ars-empty">Choisis une arme dans la liste pour voir sa fiche.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARMURES DU LIVRE DE BASE -->
+  <div id="view-armures" class="main-view no-print">
+    <div class="section">
+      <div class="section-title">Armures du livre de base</div>
+      <div class="ars-tools">
+        <input type="text" id="armures_search" placeholder="Chercher une armure ou un atout" aria-label="Chercher une armure ou un atout">
+        <select id="armures_group" aria-label="Type d'armure"></select>
+      </div>
+      <div id="armures_head"></div>
+      <div class="ars-layout">
+        <div id="armures_list"></div>
+        <div class="ars-side" id="armures_side"></div>
+      </div>
+      <div id="armures_foot"></div>
+    </div>
+  </div>
+
+  <!-- ÉQUIPEMENT DU LIVRE DE BASE -->
+  <div id="view-equip" class="main-view no-print">
+    <div class="section">
+      <div class="section-title">Équipement du livre de base</div>
+      <div class="ars-tools">
+        <input type="text" id="equip_search" placeholder="Chercher un objet ou un effet" aria-label="Chercher un objet ou un effet">
+        <select id="equip_group" aria-label="Catégorie d'équipement"></select>
+      </div>
+      <div id="equip_head"></div>
+      <div class="ars-layout">
+        <div id="equip_list"></div>
+        <div class="ars-side" id="equip_side"></div>
+      </div>
+      <div id="equip_foot"></div>
+    </div>
+  </div>
+
+  <!-- SORTS DU LIVRE DE BASE -->
+  <div id="view-sorts" class="main-view no-print">
+    <div class="section">
+      <div class="section-title">Sorts du livre de base</div>
+      <div class="ars-tools">
+        <input type="text" id="sorts_search" placeholder="Chercher un sort ou un effet dans tous les domaines" aria-label="Chercher un sort ou un effet dans tous les domaines">
+        
+      </div>
+      <div id="sorts_head"></div>
+      <div class="ars-layout">
+        <div id="sorts_list"></div>
+        <div class="ars-side" id="sorts_side"></div>
+      </div>
+      <div id="sorts_foot"></div>
+    </div>
+  </div>
+
 </div></div></div></div>
 
 <script>
@@ -805,7 +948,6 @@ function printSheet(){
   // Restaurer l'affichage après impression
   setTimeout(()=>{
     document.querySelectorAll('.panel').forEach(p=>p.style.display='');
-    document.querySelectorAll('.panel.active').forEach(p=>p.style.display='block');
   },500);
 }
 
@@ -831,6 +973,7 @@ function handleXLSX(file){
         }
         rows.push(row);
       }
+      if(!charForImport())return;
       parseWFRP(rows);
     }catch(err){showResult('❌ Erreur: '+err.message,false);}
   };
@@ -1023,11 +1166,92 @@ function markUnsaved(){
   clearTimeout(saveTimer);saveTimer=setTimeout(saveAll,2000);
 }
 function saveAll(){
-  localStorage.setItem('wfrp_char',JSON.stringify(gatherData()));
+  clearTimeout(saveTimer);
+  try{localStorage.setItem(roster.active,JSON.stringify(gatherData()));saveRoster();}
+  catch(e){
+    document.getElementById('save_status').textContent='⚠ Sauvegarde impossible : mémoire du navigateur pleine ou bloquée. Exporte ta fiche en JSON.';
+    document.getElementById('save_status').className='save-status unsaved';
+    return false;
+  }
   document.getElementById('save_status').textContent='✔ Sauvegardé automatiquement';
   document.getElementById('save_status').className='save-status saved';
+  renderCharBar();
+  return true;
 }
-function loadAll(){const raw=localStorage.getItem('wfrp_char');if(!raw)return;try{applyData(JSON.parse(raw));}catch(e){}}
+// ── FICHES MULTIPLES ──
+// Chaque fiche a sa propre clé ; l'ancienne fiche unique garde la clé 'wfrp_char'.
+let roster={active:'wfrp_char',list:[{id:'wfrp_char',nom:''}]};
+function saveRoster(){
+  const c=roster.list.find(x=>x.id===roster.active);
+  if(c)c.nom=document.getElementById('f_nom').value.trim();
+  localStorage.setItem('wfrp_roster',JSON.stringify(roster));
+}
+function charNom(){return document.getElementById('f_nom').value.trim()||'Personnage sans nom';}
+function blankData(){
+  const d={};
+  [...SF,...CF].forEach(id=>{const el=document.getElementById(id);if(el)d[id]=el.defaultValue;});
+  return Object.assign(d,{bSA:baseSkills.map(()=>0),advS:[],tal:[],wep:[],arm:[],pos:[],xpC:0,xpT:0,xpS:0,xpL:[],wounds:[],portraitImageB64:'',portraitSVG:'',portraitDesc:'',portraitPrompt:''});
+}
+function charIsBlank(){const b=blankData(),g=gatherData();return Object.keys(b).every(k=>JSON.stringify(b[k])===JSON.stringify(g[k]));}
+// Vide tout ce que applyData ne remet pas à zéro, puis charge la fiche
+function loadChar(d){
+  document.getElementById('wounds').innerHTML='';
+  removePortrait();
+  portraitData=null;
+  document.getElementById('saved_portrait_svg').innerHTML='';
+  document.getElementById('saved_portrait_desc').textContent='';
+  document.getElementById('portrait_saved_section').style.display='none';
+  document.getElementById('portrait_prompt').value='';
+  document.getElementById('portrait_frame').innerHTML='<div style="color:#8b6914;font-style:italic;font-size:11px;font-family:Cinzel,serif;text-align:center">Votre portrait<br>apparaîtra ici</div>';
+  document.getElementById('portrait_save_btn').style.display='none';
+  document.getElementById('portrait_desc').style.display='none';
+  applyData(Object.assign(blankData(),d||{}));
+  clearTimeout(saveTimer);
+  document.getElementById('save_status').textContent='✔ Données sauvegardées';
+  document.getElementById('save_status').className='save-status saved';
+}
+function readChar(id){try{return JSON.parse(localStorage.getItem(id))||null;}catch(e){return null;}}
+function selectChar(id){
+  if(id===roster.active)return;
+  if(!saveAll()&&!confirm("La fiche actuelle n'a pas pu être sauvegardée. Changer de fiche quand même et perdre les derniers changements ?"))return;
+  roster.active=id;loadChar(readChar(id));saveAll();
+}
+function newChar(){
+  if(!saveAll()){alert("La fiche actuelle n'a pas pu être sauvegardée : exporte-la en JSON avant d'en créer une autre.");return false;}
+  const id='wfrp_char_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  roster.list.push({id,nom:''});roster.active=id;loadChar(null);saveAll();return true;
+}
+function deleteChar(){
+  if(!confirm('Supprimer définitivement la fiche de '+charNom()+' ?'))return;
+  clearTimeout(saveTimer);
+  const i=roster.list.findIndex(c=>c.id===roster.active);
+  localStorage.removeItem(roster.active);roster.list.splice(i,1);
+  if(!roster.list.length)roster.list.push({id:'wfrp_char',nom:''});
+  roster.active=roster.list[Math.min(i,roster.list.length-1)].id;
+  loadChar(readChar(roster.active));saveAll();
+}
+function renderCharBar(){
+  const bar=document.getElementById('char_bar');bar.textContent='';
+  roster.list.forEach(c=>{
+    const on=c.id===roster.active,b=document.createElement('button');
+    b.type='button';b.className='char-chip'+(on?' active':'');b.setAttribute('aria-pressed',on);
+    b.textContent=on?charNom():(c.nom||'Personnage sans nom');
+    b.onclick=()=>selectChar(c.id);bar.appendChild(b);
+  });
+  const n=document.createElement('button');
+  n.type='button';n.className='char-chip new';n.textContent='+ Nouveau personnage';
+  n.onclick=()=>{if(newChar())document.getElementById('f_nom').focus();};bar.appendChild(n);
+}
+// Un import ne remplace jamais une fiche déjà remplie
+function charForImport(){return charIsBlank()||newChar();}
+function loadAll(){
+  try{const l=JSON.parse(localStorage.getItem('wfrp_roster'));if(l&&Array.isArray(l.list)&&l.list.length)roster=l;}catch(e){}
+  if(!roster.list.some(c=>c.id===roster.active))roster.active=roster.list[0].id;
+  loadChar(readChar(roster.active));
+  document.getElementById('f_nom').addEventListener('input',renderCharBar);
+  window.addEventListener('pagehide',()=>{if(document.getElementById('save_status').classList.contains('unsaved'))saveAll();});
+  renderCharBar();
+}
 
 const SF=['f_nom','f_race','f_carriere','f_classe','f_niv_carriere','f_statut','f_age','f_taille','f_echelon','f_cheveux','f_yeux','f_schema','f_resilience','f_motivation','f_destin','f_chance','f_amb_ct','f_amb_lt','f_grp_ct','f_grp_lt','f_or','f_argent','f_cuivre','f_marche','f_course','f_charge','f_corruption','f_corr_type','f_psycho','bf','be','bfm'];
 const CF=['cc_i','ct_i','f_i','e_i','i_i','ag_i','dex_i','int_i','fm_i','soc_i','cc_a','ct_a','f_a','e_a','i_a','ag_a','dex_a','int_a','fm_a','soc_a'];
@@ -1068,10 +1292,10 @@ function exportJSON(){
 function importJSON(e){
   const file=e.target.files[0];if(!file)return;
   const r=new FileReader();
-  r.onload=ev=>{try{applyData(JSON.parse(ev.target.result));saveAll();showResult('✔ JSON importé !',true);}catch(err){showResult('Fichier JSON invalide',false);}};
+  r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(!d||typeof d!=='object'||d.cc_i===undefined)throw 0;if(!charForImport())return;loadChar(d);saveAll();showResult('✔ JSON importé !',true);}catch(err){showResult('Fichier JSON invalide',false);}};
   r.readAsText(file);e.target.value='';
 }
-function confirmReset(){if(confirm('Réinitialiser toute la fiche ?')){localStorage.removeItem('wfrp_char');location.reload();}}
+function confirmReset(){if(confirm('Remettre à zéro la fiche de '+charNom()+' ?')){loadChar(null);saveAll();}}
 
 // ── CARACTÉRISTIQUES ──
 const cN=['cc','ct','f','e','i','ag','dex','int','fm','soc'];
@@ -1150,11 +1374,11 @@ function renderWeapons(){
   document.getElementById('weapons_list').innerHTML=weapons.length?weapons.map((w,i)=>`
     <div class="weapon-row">
       <input type="text" value="${w.name}" oninput="weapons[${i}].name=this.value;markUnsaved()" style="font-size:10px">
-      <input type="text" value="${w.groupe||''}" style="font-size:10px;text-align:center">
-      <input type="text" value="${w.enc||'0'}" style="font-size:10px;text-align:center">
-      <input type="text" value="${w.portee||'—'}" style="font-size:10px;text-align:center">
-      <input type="text" value="${w.atout||'—'}" style="font-size:10px">
-      <input type="text" value="${w.degats||'—'}" style="font-size:10px;text-align:center">
+      <input type="text" value="${w.groupe||''}" oninput="weapons[${i}].groupe=this.value;markUnsaved()" style="font-size:10px;text-align:center">
+      <input type="text" value="${w.enc||'0'}" oninput="weapons[${i}].enc=this.value;markUnsaved()" style="font-size:10px;text-align:center">
+      <input type="text" value="${w.portee||'—'}" oninput="weapons[${i}].portee=this.value;markUnsaved()" style="font-size:10px;text-align:center">
+      <input type="text" value="${w.atout||'—'}" oninput="weapons[${i}].atout=this.value;markUnsaved()" style="font-size:10px">
+      <input type="text" value="${w.degats||'—'}" oninput="weapons[${i}].degats=this.value;markUnsaved()" style="font-size:10px;text-align:center">
       <button class="del-btn no-print" onclick="weapons.splice(${i},1);renderWeapons();markUnsaved()">×</button>
     </div>`).join(''):'<div style="font-size:10px;color:#8b6914;text-align:center;padding:8px">Aucune arme</div>';
 }
@@ -1164,11 +1388,11 @@ let armors=[];
 function renderArmors(){
   document.getElementById('armor_list').innerHTML=armors.length?armors.map((a,i)=>`
     <div style="display:grid;grid-template-columns:1fr 80px 55px 75px 80px 24px;gap:3px;margin-bottom:3px;align-items:center">
-      <input type="text" value="${a.name}" style="font-size:10px">
-      <input type="text" value="${a.loc||''}" style="font-size:10px;text-align:center">
-      <input type="text" value="${a.enc||'0'}" style="font-size:10px;text-align:center">
-      <input type="text" value="${a.pa||'0'}" style="font-size:10px;text-align:center">
-      <input type="text" value="${a.atout||''}" style="font-size:10px">
+      <input type="text" value="${a.name}" oninput="armors[${i}].name=this.value;markUnsaved()" style="font-size:10px">
+      <input type="text" value="${a.loc||''}" oninput="armors[${i}].loc=this.value;markUnsaved()" style="font-size:10px;text-align:center">
+      <input type="text" value="${a.enc||'0'}" oninput="armors[${i}].enc=this.value;markUnsaved()" style="font-size:10px;text-align:center">
+      <input type="text" value="${a.pa||'0'}" oninput="armors[${i}].pa=this.value;markUnsaved()" style="font-size:10px;text-align:center">
+      <input type="text" value="${a.atout||''}" oninput="armors[${i}].atout=this.value;markUnsaved()" style="font-size:10px">
       <button class="del-btn no-print" onclick="armors.splice(${i},1);renderArmors();markUnsaved()">×</button>
     </div>`).join(''):'<div style="font-size:10px;color:#8b6914;text-align:center;padding:8px">Aucune armure</div>';
 }
@@ -1262,6 +1486,12 @@ function updateSim(){
 function renderCostTable(){
   document.getElementById('cost_table_body').innerHTML=CB.map(b=>`<tr><td>${b.min===71?'71 et +':b.min+' à '+b.max}</td><td>${b.c}</td><td>${b.s}</td></tr>`).join('');
 }
+function showMain(v){
+  document.querySelectorAll('.main-view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));
+  document.querySelectorAll('.main-tab').forEach(b=>{const on=b.dataset.view===v;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);});
+  if(v==='armes')arsRefresh();
+  if(CATS[v])CATS[v].show();
+}
 function showTab(name,el){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
@@ -1275,10 +1505,21 @@ function handlePortraitFile(file){
   if(!file||!file.type.startsWith('image/'))return;
   const reader=new FileReader();
   reader.onload=e=>{
-    setPortraitImage(e.target.result);
-    markUnsaved();
+    shrinkImage(e.target.result,u=>{setPortraitImage(u);markUnsaved();});
   };
   reader.readAsDataURL(file);
+}
+
+function shrinkImage(url,cb){
+  const im=new Image();
+  im.onload=()=>{
+    const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+    const x=c.getContext('2d');x.fillStyle='#f0deb0';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    const o=c.toDataURL('image/jpeg',0.85);cb(o.length<url.length?o:url);
+  };
+  im.onerror=()=>cb(url);
+  im.src=url;
 }
 
 function setPortraitImage(dataUrl){
@@ -1296,7 +1537,7 @@ function removePortrait(){
   const ph=document.getElementById('portrait_placeholder');
   if(!img||!ph)return;
   img.src='';img.style.display='none';
-  ph.style.display='flex';
+  ph.style.display='block';
   document.getElementById('portrait_drop').style.border='2px dashed var(--gold2)';
   document.getElementById('portrait_upload').value='';
   markUnsaved();
@@ -1317,7 +1558,6 @@ applyData=function(d){
 };
 
 calcCarac();renderSkills();renderTalents();renderWeapons();renderArmors();renderPossessions();renderWounds();renderCostTable();updateXPDisplay();updateSim();
-loadAll();
 
 // ── PORTRAIT GENERATOR ──
 let portraitData=null;
@@ -1635,6 +1875,749 @@ applyData=function(d){
   if(d.portraitDesc&&document.getElementById('saved_portrait_desc'))document.getElementById('saved_portrait_desc').textContent=d.portraitDesc;
   if(d.portraitPrompt&&document.getElementById('portrait_prompt'))document.getElementById('portrait_prompt').value=d.portraitPrompt;
 };
+
+// ── ONGLET ARMES (arsenal) ──
+// Atouts et défauts : [type, effet résumé]. "N" = indice propre à l'arme.
+const ARS_Q={
+  'Assommante':['a',"Si tu touches à la tête, fais un Test opposé de Force contre la Résistance de la cible. Si tu gagnes, elle gagne un État Sonné."],
+  'À Enroulement':['a',"Difficile à parer : l'adversaire qui tente de parer subit –1 DR."],
+  'Défensive':['a',"+1 DR à tes Tests de Corps à corps quand tu t'opposes à une attaque."],
+  'Dévastatrice':['a',"Pour les Dégâts, prends le meilleur résultat entre ton DR et le dé des unités du jet d'attaque."],
+  'Empaleuse':['a',"Coup critique sur les doubles réussis et aussi sur les multiples de 10 réussis (10, 20, 30…). À distance, le projectile reste logé dans la cible : tant qu'il n'est pas retiré, elle ne peut pas guérir 1 de ses Blessures."],
+  'Explosion':['a',"Toutes les personnes à N mètres ou moins du point d'impact subissent les Dégâts (avec le DR) et les États de l'arme."],
+  'Immobilisante':['a',"Une cible touchée subit un État Empêtré, avec ta Force comme valeur à vaincre. Tant qu'elle est prise, tu ne peux pas frapper avec cette arme."],
+  'Percutante':['a',"Ajoute le dé des unités du jet d'attaque aux Dégâts."],
+  'Perturbante':['a',"Au lieu de blesser, tu peux faire reculer l'adversaire de 1 mètre par DR d'écart."],
+  'Piège-lame':['a',"Sur un critique en défense contre une arme à lame, tu peux la coincer : Test opposé de Force, en ajoutant ton DR de parade. Si tu gagnes, l'adversaire lâche son arme ; avec +6 DR ou plus, elle se brise."],
+  'Pistolet':['a',"Utilisable pour tirer en plein corps à corps."],
+  'Pointue':['a',"+1 DR à toute attaque réussie avec cette arme."],
+  'Poudre noire':['a',"La cible d'un tir, même raté, doit réussir un Test de Calme Accessible (+20) ou subir un État Brisé."],
+  'Précise':['a',"+10 à tous les Tests faits avec cette arme."],
+  'Protectrice':['a',"Quand tu pares avec, gagne N Points d'Armure sur toutes les localisations. À partir de 2, tu peux aussi parer les projectiles que tu vois venir."],
+  'Rapide':['a',"Tu peux frapper quand tu veux, hors de l'ordre d'Initiative. Un adversaire sans arme Rapide subit –10 s'il se défend au Corps à corps."],
+  'Répétition':['a',"Contient N tirs et se réarme seule entre deux tirs. Une fois vide, il faut la recharger complètement."],
+  'Taille':['a',"Chaque touche abîme aussi l'armure ou le bouclier frappé : –1 Point d'Armure."],
+  'Dangereuse':['d',"Tout Test raté avec un 9 sur l'un des deux dés est une Maladresse."],
+  'Épuisante':['d',"Percutante et Dévastatrice ne s'appliquent que le tour où tu charges."],
+  'Imprécise':['d',"–1 DR quand tu attaques avec."],
+  'Inoffensive':['d',"Les Points d'Armure de la cible comptent double, et une touche n'inflige plus automatiquement 1 Blessure minimum."],
+  'Lente':['d',"Tu frappes en dernier dans le Round, et l'adversaire gagne +1 DR pour se défendre."],
+  'Recharge':['d',"Recharger demande un Test étendu de Projectiles totalisant N DR. Si tu es interrompu, tu recommences."]
+};
+const ARS_G={
+  base:['Base','Corps à corps (Base)'],cav:['Cavalerie','Corps à corps (Cavalerie)'],esc:['Escrime','Corps à corps (Escrime)'],
+  bag:['Bagarre','Corps à corps (Bagarre)'],fle:['Fléau','Corps à corps (Fléau)'],par:['Parade','Corps à corps (Parade)'],
+  has:["Armes d'hast","Corps à corps (Arme d'hast)"],dmx:['Deux-mains','Corps à corps (Deux-mains)'],
+  pou:['Poudre noire','Projectiles (Poudre noire)'],arc:['Arc','Projectiles (Arc)'],arb:['Arbalète','Projectiles (Arbalète)'],
+  ing:['Ingénierie','Projectiles (Ingénierie)'],ent:['Entraves','Projectiles (Entraves)'],exp:['Explosifs','Projectiles (Explosifs)'],
+  fro:['Fronde','Projectiles (Fronde)'],lan:['Lancer','Projectiles (Lancer)']
+};
+const ARS_GN={
+  cav:"Prévue pour le combat monté. À pied, une arme de cavalerie à deux mains compte comme une arme du groupe Deux-mains ; celles à une main ne s'utilisent normalement pas.",
+  fle:"Sans la compétence Fléau, l'arme devient Dangereuse et perd ses atouts.",
+  par:"Avec Corps à corps (Parade), tu pares sans la pénalité de –20 de la main secondaire. Ça marche avec toute arme à une main Défensive.",
+  arb:"Sans la spécialisation, tu peux tirer avec ta Capacité de Tir, mais l'arme perd ses atouts et garde ses défauts.",
+  ing:"Utilisable avec Projectiles (Poudre noire), mais l'arme perd alors ses atouts et garde ses défauts.",
+  pou:"Utilisable aussi avec Projectiles (Ingénierie), sans pénalité."
+};
+ARS_GN.lan=ARS_GN.arb;ARS_GN.exp=ARS_GN.pou;
+const ARS_ALL={'Très courte':'moins de 30 cm','Courte':"jusqu'à 60 cm",'Moyenne':"jusqu'à 90 cm",'Longue':"jusqu'à 1,80 m",'Très longue':"jusqu'à 3 m, engage à 4 m",'Considérable':'plus de 3 m, engage à 6 m'};
+// Munitions : [nom, prix, disponibilité, effet]
+const ARS_BALLE=[['Balle et Poudre (12)','3/3','Commune','Dégâts +1, Empaleuse, Perforante']];
+const ARS_AMMO={
+  arb:[['Carreau (12)','5/–','Commune','Empaleuse']],
+  arc:[['Flèche (12)','5/–','Commune','Empaleuse'],['Flèche elfe','6/–','Exotique','Portée +50, Dégâts +1, Précise, Empaleuse, Perforante']],
+  fro:[['Balle de plomb (12)','4 sc','Commune','Portée –10, Dégâts +1, Assommante'],['Projectile de pierre (12)','2 sc','Commune','Assommante']],
+  pou:ARS_BALLE,ing:ARS_BALLE,
+  tromblon:[['Petites munitions et Poudre','3/3','Commune','Explosion 1'],['Munitions improvisées et Poudre','3 sc','Commune','Portée divisée par 2']]
+};
+function arsAmmoHTML(w){
+  const l=ARS_AMMO[w.vo==='Blunderbuss'?'tromblon':w.g];if(!l)return '';
+  return '<div class="ars-q"><b>Munitions</b></div><table class="ars-stats"><tbody>'+l.map(a=>`<tr><th>${a[0]}<br>${a[1]}, ${a[2].toLowerCase()}</th><td>${a[3]}</td></tr>`).join('')+'</tbody></table>';
+}
+function arsBrackets(w,bf){
+  if(arsMelee(w)||w.g==='ent')return '';
+  const m=w.port.match(/^BF(?:×(\d))?$/),p=m?bf*(m[1]||1):parseInt(w.port);
+  if(!p)return '';
+  const f=n=>String(Math.round(n*10)/10).replace('.',',');
+  return `<tr><th>Bout portant / courte / longue / extrême</th><td>${f(p/10)} / ${f(p/2)} / ${p*2} / ${p*3} mètres</td></tr>`;
+}
+const ARS_MELEE=['base','cav','esc','bag','fle','par','has','dmx'];
+// [groupe, nom, nom VO, mains, prix, enc, disponibilité, allonge ou portée, dégâts, atouts/défauts, note]
+const ARS_W=[
+  ['base','Arme simple','Hand Weapon',1,'1 CO','1','Commune','Moyenne','BF+4','',"Épée, hache, marteau, masse, lance courte… : même profil pour toutes."],
+  ['base','Arme improvisée','Improvised Weapon',1,'—','Variable','—','Variable','BF+1','Inoffensive',"Tout ce qui te tombe sous la main : chope, tabouret, pied de table…"],
+  ['base','Dague','Dagger',1,'16/–','0','Commune','Très courte','BF+2',''],
+  ['base','Couteau','Knife',1,'8/–','0','Commune','Très courte','BF+1','Inoffensive'],
+  ['base','Bouclier (Targe)','Shield (Buckler)',1,'18/2','0','Commune','Personnelle','BF+1','Protectrice 1,Défensive,Inoffensive'],
+  ['base','Bouclier','Shield',1,'2 CO','1','Commune','Très courte','BF+2','Protectrice 2,Défensive,Inoffensive'],
+  ['base','Bouclier (Grand)','Shield (Large)',1,'3 CO','3','Commune','Très courte','BF+3','Protectrice 3,Défensive,Inoffensive'],
+  ['cav','Marteau à bec-de-corbin','Cavalry Hammer',2,'3 CO','3','Limitée','Longue','BF+5','Assommante'],
+  ['cav','Lance de cavalerie','Lance',1,'1 CO','3','Rare','Très longue','BF+6','Percutante,Empaleuse',"Si tu n'as pas chargé pendant le Round, elle compte comme une arme improvisée (BF+1, Inoffensive)."],
+  ['esc','Fleuret','Foil',1,'5 CO','1','Limitée','Moyenne','BF+3','Rapide,Empaleuse,Pointue,Inoffensive'],
+  ['esc','Rapière','Rapier',1,'5 CO','1','Limitée','Longue','BF+4','Rapide,Empaleuse'],
+  ['bag','Mains nues','Unarmed',1,'—','0','—','Personnelle','BF+0','Inoffensive'],
+  ['bag','Coup-de-poing','Knuckledusters',1,'2/6','0','Commune','Personnelle','BF+2',''],
+  ['fle','Fléau à grain','Grain Flail',1,'10/–','1','Commune','Moyenne','BF+3','Perturbante,À Enroulement,Imprécise'],
+  ['fle','Fléau','Flail',1,'2 CO','1','Limitée','Moyenne','BF+5','Perturbante,À Enroulement'],
+  ['fle',"Fléau d'armes",'Military Flail',2,'3 CO','2','Rare','Longue','BF+6','Perturbante,Percutante,À Enroulement,Épuisante'],
+  ['par','Main gauche','Main Gauche',1,'1 CO','0','Rare','Très courte','BF+2','Défensive'],
+  ['par','Brise-épée','Swordbreaker',1,'1 CO 2/6','1','Limitée','Courte','BF+3','Défensive,Piège-lame'],
+  ['has','Hallebarde','Halberd',2,'2 CO','3','Commune','Longue','BF+4','Défensive,Taille,Empaleuse'],
+  ['has','Lance','Spear',2,'15/–','2','Commune','Très longue','BF+4','Empaleuse'],
+  ['has','Pique','Pike',2,'18/–','4','Rare','Considérable','BF+4','Empaleuse'],
+  ['has','Bâton de combat','Quarter Staff',2,'3/–','2','Commune','Longue','BF+4','Défensive,Assommante'],
+  ['dmx','Épée bâtarde','Bastard Sword',2,'8 CO','3','Limitée','Longue','BF+5','Dévastatrice,Défensive'],
+  ['dmx','Grande hache','Great Axe',2,'4 CO','3','Limitée','Longue','BF+6','Taille,Percutante,Épuisante'],
+  ['dmx','Pioche','Pick',2,'9/–','3','Commune','Moyenne','BF+5','Dévastatrice,Empaleuse,Lente'],
+  ['dmx','Marteau de guerre','Warhammer',2,'3 CO','3','Commune','Moyenne','BF+6','Dévastatrice,Assommante,Lente'],
+  ['dmx','Zweihänder','Zweihänder',2,'10 CO','3','Limitée','Longue','BF+5','Dévastatrice,Taille'],
+  ['pou','Tromblon','Blunderbuss',2,'2 CO','1','Limitée','20','+8','Explosion 3,Dangereuse,Recharge 2'],
+  ['pou',"Long fusil d'Hochland",'Hochland Long Rifle',2,'100 CO','3','Exotique','100','+9','Précise,Pointue,Recharge 4'],
+  ['pou','Arquebuse','Handgun',2,'4 CO','2','Limitée','50','+9','Dangereuse,Recharge 3'],
+  ['pou','Pistolet','Pistol',1,'8 CO','0','Rare','20','+8','Pistolet,Recharge 1'],
+  ['arc','Arc elfique','Elf Bow',2,'10 CO','2','Exotique','150','BF+4','Dévastatrice,Pointue'],
+  ['arc','Arc long','Longbow',2,'5 CO','3','Limitée','100','BF+4','Dévastatrice'],
+  ['arc','Arc','Bow',2,'4 CO','2','Commune','50','BF+3',''],
+  ['arc','Arc court','Shortbow',2,'3 CO','1','Commune','20','BF+2',''],
+  ['arb','Arbalète de poing','Crossbow Pistol',1,'6 CO','0','Limitée','10','+7','Pistolet'],
+  ['arb','Arbalète lourde','Heavy Crossbow',2,'7 CO','3','Rare','100','+9','Dévastatrice,Recharge 2'],
+  ['arb','Arbalète','Crossbow',2,'5 CO','2','Commune','60','+9','Recharge 1'],
+  ['ing','Arquebuse à répétition','Repeater Handgun',2,'10 CO','3','Rare','30','+9','Répétition 4,Dangereuse,Recharge 5'],
+  ['ing','Pistolet à répétition','Repeater Pistol',1,'15 CO','1','Rare','10','+8','Pistolet,Répétition 4,Dangereuse,Recharge 4'],
+  ['ent','Lasso','Lasso',1,'6/–','0','Commune','BF×2','—','Immobilisante'],
+  ['ent','Fouet','Whip',1,'5/–','0','Commune','6','BF+2','Immobilisante'],
+  ['exp','Bombe','Bomb',1,'3 CO','0','Rare','BF','+12','Explosion 5,Percutante,Dangereuse'],
+  ['exp','Bombe incendiaire','Incendiary',1,'1 CO','0','Limitée','BF','Spécial','Explosion 4,Dangereuse',"Pas de Dégâts directs : chaque cible touchée gagne autant d'États Enflammé que ton DR."],
+  ['fro','Fronde','Sling',1,'1/–','0','Commune','60','+6',''],
+  ['fro','Fustibale','Staff Sling',2,'4/–','2','Limitée','100','+7',''],
+  ['lan','Bolas','Bolas',1,'10/–','0','Rare','BF×3','BF+0','Immobilisante'],
+  ['lan','Fléchette','Dart',1,'2/–','0','Limitée','BF×2','BF+1','Empaleuse'],
+  ['lan','Javelot','Javelin',1,'10/6','1','Limitée','BF×3','BF+3','Empaleuse'],
+  ['lan','Rocher','Rock',1,'—','0','Commune','BF×3','BF+0',''],
+  ['lan','Hache de lancer','Throwing Axe',1,'1 CO','1','Commune','BF×2','BF+3','Taille'],
+  ['lan','Couteau de lancer','Throwing Knife',1,'18/–','0','Commune','BF×2','BF+2','']
+].map(a=>({g:a[0],nom:a[1],vo:a[2],mains:a[3],prix:a[4],enc:a[5],dispo:a[6],port:a[7],deg:a[8],q:a[9]?a[9].split(','):[],note:a[10]||''}));
+let arsSel=-1;
+const arsNarrow=window.matchMedia('(max-width:700px)');
+function arsNorm(t){return t.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'");}
+function arsEsc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function arsBF(){return parseInt(document.getElementById('f_b').value)||0;}
+function arsMelee(w){return ARS_MELEE.includes(w.g);}
+function arsPrix(p){
+  const m=p.match(/^(?:(\d+) CO ?)?(?:(\d+)\/(\d+|–))?$/);
+  if(p==='—'||!m)return '—';
+  const r=[],pl=(n,a,b)=>r.push(n+' '+(n==='1'?a:b));
+  if(m[1])pl(m[1],"couronne d'or","couronnes d'or");
+  if(m[2])pl(m[2],"pistole d'argent","pistoles d'argent");
+  if(m[3]&&m[3]!=='–')pl(m[3],'sou de cuivre','sous de cuivre');
+  return r.join(', ');
+}
+function arsPortee(w,bf){
+  if(arsMelee(w))return w.port+(ARS_ALL[w.port]?` (${ARS_ALL[w.port]})`:'');
+  const m=w.port.match(/^BF(?:×(\d))?$/);
+  if(!m)return w.port+' mètres';
+  return w.port+(bf?' = '+bf*(m[1]||1)+' mètres':' mètres');
+}
+function arsQHTML(q){
+  const m=q.match(/^(.*?)(?: (\d+))?$/),d=ARS_Q[m[1]];
+  return `<div class="ars-q${d[0]==='d'?' def':''}"><b>${q}</b> : ${d[1].replace(/\bN\b/g,m[2]||'N')}</div>`;
+}
+function arsCardHTML(i){
+  const w=ARS_W[i],bf=arsBF(),melee=arsMelee(w),m=w.deg.match(/^BF\+(\d+)$/);
+  let calc='';
+  if(m)calc=bf?`soit <b>${bf+parseInt(m[1])}</b> pour ${arsEsc(charNom())} (Bonus de Force ${bf}), plus le DR`:'plus le DR (BF = Bonus de Force)';
+  else if(/^\+/.test(w.deg))calc='plus le DR (la Force ne compte pas)';
+  const auto=(w.g==='pou'||w.g==='ing')?['Poudre noire','Dévastatrice']:[];
+  const all=w.q.concat(auto),at=all.filter(q=>ARS_Q[q.replace(/ \d+$/,'')][0]==='a'),df=all.filter(q=>ARS_Q[q.replace(/ \d+$/,'')][0]==='d');
+  return `<div class="ars-card" id="ars_card">
+    <h3>${w.nom}</h3>
+    <div class="ars-sub">${ARS_G[w.g][0]}, ${w.mains===2?'à deux mains':'à une main'} (VO : ${w.vo})</div>
+    <div class="ars-dmg"><span>Dégâts</span><strong>${w.deg}</strong><span>${calc}</span></div>
+    <table class="ars-stats"><tbody>
+      <tr><th>Compétence</th><td>${ARS_G[w.g][1]}</td></tr>
+      <tr><th>${melee?'Allonge':'Portée'}</th><td>${arsPortee(w,bf)}</td></tr>
+      ${arsBrackets(w,bf)}
+      <tr><th>Encombrement</th><td>${w.enc}</td></tr>
+      <tr><th>Prix</th><td>${arsPrix(w.prix)}</td></tr>
+      <tr><th>Disponibilité</th><td>${w.dispo}</td></tr>
+    </tbody></table>
+    ${w.note?`<div class="ars-note">${w.note}</div>`:''}
+    ${at.map(arsQHTML).join('')}${df.map(arsQHTML).join('')}
+    ${all.length?'':'<div class="ars-q">Aucun atout ni défaut.</div>'}
+    ${arsAmmoHTML(w)}
+    ${ARS_GN[w.g]?`<div class="ars-note">${ARS_GN[w.g]}</div>`:''}
+    <button class="btn" onclick="arsAdd(${i})">Ajouter à ${arsEsc(charNom())}</button><span class="ars-ok" id="ars_ok" role="status"></span>
+  </div>`;
+}
+function arsRenderList(){
+  const s=arsNorm(document.getElementById('ars_search').value.trim()),g=document.getElementById('ars_group').value;
+  let html='',cur='';
+  ARS_W.forEach((w,i)=>{
+    if(g==='melee'&&!arsMelee(w)||g==='dist'&&arsMelee(w)||ARS_G[g]&&w.g!==g)return;
+    const auto=(w.g==='pou'||w.g==='ing')?' Poudre noire Dévastatrice':'';
+    if(s&&!arsNorm([w.nom,w.vo,ARS_G[w.g][0],w.q.join(' ')+auto].join(' ')).includes(s))return;
+    if(w.g!==cur){cur=w.g;html+=`<div class="ars-group">${ARS_G[cur][0]}</div>`;}
+    html+=`<button type="button" class="ars-item" data-i="${i}" aria-expanded="false" onclick="arsOpen(${i})"><span>${w.nom}</span><span class="ars-dg">${w.deg}</span></button>`;
+  });
+  document.getElementById('ars_list').innerHTML=html||'<div class="ars-empty">Aucune arme ne correspond. Essaie un autre mot ou un autre groupe.</div>';
+  arsShow();
+}
+// Fiche à droite sur grand écran, juste sous l'arme choisie sur téléphone
+function arsShow(){
+  const old=document.getElementById('ars_card');if(old)old.remove();
+  document.querySelectorAll('#ars_list .ars-item').forEach(b=>{
+    const on=+b.dataset.i===arsSel;b.classList.toggle('sel',on);b.setAttribute('aria-expanded',on);
+    if(on&&arsNarrow.matches)b.insertAdjacentHTML('afterend',arsCardHTML(arsSel));
+  });
+  if(!arsNarrow.matches)document.getElementById('ars_side').innerHTML=arsSel<0?'<div class="ars-empty">Choisis une arme dans la liste pour voir sa fiche.</div>':arsCardHTML(arsSel);
+}
+function arsOpen(i){
+  arsSel=(arsSel===i&&arsNarrow.matches)?-1:i;
+  arsShow();
+  const b=document.querySelector(`#ars_list .ars-item[data-i="${i}"]`);
+  if(b&&arsSel===i&&arsNarrow.matches)b.scrollIntoView({block:'start'});
+}
+function arsRefresh(){arsShow();}
+function arsAdd(i){
+  const w=ARS_W[i],auto=(w.g==='pou'||w.g==='ing')?['Poudre noire','Dévastatrice']:[];
+  weapons.push({name:w.nom,groupe:ARS_G[w.g][0],enc:w.enc,portee:/^\d+$/.test(w.port)?w.port+' m':w.port,atout:w.q.concat(auto).join(', ')||'—',degats:w.deg});
+  renderWeapons();markUnsaved();
+  document.getElementById('ars_ok').textContent="Ajoutée dans son onglet Combat";
+}
+(function(){
+  const o=k=>`<option value="${k}">${ARS_G[k][0]}</option>`,ks=Object.keys(ARS_G);
+  document.getElementById('ars_group').innerHTML='<option value="">Toutes les armes</option><option value="melee">Tout le corps à corps</option><option value="dist">Toutes les armes à distance</option><optgroup label="Corps à corps">'+ks.filter(k=>ARS_MELEE.includes(k)).map(o).join('')+'</optgroup><optgroup label="À distance">'+ks.filter(k=>!ARS_MELEE.includes(k)).map(o).join('')+'</optgroup>';
+  arsNarrow.addEventListener('change',arsShow);
+  arsRenderList();
+})();
+
+// ── CATALOGUES : ARMURES, ÉQUIPEMENT, SORTS ──
+const ARM_T={souple:['Cuir souple',"Se porte sans pénalité sous n'importe quelle autre armure."],bouilli:['Cuir bouilli',''],mailles:['Mailles','Chaque pièce de mailles ou de plate portée donne –10 en Discrétion.'],plate:['Plate','Chaque pièce de mailles ou de plate portée donne –10 en Discrétion.'],rapide:['Règles rapides (option)','Une seule armure pour tout le corps, si ta table veut aller vite.']};
+const ARM_Q={
+  'Flexible':['a',"Se porte sous une armure non Flexible, et tu profites des deux."],
+  'Impénétrable':['a',"Ignore les Blessures Critiques causées par un jet pour toucher impair (11, 33…)."],
+  'Partielle':['d',"Un jet pour toucher pair ou un Coup Critique ignore ses PA."],
+  'Points faibles':['d',"Un Critique avec une arme Empaleuse ignore ses PA."]
+};
+// [type, nom, prix, enc, disponibilité, pénalité, emplacements, PA, atouts/défauts]
+const ARMURES=[
+  ["souple","Calotte de cuir","8/–","0","Commune","","Tête","1","Partielle"],
+  ["souple","Jambières de cuir","14/–","1","Commune","","Jambes","1",""],
+  ["souple","Justaucorps de cuir","10/–","1","Commune","","Corps","1",""],
+  ["souple","Veste de cuir","12/–","1","Commune","","Bras, Corps","1",""],
+  ["bouilli","Plastron de cuir","18/–","2","Limitée","","Corps","2","Points faibles"],
+  ["mailles","Chausses de mailles","2 CO","3","Limitée","","Jambes","2","Flexible"],
+  ["mailles","Chemise de mailles","2 CO","2","Limitée","","Corps","2","Flexible"],
+  ["mailles","Coiffe de mailles","1 CO","2","Limitée","–10 en Perception","Tête","2","Flexible,Partielle"],
+  ["mailles","Cotte de mailles","3 CO","3","Commune","","Bras, Corps","2","Flexible"],
+  ["plate","Brassards","8 CO","3","Rare","","Bras","2","Impénétrable,Points faibles"],
+  ["plate","Heaume","3 CO","2","Rare","–20 en Perception","Tête","2","Impénétrable,Points faibles"],
+  ["plate","Heaume ouvert","2 CO","1","Commune","–10 en Perception","Tête","2","Partielle"],
+  ["plate","Jambières d'acier","10 CO","3","Rare","–10 en Discrétion","Jambes","2","Impénétrable,Points faibles"],
+  ["plate","Plastron","10 CO","3","Limitée","","Corps","2","Impénétrable,Points faibles"],
+  ["rapide","Armure légère","2 CO","1","Commune","","Tous","1","Flexible"],
+  ["rapide","Armure moyenne","5 CO","5","Limitée","–10 en Perception, –10 en Discrétion","Tous","2","Flexible"],
+  ["rapide","Armure lourde","30 CO","6","Rare","–20 en Perception, –20 en Discrétion","Tous","3","Impénétrable,Points faibles"]
+];
+// [catégorie, libellé, page du livre]
+const EQUIP_G=[
+  ["sacs","Sacs et contenants",301],
+  ["vet","Vêtements et accessoires",302],
+  ["nour","Nourriture, boisson, logement",302],
+  ["outils","Outils et nécessaires",303],
+  ["livres","Livres et documents",304],
+  ["metier","Outils professionnels et ateliers",305],
+  ["anim","Animaux et véhicules",306],
+  ["drog","Drogues et poisons",306],
+  ["herb","Herbes et potions",307],
+  ["proth","Prothèses",308],
+  ["div","Possessions diverses",308]
+];
+// [catégorie, nom, prix, enc, disponibilité, contenu, note]
+const EQUIP=[
+  ["sacs","Baril","8/–","6","Commune","12","145 litres de liquide."],
+  ["sacs","Besace","1/–","1","Commune","2","Compte comme « portée » en bandoulière."],
+  ["sacs","Bourse","4 sc","0","Commune","1",""],
+  ["sacs","Chope en étain","4/–","0","Commune","0",""],
+  ["sacs","Cruche","3/2","1","Commune","1","4 à 5 litres de liquide."],
+  ["sacs","Étui à parchemin","16/–","0","Limitée","0",""],
+  ["sacs","Flasque","5/–","0","Commune","0","Un demi-litre de liquide."],
+  ["sacs","Fontes de selle","18/–","4","Commune","8",""],
+  ["sacs","Grand sac","1/6","3","Commune","6","Se porte à une main, à deux s'il est plein."],
+  ["sacs","Outre à eau","1/8","1","Commune","1","4 à 5 litres de liquide."],
+  ["sacs","Sac","1/–","2","Commune","4","Se porte à une main."],
+  ["sacs","Sac à dos","4/10","2","Commune","4","Compte comme « porté » sur le dos."],
+  ["sacs","Tonneau","3/–","2","Commune","4","45 litres de liquide."],
+  ["vet","Amulette","2 sc","0","Commune",null,""],
+  ["vet","Bijoux","Variable","0","Commune",null,"Sans gemme : environ 10 pièces du métal choisi pour une bague, 20 pour un collier."],
+  ["vet","Bottes","5/–","1","Commune",null,""],
+  ["vet","Canne de marche","3 CO","1","Commune",null,"Signe de statut chez les gens aisés."],
+  ["vet","Cape","10/–","1","Commune",null,"Protège des éléments."],
+  ["vet","Capuchon ou Masque","5/–","0","Commune",null,""],
+  ["vet","Chapeau","4/–","0","Commune",null,"Plus il est voyant, plus il montre ton rang."],
+  ["vet","Chaussures","5/–","0","Commune",null,""],
+  ["vet","Chevalière","5 CO","0","Rare",null,"Sceau gravé pour cacheter à la cire ; portée par les nobles et les guildes."],
+  ["vet","Costume","1 CO","1","Limitée",null,""],
+  ["vet","Épingles (6)","10/–","0","Commune",null,""],
+  ["vet","Gants","4/–","0","Commune",null,""],
+  ["vet","Habit de cour","12 CO","1","Limitée",null,"La livrée d'un serviteur coûte moitié prix."],
+  ["vet","Manteau","18/–","1","Commune",null,"Sans lui, tu as des pénalités pour résister au froid extrême."],
+  ["vet","Parfum","10/–","0","Commune",null,""],
+  ["vet","Poudre pour le visage","10/–","0","Commune",null,""],
+  ["vet","Robe","2 CO","1","Commune",null,""],
+  ["vet","Sceptre","8 CO","1","Rare",null,"Marque les plus hauts responsables juridiques."],
+  ["vet","Symbole religieux","6/8","0","Commune",null,""],
+  ["vet","Tatouage","4/– +","0","Limitée",null,""],
+  ["vet","Uniforme","1 CO 2/–","1","Limitée",null,""],
+  ["vet","Vêtement","6/–","1","Commune",null,""],
+  ["nour","Bière, pinte","3 sc","0","Commune",null,""],
+  ["nour","Bière, tonnelet","3/–","2","Commune",null,"13 litres. Le remplir à nouveau coûte 18 sc."],
+  ["nour","Bière de Bugman XXXXXX, pinte","9 sc","0","Exotique",null,"Compte pour 4 chopes, mais immunise à la Peur pendant 1d10 heures."],
+  ["nour","Chambre, commune/nuit","10 sc","–","Commune",null,"Attention aux voleurs."],
+  ["nour","Chambre, privée/nuit","10/–","–","Commune",null,"Pour 2 personnes. Une grande chambre pour 4 coûte le double."],
+  ["nour","Écurie/nuit","10 sc","–","Commune",null,""],
+  ["nour","Nourriture, courses/journée","10 sc","1","Commune",null,""],
+  ["nour","Repas, auberge","1/–","0","Commune",null,""],
+  ["nour","Spiritueux, pinte","2/–","0","Commune",null,""],
+  ["nour","Vin, bouteille","10 sc","0","Commune",null,""],
+  ["nour","Vin & spiritueux, verre","4 sc","0","Commune",null,""],
+  ["nour","Vivres, 1 jour","2/–","0","Commune",null,""],
+  ["outils","Aiguille","1/–","0","Commune",null,""],
+  ["outils","Balai","10 sc","2","Commune",null,""],
+  ["outils","Béquille","3/–","2","Commune",null,""],
+  ["outils","Bésicles","3 CO","0","Rare",null,"+20 pour lire une écriture minuscule ou illisible, et +20 en Perception pour chercher un détail précis."],
+  ["outils","Binette","4/–","2","Commune",null,""],
+  ["outils","Boulier","3/4","0","Limitée",null,""],
+  ["outils","Brosse pour le sol","1/6","0","Commune",null,""],
+  ["outils","Cachet, gravé","5 CO","0","Limitée",null,""],
+  ["outils","Ciseau","4/2","0","Commune",null,""],
+  ["outils","Clef","1/–","0","Commune",null,""],
+  ["outils","Clous (12)","2 sc","0","Commune",null,""],
+  ["outils","Couteau","8/–","0","Commune",null,""],
+  ["outils","Cure-oreille","2/–","0","Limitée",null,""],
+  ["outils","Faucille","1 CO","1","Commune",null,""],
+  ["outils","Gaffe","5/–","1","Commune",null,""],
+  ["outils","Hameçons (12)","1/–","0","Commune",null,"Pour pêcher."],
+  ["outils","Maillet","1 CO","0","Limitée",null,""],
+  ["outils","Marteau","3/–","0","Commune",null,""],
+  ["outils","Menottes","18/–","0","Limitée",null,"S'en libérer : 1 Blessure et un Test de Force Très difficile (–30)."],
+  ["outils","Miroir à main","1 CO 1/6","0","Exotique",null,""],
+  ["outils","Nécessaire antipoison","3 CO","0","Limitée",null,"Un Test de Guérison réussi retire tous les États Empoisonné. Prend au moins 2 Rounds."],
+  ["outils","Nécessaire d'écriture","2 CO","0","Limitée",null,"Plume d'oie, encrier et buvard."],
+  ["outils","Nécessaire de déguisement","6/6","0","Limitée",null,"De quoi faire quatre déguisements, avec Divertissement (Interprétation)."],
+  ["outils","Outils de crochetage","15/–","0","Limitée",null,"Pour crocheter sans pénalité."],
+  ["outils","Peigne","10 sc","0","Commune",null,""],
+  ["outils","Pelle","8/–","2","Commune",null,""],
+  ["outils","Perche (3 mètres)","8/–","3","Commune",null,"Dirige une barque. Compte comme une arme improvisée."],
+  ["outils","Pied-de-biche","2/6","1","Commune",null,""],
+  ["outils","Piège à animal","2/6","1","Commune",null,"Pour attraper du gibier."],
+  ["outils","Pilon & Mortier","14/–","0","Commune",null,""],
+  ["outils","Pinces, acier","16/–","0","Commune",null,""],
+  ["outils","Pince à épiler","1/–","0","Limitée",null,""],
+  ["outils","Pinceau","4/–","0","Commune",null,""],
+  ["outils","Pioche","18/–","1","Limitée",null,""],
+  ["outils","Plume d'oie","3/–","0","Commune",null,""],
+  ["outils","Râteau","4/6","2","Commune",null,""],
+  ["outils","Scie","6/–","1","Commune",null,""],
+  ["outils","Seau","2/6","1","Commune",null,""],
+  ["outils","Serpillère","1/–","2","Commune",null,""],
+  ["outils","Télescope","5 CO","0","Rare",null,""],
+  ["livres","Carte","3 CO","0","Limitée",null,""],
+  ["livres","Document légal","3/–","0","Commune",null,"Testament, reconnaissance de dettes, lettre d'intention…"],
+  ["livres","Licence de Guilde","ND","0","ND",null,"Ne s'achète pas : la guilde l'accorde. Permet un Test de Ragot pour relancer une Disponibilité ratée."],
+  ["livres","Livre, Apothicaire","8 CO","1","Limitée",null,"Ingrédients et recettes de décoctions courantes."],
+  ["livres","Livre, Art","5 CO","1","Limitée",null,""],
+  ["livres","Livre, Cryptographie","8 CO","1","Exotique",null,""],
+  ["livres","Livre, Ingénierie","3 CO","1","Limitée",null,""],
+  ["livres","Livre, Loi","15 CO","1","Rare",null,""],
+  ["livres","Livre, Magie","20 CO","1","Exotique",null,"En posséder un sans être diplômé d'un Collège peut valoir une accusation d'hérésie."],
+  ["livres","Livre, Médecine","15 CO","1","Rare",null,""],
+  ["livres","Livre, Religion","1 CO","1","Commune",null,""],
+  ["livres","Parchemin/feuille","1/–","0","Commune",null,""],
+  ["livres","Tract","1/–","0","Commune",null,""],
+  ["metier","Atelier","80 CO","ND","Exotique",null,"Nécessaire pour les gros projets, comme créer un nouvel objet. À choisir pour un métier précis."],
+  ["metier","Outils professionnels","3 CO","1","Rare",null,"Nécessaires pour fabriquer ou réparer avec un Test de Métier. À choisir pour un métier précis."],
+  ["anim","Barque","6 CO","–","Limitée","60","Un rameur."],
+  ["anim","Chaland","225 CO","–","Rare","300","Trois membres d'équipage."],
+  ["anim","Chariot","75 CO","–","Commune","30","Un conducteur et deux chevaux."],
+  ["anim","Charrette","20 CO","–","Commune","25","Un conducteur et un animal de trait."],
+  ["anim","Cheval de guerre léger","70 CO","–","Commune","18",""],
+  ["anim","Cheval de selle","15 CO","–","Commune","16",""],
+  ["anim","Cheval de trait","4 CO","–","Commune","20",""],
+  ["anim","Chien de chasse","2 CO","–","Rare","0",""],
+  ["anim","Collier et laisse (chien)","1/7","0","Commune","–",""],
+  ["anim","Coracle","2 CO","6","Limitée","10","Petit bateau léger pour une personne, facile à porter."],
+  ["anim","Destrier","230 CO","–","Limitée","20","Cheval entraîné pour la guerre."],
+  ["anim","Diligence","150 CO","–","Rare","80","Deux conducteurs et quatre chevaux."],
+  ["anim","Mule","5 CO","–","Commune","14",""],
+  ["anim","Pigeon voyageur","3/–","1","Limitée","0",""],
+  ["anim","Poney","10 CO","–","Commune","14",""],
+  ["anim","Poulet","5 sc","1","Commune","0",""],
+  ["anim","Selle et Harnais","6 CO","4","Commune","–",""],
+  ["anim","Singe","10 CO","2","Rare","1",""],
+  ["anim","Vers (6)","1 sc","0","Commune","–",""],
+  ["drog","Bave","1 CO 5/–","0","Rare",null,"Endurance Très difficile (–30) ou perdu dans un fantasme très réaliste, géré par le MJ. Durée : 1d10 minutes."],
+  ["drog","Bonnet de fou","5 CO","0","Exotique",null,"+10 en Force, +4 Blessures et Frénésie. À la fin : 1d10 Blessures perdues et, sauf peaux-vertes, Résistance Intermédiaire (+0) ou Infection mineure. Durée : tant qu'on mâche, plus 2d10 minutes."],
+  ["drog","Brise-cœur","40 CO","0","Exotique",null,"Poison à avaler : 4 États Empoisonné. On y résiste avec un Test de Résistance Complexe (–10)."],
+  ["drog","Délice de Ranald","18/–","0","Limitée",null,"3 heures : +1 en Mouvement, +10 en F, E, Ag et CC. Ensuite : –2 en Mouvement et –20 dans ces quatre Caractéristiques. Durée : 1 jour. Très addictif."],
+  ["drog","Fleur de lune","5 CO","0","Limitée",null,"Elfes : +30 pour résister à la Peste noire. Autres : Force Mentale Très difficile (–30) ou Inconscient ; réussi, +20 en Calme et 1 État Exténué. Durée : 1d10 + 5 heures."],
+  ["drog","Lotus noir","20 CO","0","Exotique",null,"Poison de lame : dès 1 Blessure subie, 2 États Empoisonné. On y résiste avec un Test de Résistance Complexe (–10)."],
+  ["drog","Mystracine","4/–","0","Rare",null,"+10 en Endurance et Force Mentale, –10 en Agilité, Initiative et Intelligence. Durée : tant qu'on mâche, plus 1d10 x 10 minutes."],
+  ["drog","Racine de mandragore","1 CO","0","Rare",null,"+20 en Calme, Mouvement divisé par 2. Test de Force Mentale à chaque Round pour faire une Action ou un Mouvement. Durée : tant qu'on mâche, plus 1d10 x 10 minutes. Très addictif."],
+  ["herb","Belladone","3 CO","0","Rare",null,"Endort en 2 à 3 heures, sauf Test de Résistance réussi. Sommeil de 1d10 + 4 heures."],
+  ["herb","Cataplasme de guérison","12/–","0","Commune",null,"Une Blessure Critique traitée ne donne pas d'Infection mineure."],
+  ["herb","Faxtoryll","15/–","0","Exotique",null,"Retire tous les États Hémorragique sans Test de Guérison. 1 dose par Blessure Critique."],
+  ["herb","Potion de guérison","10/–","0","Limitée",null,"Rend aussitôt autant de Blessures que ton Bonus d'Endurance, si tu en as encore plus de 0. 1 dose par rencontre."],
+  ["herb","Potion de vitalité","18/–","0","Limitée",null,"Retire tous les États Exténué."],
+  ["herb","Racine de terre","5 CO","0","Limitée",null,"Annule les effets des bubons de la Peste noire et donne +10 aux Tests liés à la maladie. 1 dose par jour."],
+  ["herb","Soude commune","12/–","0","Commune",null,"Retire 1 État Sonné. 1 dose par rencontre."],
+  ["herb","Tonique digestif","3/–","0","Commune",null,"+20 pour se remettre des maux d'estomac (Courante galopante, Flux sanglant)."],
+  ["proth","Cache-œil","6 sc","0","Commune",null,""],
+  ["proth","Crochet","3/4","1","Commune",null,"Compte comme une Dague. Le malus de –20 aux Tests à deux mains se rachète par tranches de 5, à 100 PX chacune."],
+  ["proth","Dents en bois","10/–","0","Rare",null,"Annulent les pénalités dues aux dents perdues."],
+  ["proth","Fausse jambe","16/–","2","Limitée",null,"Rend 1 point de Mouvement perdu. 100 PX pour récupérer le dernier point, 200 PX pour pouvoir Esquiver à nouveau. Un faux pied coûte moitié prix."],
+  ["proth","Merveille d'ingénierie","20 CO","1","Exotique",null,"Remplace totalement une oreille, une main, un bras ou une jambe. Une Blessure Critique dessus la met en panne : réparation à 10 % du prix au moins."],
+  ["proth","Nez doré","18/–","0","Limitée",null,"Annule la perte de Sociabilité due au nez manquant."],
+  ["proth","Œil de verre","1 CO","0","Rare",null,""],
+  ["div","Affiche","1/–","2","Commune",null,""],
+  ["div","Allumette","1 sc","0","Commune",null,""],
+  ["div","Assiette","1/–","0","Commune",null,""],
+  ["div","Bâche de toile","8/–","1","Commune",null,""],
+  ["div","Balle","5 sc","0","Commune",null,""],
+  ["div","Bandages","4 sc","0","Commune",null,"Un Test de Guérison ou de Dextérité réussi retire 1 État Hémorragique de plus."],
+  ["div","Bâtonnet de fusain","10 sc","0","Commune",null,""],
+  ["div","Boîte à amadou","4/2","0","Commune",null,""],
+  ["div","Bol","1/–","0","Commune",null,""],
+  ["div","Bougie (douzaine)","1/–","0","Commune",null,"Éclaire à 10 mètres."],
+  ["div","Casserole","7/6","1","Commune",null,""],
+  ["div","Chiffons","1 sc","0","Commune",null,""],
+  ["div","Corde, 10 mètres","8/4","1","Commune",null,""],
+  ["div","Couvert","3/6","0","Commune",null,""],
+  ["div","Couverture","8 sc","0","Commune",null,""],
+  ["div","Craie","10 sc","0","Commune",null,""],
+  ["div","Dés","10 sc","0","Commune",null,""],
+  ["div","Grappin","1 CO –/10","1","Limitée",null,"Avec une corde, permet d'escalader des surfaces inaccessibles."],
+  ["div","Instrument","2 CO","1","Rare",null,"Taille moyenne. Petit : moitié prix, Enc 0. Grand : double du prix, Enc 2."],
+  ["div","Lampe Davrich","2 CO","1","Rare",null,"Lampe de mine : sa flamme s'avive en présence de grisou, qui explose après 1d10 Rounds."],
+  ["div","Lampe à huile","2/–","0","Commune",null,"4 heures d'éclairage normal, 8 heures à petite flamme."],
+  ["div","Lampe tempête","1 CO","1","Limitée",null,"Éclaire à 20 mètres, ou 30 en faisceau de 90°. Peut être masquée."],
+  ["div","Lanterne","12/–","1","Commune",null,"Éclaire à 20 mètres."],
+  ["div","Marmite","8/–","1","Commune",null,""],
+  ["div","Matraque","1/–","0","Commune",null,""],
+  ["div","Paquet de cartes","1/–","0","Commune",null,""],
+  ["div","Pipe et Tabac","3/4","0","Limitée",null,""],
+  ["div","Poupée","2/–","0","Commune",null,""],
+  ["div","Sac de couchage","6/–","1","Commune",null,"+20 pour résister au froid pendant le repos."],
+  ["div","Tasse","8 sc","0","Commune",null,""],
+  ["div","Tente","12/–","2","Limitée",null,"4 personnes. Pour 2 : moitié prix, Enc 1. Pour 8 : double du prix, Enc 4."]
+];
+// [nom, travail rapide, journée, semaine, note]
+const MERCENAIRES=[
+  ["Guide local","5 sc","15 sc","10/–","Travaille seul, sans Test de Commandement."],
+  ["Juriste","3/–","9/–","3 CO 12/–","Un document légal simple coûte 2 à 4 pistoles."],
+  ["Docteur en médecine","5/–","15/–","5 CO","Une visite simple coûte 4 à 6 pistoles."],
+  ["Mercenaire expérimenté","3/–","9/–","3 CO 12/–","Veut une part du butin plutôt qu'une prime de danger."],
+  ["Porteur","1/–","3/–","1 CO 4/–","Transporte 10 Points d'Encombrement."],
+  ["Scribe","2/–","6/–","2 CO 8/–","Traduit aussi 1 ou 2 autres langues courantes."]
+];
+// Domaines : l = [nom, NI, portée, cible, durée, effet, page du livre]
+const DOMAINES=[
+{"k":"mineurs","nom":"Sorts mineurs","fam":"Sorts communs","rep":"Tours de magie","col":"#8a7a5a","reg":"NI 0 : de petits tours appris d'instinct. Hors des Collèges, ils relèvent de la Sorcellerie et sont illégaux dans l'Empire.","l":[
+  ["Alerte",0,"1 mètre","Spécial","Instantané","Tu sais aussitôt si un objet est empoisonné ou piégé.",240],
+  ["Amitié animale",0,"1 mètre","1","1 heure","Une créature Bestiale plus petite que toi te fait totalement confiance et te voit comme un ami.",240],
+  ["Bruits",0,"FM mètres","Spécial","BFM Rounds","Crée de petits bruits indistincts à un endroit à portée, même hors de vue. Test de Focalisation Accessible (+20) pour les déplacer ou changer leur volume.",240],
+  ["Choc",0,"Contact","1","Instantané","La cible gagne 1 État Sonné.",240],
+  ["Conservation",0,"1 mètre","1","BFM jours","Une journée de vivres ne pourrit ni ne sèche pendant la durée.",240],
+  ["Coup de vent",0,"FM mètres","Spécial","Instantané","Brève rafale : éteint une bougie, claque une porte, fait voler des feuilles.",240],
+  ["Créer un petit animal",0,"Contact","Spécial","Instantané","Tu sors d'un sac, d'un chapeau ou d'un terrier un petit animal qu'on trouve dans la région. Son caractère n'est pas garanti.",240],
+  ["Drain",0,"Contact","1","Instantané","Projectile magique, Dégâts +0, ignore les PA. Tu guéris ensuite 1 Blessure.",240],
+  ["Éblouissant",0,"Contact","1","BFM Rounds","La cible gagne 1 État Aveuglé, puis 1 de plus au début de chaque Round.",241],
+  ["En catimini",0,"Toi","Toi","BFM Rounds","Un petit objet proche de toi, pas plus gros que ton poing, arrive dans tes mains.",241],
+  ["Feux follets",0,"FM mètres","Spécial","FM minutes","Crée jusqu'à BInt lumières de la force d'une torche. Une Action et un Test de Focalisation Accessible (+20) pour les diriger.",241],
+  ["Flamme magique",0,"Toi","Toi","BFM Rounds","Une petite flamme dans ta paume. Elle ne te brûle pas, mais elle chauffe et enflamme ce qui peut brûler.",241],
+  ["Fléchette",0,"FM mètres","1","Instantané","Projectile magique, Dégâts +0.",241],
+  ["Lumière",0,"Toi","Toi","FM minutes","Éclaire presque comme une torche. Test de Focalisation Accessible (+20) pour passer à l'intensité d'une lanterne ou d'une bougie.",241],
+  ["Murmures",0,"FM mètres","Spécial","BFM Rounds","Ta voix sort d'un point à portée, même hors de vue. Tous ceux qui sont assez près l'entendent.",241],
+  ["Pas léger",0,"Toi","Toi","FM minutes","Tu n'abîmes ni brindille ni herbe en marchant : –30 aux Tests de Pistage pour te suivre en pleine nature.",241],
+  ["Protection contre la pluie",0,"Toi","Toi","BE heures","Tu restes au sec sous la pluie, la grêle ou la neige, mais pas dans l'eau stagnante.",241],
+  ["Purification de l'eau",0,"1 mètre","Spécial","Instantané","Rend potable le contenu d'un récipient : poison et saletés disparaissent. La bière et le vin deviennent de l'eau.",241],
+  ["Putréfaction",0,"1 mètre","Spécial","Instantané","Fait pourrir de la matière organique de la taille d'un poing. Du cuir touché perd 1 PA à une localisation.",241],
+  ["Repères",0,"Toi","Toi","Instantané","Tu sais où se trouve le Nord.",242],
+  ["Secousse",0,"BFM mètres","Spécial","Instantané","Bouge légèrement un objet. S'il est tenu : Test de Dextérité Accessible (+20) ou le porteur le lâche.",242],
+  ["Serrure ouverte",0,"Contact","Spécial","Instantané","Déverrouille une serrure non magique que tu touches.",242],
+  ["Sommeil",0,"Contact","1","BFM Rounds","Une cible À Terre devient Inconsciente pour la durée ; un bruit fort ou une bousculade la réveille. Une cible debout ou assise gagne seulement l'État À Terre.",242],
+  ["Source",0,"Contact","Spécial","BFM Rounds","De l'eau jaillit du sol : un demi-litre par Round, jusqu'à BI litres.",242],
+  ["Tendre l'oreille",0,"FM mètres","1","BI minutes","Tu entends la cible comme si tu étais juste à côté.",242]
+]},
+{"k":"arcane","nom":"Sorts d'Arcane","fam":"Sorts communs","rep":"Communs à tous les domaines","col":"#6b1c00","reg":"Accessibles à tous les domaines de magie. Ils comptent comme des sorts de ton domaine et profitent de ses effets. Durée marquée « + » : à la fin du sort, un Test de Force Mentale le prolonge de 1 Round.","l":[
+  ["Arme aethyrique",2,"Toi","Toi","BFM Rounds +","Crée une arme de corps à corps magique de la forme voulue, Dégâts égaux à BFM. Utilise la compétence de Corps à corps de ton choix.",242],
+  ["Armure aethyrique",2,"Toi","Toi","BFM Rounds +","+1 PA à toutes les localisations.",242],
+  ["Attaques en chaîne",6,"FM mètres","Spécial","Instantané","Projectile magique, Dégâts +4. S'il amène la cible à 0 Blessure, il rebondit sur une autre cible à BFM mètres ou moins, jusqu'à BFM fois. +1 cible par +2 DR.",243],
+  ["Aura ordinaire",4,"Toi","Toi","FM minutes","Rien ne permet de détecter ta magie. Tu ne peux lancer aucun autre sort, et te focaliser met fin à l'effet.",243],
+  ["Bouclier anti-flèches",3,"Toi","ZdE BFM mètres","BFM Rounds +","Détruit les projectiles en matière organique (flèches en bois…) qui entrent dans la zone. Balles et couteaux passent.",243],
+  ["Bouclier magique",4,"Toi","Toi","BFM Rounds","+BFM DR quand tu tentes de dissiper un sort.",243],
+  ["Carreau",4,"FM mètres","1","Instantané","Projectile magique, Dégâts +4.",243],
+  ["Chute",1,"FM mètres","1","Instantané","La cible lâche ce qu'elle tient, sauf Test de Dextérité Intermédiaire (+0) réussi. Pénalité de –10 en plus par +2 DR.",243],
+  ["Déplacement d'objet",4,"FM mètres","1","1 Round","Déplace un objet inanimé pas plus grand que toi de BFM mètres, avec une Force égale à ta FM. Si on le retient : Test opposé Force Mentale/Force. +BFM mètres par +2 DR.",243],
+  ["Dôme",7,"Toi","ZdE BFM mètres","BFM Rounds","Tous ceux dans la zone gagnent Protection (6+) contre la magie et les tirs venus de l'extérieur. On peut attaquer depuis l'intérieur.",243],
+  ["Effrayant",3,"Toi","Toi","BFM Rounds","Tu gagnes Peur 1. +1 par +3 DR.",243],
+  ["Enchevêtrement",3,"FM mètres","1","Spécial","La cible gagne 1 État Empêtré (Force égale à ton Intelligence), +1 par +2 DR. Dure tant qu'elle en a.",244],
+  ["Envol",8,"Toi","Toi","BFM Rounds +","Tu gagnes Vol, avec un indice égal à ton Agilité.",244],
+  ["Explosion",4,"FM mètres","ZdE BFM mètres","Instantané","Projectile magique, Dégâts +3, sur tous ceux dans la zone.",244],
+  ["Perturbant",4,"Toi","Toi","BFM Rounds","Tu gagnes le Trait Perturbant.",244],
+  ["Pont",4,"FM mètres","ZdE (voir description)","BFM Rounds +","Crée un pont d'énergie de BFM mètres de long et de large au maximum. +BFM mètres à l'un des deux par +2 DR.",244],
+  ["Poussée",6,"Toi","Toi","Instantané","Repousse de BFM mètres toutes les créatures à BFM mètres ou moins et les met À Terre. Contre un obstacle : Dégâts égaux à la distance parcourue. +BFM mètres par +2 DR.",244],
+  ["Protection",5,"Toi","Toi","BFM Rounds","Tu gagnes Protection (9+).",244],
+  ["Sang corrosif",4,"Toi","Toi","BFM Rounds","Tu gagnes le Trait Sang corrosif.",244],
+  ["Souffle",6,"1 mètre","Spécial","Instantané","Attaque de Souffle immédiate : Projectile magique, Dégâts égaux à BE. Le MJ choisit le type selon ton domaine.",244],
+  ["Téléportation",5,"Toi","Toi","Instantané","Tu te téléportes jusqu'à BFM mètres en ignorant les obstacles. +BFM mètres par +2 DR.",244],
+  ["Terrifiant",7,"Toi","Toi","BFM Rounds","Tu gagnes Terreur 1.",244],
+  ["Vision dans l'obscurité",1,"Toi","Toi","BFM Rounds","Tu gagnes Infravision.",244]
+]},
+{"k":"bete","nom":"La Bête","fam":"Magie des couleurs","rep":"Vent d'ambre, Ghur","col":"#b8722c","reg":"Après chaque sort réussi, tu peux gagner Peur 1 pendant 1d10 Rounds.","l":[
+  ["Forme bestiale",5,"Toi","Toi","BFM minutes","Tu deviens une Bête du Reikland de ton choix : ses Traits standard (sauf Bestial), sa F, E, Ag et Dex ; recalcule tes Blessures. +1 Trait facultatif par +2 DR. Tu ne peux ni parler, ni lancer ou dissiper de sorts.",245],
+  ["Incarnation de Wyssan",8,"Toi","Toi","BFM Rounds","Tu gagnes Arboricole, Arme (BF+2), Armure 2, Belliqueux, Grand, Magique, Morsure (BF+1), Peur 1 et Rage. Plus de Compétences Langue ni Savoir pendant ce temps.",245],
+  ["La lance d'Ambre",8,"FM mètres","Spécial","Instantané","Projectile magique, Dégâts +12, en ligne droite ; ignore cuir et fourrure. Si elle blesse : +1 État Hémorragique, puis elle continue sur la cible suivante avec –1 Dégât à chaque fois. S'arrête dès qu'elle ne blesse plus.",245],
+  ["Langue bestiale",3,"Toi","Toi","FM minutes","Tu parles avec toutes les créatures Bestiales, et +20 en Emprise sur les animaux et Dressage. Plus de langue civilisée ni de sorts pendant ce temps.",245],
+  ["Maître de la bête",10,"BFM mètres","1","BFM jours","Une créature Bestiale te prend pour son chef de meute, suit des ordres simples et te défend jusqu'à la mort. Une fois libérée, elle évite encore de t'attaquer, mais pas forcément tes alliés.",245],
+  ["Peau de chasseur",6,"Toi","Toi","BFM Rounds","+20 en Endurance, Peur 1, Infravision et le Talent Sens aiguisé (Odorat).",246],
+  ["Serres d'ambre",6,"Toi","Toi","BFM Rounds","Tes attaques à mains nues (Bagarre) sont magiques, font BFM Dégâts et infligent +1 État Hémorragique quand elles blessent.",246],
+  ["Vol du Destin",8,"FM mètres","ZdE BFM mètres","BFM Rounds","Une nuée d'oiseaux inflige +7 Dégâts à la fin du Round à tous ceux de la zone (sauf mages de la Bête) et +1 État Aveuglé. Une Action et un Test d'Emprise sur les animaux Accessible (+20) pour la déplacer.",246]
+]},
+{"k":"cieux","nom":"Les Cieux","fam":"Magie des couleurs","rep":"Azyr","col":"#2f6fa8","reg":"Les sorts de Dégâts ignorent les armures en métal et frappent aussi tous ceux à 2 mètres de la cible (sauf mages des Cieux) : Projectile magique, BFM Dégâts. Les Prophètes n'ont accès qu'à Ironie du Destin, Maudit et aux trois Signes d'Amul.","l":[
+  ["Arc de T'Essla",7,"FM mètres","1","Instantané","Projectile magique, Dégâts +10, et +1 État Aveuglé.",246],
+  ["Bouclier céruléen",7,"Toi","Toi","BFM Rounds","+DR PA partout contre le corps à corps. Qui t'attaque avec une arme en métal subit BFM Dégâts.",246],
+  ["Comète de Cassandora",10,"Initiative mètres","ZdE BI mètres","Spécial","Choisis un point. À la fin du Round suivant, Test de Perception Accessible (+20) : BI mètres de correction par DR positif, de dérive par DR négatif. Projectile magique, Dégâts +12 dans la zone, +1 État Enflammé et À Terre.",247],
+  ["Ironie du Destin",6,"Toi","ZdE BI mètres","BFM Rounds","Les alliés de la zone (sauf mages des Cieux) mettent leurs Points de Chance dans une réserve commune. À la fin, tu répartis le reste équitablement.",247],
+  ["Le Premier Signe d'Amul",3,"Toi","Toi","BI Rounds","+1 Point de Chance, et +1 par +2 DR. Perdus s'ils ne sont pas utilisés à la fin.",247],
+  ["Le Second Signe d'Amul",6,"Toi","Toi","BI Rounds","+DR Points de Chance, et +1 par +2 DR. Perdus s'ils ne sont pas utilisés à la fin.",247],
+  ["Le Troisième Signe d'Amul",12,"Toi","Toi","BI Rounds","+1 Point de Destin. Perdu s'il n'est pas utilisé à la fin.",247],
+  ["Maudit",7,"FM mètres","1","BI Rounds","Tu peux dépenser tes Points de Chance pour obliger un adversaire à relancer ses Tests.",247]
+]},
+{"k":"feu","nom":"Le Feu","fam":"Magie des couleurs","rep":"Aqshy","col":"#c0392b","reg":"Tu peux infliger +1 État Enflammé à toute cible de tes sorts (sauf mages du Feu). Chaque État Enflammé à BFM mètres ou moins donne +10 pour focaliser ou incanter Aqshy.","l":[
+  ["Cautériser",4,"Contact","1","Instantané","Guérit 1d10 Blessures, retire tous les États Hémorragique et évite l'infection. Sauf mage du Feu : Test de Calme Intermédiaire (+0) ou la cible hurle. À –6 DR ou pire, elle est Inconsciente 1d10 heures et marquée à vie.",247],
+  ["Cœurs ardents",8,"FM mètres","ZdE BFM mètres","BFM Rounds","Les alliés de la zone perdent leurs États Brisé et Exténué et gagnent Coude-à-coude, Sans peur et Cœur vaillant.",247],
+  ["Couronne de Flammes",8,"Toi","Toi","BFM Rounds","Tu gagnes Peur 1, Seigneur de guerre et +10 pour focaliser et incanter Aqshy. Par +2 DR : +1 en Peur ou un Seigneur de guerre de plus.",247],
+  ["Grands feux d'U'Zhul",10,"FM mètres","ZdE BFM mètres","BFM Rounds","Projectile magique, Dégâts +10, ignore les PA, +2 États Enflammé et À Terre. Autour : +5 Dégâts sans PA, Esquive ou 1 État Enflammé. Ensuite, qui commence son Round dans la zone subit 1d10+6 Dégâts sans PA et +1 État Enflammé.",248],
+  ["L'Égide d'Aqshy",5,"Toi","Toi","BFM Rounds","Immunité au feu non magique (souffles compris) et aux États Enflammé. Protection (9+) contre le feu magique.",248],
+  ["L'Épée ardente de Rhuin",8,"FM mètres","1","BFM Rounds","Une épée gagne Dégâts +6, Percutante et +1 État Enflammé par touche. Un porteur qui n'est pas mage du Feu s'enflamme sur une Maladresse.",248],
+  ["Mur de feu",6,"FM mètres","ZdE (Spécial)","BFM Rounds","Mur de BFM mètres de long et 1 mètre d'épaisseur. Le traverser : 1 État Enflammé et BFM Dégâts (Projectile magique). +BFM mètres par +2 DR.",248],
+  ["Purification",10,"FM mètres","ZdE BFM mètres","BFM Rounds","Enflamme la zone : +DR États Enflammé à toutes les créatures. Détruit peu à peu malepierre et objets du Chaos ; prolongeable par un Test de Focalisation Intermédiaire (+0) à chaque Round.",248]
+]},
+{"k":"lumiere","nom":"La Lumière","fam":"Magie des couleurs","rep":"Hysh","col":"#e6d27a","reg":"Tu peux infliger 1 État Aveuglé aux cibles de tes sorts (sauf mages de la Lumière). Les Démoniaques et Morts-vivants subissent en plus BInt Dégâts qui ignorent BE et PA.","l":[
+  ["Bannissement",12,"Toi","ZdE BFM mètres","Instantané","Touche les créatures de la zone dont l'Endurance est inférieure à ta FM. Morts-vivants et Démoniaques deviennent Instables ; s'ils l'étaient déjà, ils tombent à 0 Blessure.",248],
+  ["Clarté d'esprit",6,"Contact","1","Intelligence minutes","Ignore tous les malus qui pèsent sur l'esprit de la cible : États, mutations mentales, psychologie…",249],
+  ["Fauche-démon",10,"BFM mètres","1","Instantané","Incantation opposée à la Force Mentale de la cible. Si tu gagnes, un Démoniaque est banni, et ceux qui regardaient (sauf mages de la Lumière) gagnent +DR États Aveuglé.",249],
+  ["Filet d'Amyntok",8,"BInt mètres","1","BInt de la cible Rounds","+1 État Sonné impossible à retirer avant la fin du sort. La cible s'en remet avec l'Intelligence au lieu de la Résistance. Sans effet sur les Bestiaux.",249],
+  ["Lumière aveuglante",5,"FM mètres","Toi","Instantané","Tous ceux qui regardent vers toi (sauf mages de la Lumière) gagnent +DR États Aveuglé.",249],
+  ["Lumière de guérison",9,"BFM mètres","1","Instantané","Guérit BInt + BFM Blessures. Avec un Test de Résistance Difficile (–20), la cible perd aussi 1 Point de Corruption gagné dans l'heure.",249],
+  ["Pensée rapide",8,"Toi","Toi","BFM Rounds","+20 en Initiative et en Intelligence.",249],
+  ["Protection de Phâ",10,"Toi","ZdE BFM mètres","BFM Rounds","Morts-vivants, Démoniaques, mutants et très corrompus ne peuvent pas entrer ; ceux déjà dedans sont Brisés jusqu'à leur sortie. Aucune Corruption gagnée dans la zone.",249]
+]},
+{"k":"metal","nom":"Le Métal","fam":"Magie des couleurs","rep":"Vent doré, Chamon","col":"#c29a2b","reg":"Les sorts de Dégâts ignorent les armures en métal et gagnent même un bonus de Dégâts égal aux PA de métal à l'endroit touché.","l":[
+  ["Arme enchantée",6,"Contact","Spécial","BFM Rounds","Une arme non magique devient Magique et Incassable, avec +BFM Dégâts. Par +3 DR : +1 Atout ou –1 Défaut.",249],
+  ["Creuset de Chamon",7,"BFM mètres","1","Instantané","Fait fondre un objet métallique non magique. Tenu, il est lâché ; porté, il inflige BFM Dégâts qui ignorent BE. Le métal garde sa valeur.",249],
+  ["Écaille d'acier",5,"Toi","Toi","BE Rounds","Protection (9+) contre les attaques et les sorts qui te visent. Chaque coup évité l'améliore de 1, jusqu'à (3+).",250],
+  ["Forge de Chamon",9,"BFM mètres","Spécial","FM minutes","Ajoute 1 Atout à un objet en métal ou en retire 1 Défaut. Un de plus par +2 DR.",250],
+  ["L'Or des fous",4,"Contact","1","FM minutes","Le métal d'un objet non magique devient réellement de l'or, puis revient à la normale. Conséquences au choix du MJ.",250],
+  ["Métal changeant",5,"Contact","1","BFM Rounds","Un objet en métal non magique se plie avec un Test de Force Accessible (+20), ou se travaille finement avec un Test de Métier Accessible (+20).",250],
+  ["Plume de plomb",5,"FM mètres","ZdE BFM mètres","BFM Rounds","Pour tous ceux de la zone, au choix : Surchargé de deux paliers en plus, ou plus Surchargé du tout.",250],
+  ["Transmutation de Chamon",12,"FM mètres","ZdE BFM mètres","BFM Rounds","Projectile magique, BFM Dégâts dans la zone, ignore BE. +1 État Aveuglé, Assourdi et Sonné pour toute la durée, +1 PA, mais Suffocation. Un mort reste figé en métal.",250]
+]},
+{"k":"mort","nom":"La Mort","fam":"Magie des couleurs","rep":"Vent d'améthyste, Shyish","col":"#7d3c98","reg":"Tu peux donner +1 État Exténué à chaque cible vivante de tes sorts (un seul à la fois par cible).","l":[
+  ["Caresse de Laniph",7,"Contact","Spécial","Instantané","Projectile magique, Dégâts +6, ignore BE et PA. Tu récupères 1 Blessure par tranche de 2 infligées.",251],
+  ["Dernières paroles",6,"Contact","1","BFM Rounds","Tu parles avec l'âme d'un mort de moins d'un jour. Elle peut se taire, mais ne ment pas.",251],
+  ["La Faux de Shyish",6,"Toi","Toi","BFM Rounds","Une faux magique (Arme d'hast), Dégâts BFM+3. Les Morts-vivants ne gagnent pas d'Avantage quand ils sont Engagés avec toi.",251],
+  ["Le Voile violet de Shyish",9,"Toi","Toi","BFM Rounds","+BFM PA partout et Peur 1. +1 en Peur par +2 DR.",251],
+  ["Mort rapide",6,"Contact","Spécial","Instantané","Achève une cible à 0 Blessure qui a au moins 2 Blessures Critiques. Elle ne pourra pas revenir en mort-vivant.",251],
+  ["Sanctifier",10,"Contact","ZdE BFM mètres","FM minutes","Un cercle que les Morts-vivants ne peuvent franchir ni dans un sens ni dans l'autre.",251],
+  ["Vol de vie",7,"FM mètres","1","Instantané","Projectile magique, Dégâts +6, ignore les PA, +1 État Exténué. Tu perds tes États Exténué et guéris la moitié des Blessures infligées (arrondi au supérieur).",251],
+  ["Vortex d'âmes",8,"FM mètres","ZdE BFM mètres","Instantané","+1 État Brisé dans la zone. Contre les Morts-vivants : Projectile magique, Dégâts +10, ignore BE et PA.",251]
+]},
+{"k":"ombres","nom":"Les Ombres","fam":"Magie des couleurs","rep":"Ulgu","col":"#6b6f75","reg":"Tes sorts ignorent tous les PA non magiques.","l":[
+  ["Destrier d'Ombre",6,"BFM mètres","1","jusqu'au prochain lever de soleil","Invoque un cheval de monte infatigable. À l'abri du soleil, il a aussi Éthéré, Infravision, Magique, Insensible à la douleur, Furtif, Foulée, Peur 1 et Protection (9+). Chevaucher : +20 pour un mage des Ombres, –20 pour les autres. Disparaît à l'aube : gare à la chute.",252],
+  ["Illusion",8,"FM mètres","ZdE BI mètres","FM minutes","Une image de ton choix couvre la zone et trompe tous ceux sans Seconde vue. Avec : Test de Perception Complexe (–10) pour la remarquer. Une Action et un Test de Focalisation Difficile (–20) pour l'animer.",252],
+  ["Jumeau maléfique",10,"Toi","Toi","BInt minutes","Tu prends l'apparence d'un humanoïde que tu connais bien. Seconde vue : Test de Perception Complexe (–10) pour remarquer le déguisement.",252],
+  ["Linceul d'Invisibilité",8,"Contact","1","BFM Rounds","La cible devient invisible. Seconde vue : Test de Perception Intermédiaire (+0) pour sentir une présence. S'arrête si elle attaque ou fait du bruit.",252],
+  ["Miasme mystifiant",6,"FM mètres","ZdE BFM mètres","BFM Rounds","+1 État Aveuglé, Assourdi et Exténué dans la brume (sauf mages des Ombres). Se déplacer : Perception Intermédiaire (+0) ou À Terre. Si on le dissipe : Initiative Facile (+40) ou Sonné.",252],
+  ["Ombres étrangleuses",6,"BFM mètres","1","BFM Rounds","+1 État Exténué ; la cible ne peut plus parler et subit la Suffocation.",252],
+  ["Perte de mémoire",6,"1 mètre","1","FM minutes","La cible t'oublie. À la fin, Test d'Intelligence Accessible (+20) ou l'oubli devient permanent jusqu'à dissipation.",252],
+  ["Portail d'Ombre",8,"FM mètres","Toi","Instantané","Tu te téléportes jusqu'à FM mètres. Les ennemis Engagés avec toi au départ ou à l'arrivée sont Surpris.",252]
+]},
+{"k":"vie","nom":"La Vie","fam":"Magie des couleurs","rep":"Vent de jade, Ghyran","col":"#2e8b57","reg":"+10 pour incanter ou focaliser dans la nature. Les vivants ciblés perdent leurs États Exténué et Hémorragique ; les Morts-vivants subissent +BFM Dégâts qui ignorent BE et PA.","l":[
+  ["Configuration du terrain",5,"BI kilomètres","Toi","Spécial","Après 1 minute de contact avec le sol, tu as en tête la carte naturelle des environs. +1 minute à chaque extension de portée.",253],
+  ["Don de Vie",8,"BFM mètres","Spécial","Spécial","Ranime une rivière, un puits, un champ (récolte mûre aussitôt) ou un animal domestique malade.",253],
+  ["Eau de la terre",8,"Toi","Toi","Instantané","Tu t'enfonces dans le sol et ressors au Round suivant jusqu'à FM mètres plus loin (+FM par +2 DR). Ne traverse pas la pierre. Les ennemis Engagés à la sortie sont Surpris.",253],
+  ["Écorce",3,"Contact","1","BFM Rounds","+2 au Bonus d'Endurance, mais –10 en Agilité et Dextérité.",253],
+  ["Forêt d'épines",6,"FM mètres","ZdE BFM mètres","BFM Rounds","Des ronces couvrent un sol en terre. Traverser à pied : Agilité Difficile (–20) ou 1 État Hémorragique et 1 État Empêtré (Force égale à ta FM). Sans effet sur les mages de la Vie.",253],
+  ["Graisse de la terre",4,"Contact","1","BFM jours","La cible n'a besoin ni de manger ni de boire.",254],
+  ["Régénération",6,"Contact","1","BFM Rounds","La cible gagne le Trait Régénération.",254],
+  ["Sang de la Terre",6,"Toi","ZdE BFM mètres","BFM Rounds","Pieds nus au sol : toutes les créatures en contact direct avec la terre dans la zone guérissent BFM Blessures au début de chaque Round.",254]
+]},
+{"k":"naturelle","nom":"La Magie naturelle","fam":"Autres domaines","rep":"Sorciers de village","col":"#7a8b3a","reg":"Aucun sort sans composant : on en trouve DR+1 avec Savoir (Herboristerie), ou ils s'achètent 5 sous pièce.","l":[
+  ["Bonne Volonté",0,"Toi","ZdE BSoc mètres","BFM Rounds","+10 aux Tests de Sociabilité dans la zone. Animosité et Haine n'ont plus d'effet.",254],
+  ["Charme protecteur",0,"Contact","Spécial","BFM jours","Une breloque donne le Talent Résistance à la magie à son porteur (sans effet s'il l'a déjà).",254],
+  ["Chevaucher l'Obscurité",0,"Toi","Toi","BFM minutes","Ton esprit quitte ton corps : invisible, il traverse tout obstacle non magique mais ne peut agir sur rien. Si ton corps est tué, il erre à jamais.",254],
+  ["Nepenthès",0,"Contact","Spécial","BFM Rounds","Qui boit la potion pendant la durée peut choisir d'oublier quelqu'un pour toujours.",254],
+  ["Panacée",0,"Contact","Spécial","BFM Rounds","La décoction guérit BFM Blessures et une maladie. Une maladie de plus par +2 DR.",254],
+  ["Séparer les branches",0,"Toi","Toi","FM minutes","Tu vois les esprits, les démons et les créatures invisibles.",255]
+]},
+{"k":"sorcellerie","nom":"La Sorcellerie","fam":"Autres domaines","rep":"Sorciers dissidents","col":"#8b4513","reg":"Tu peux infliger 1 État Hémorragique à toute cible. Chaque jet d'Incantation Imparfaite coûte 1 Point de Corruption. Sans ingrédient, jet d'Incantation Imparfaite Mineure obligatoire. Un ingrédient coûte le NI du sort en sous.","l":[
+  ["Dégradation",14,"BFM mètres","Spécial","Spécial","Gâte un puits, un champ (en une nuit) ou un animal domestique, qui ne produit plus rien et meurt en 10 – DR jours.",255],
+  ["Horreur obsédante",8,"Contact","ZdE (un lieu unique)","FM jours","Hante un lieu. Qui y entre (sauf sorcier du domaine) gagne 1 État Exténué ; puis Calme Intermédiaire (+0) ou +1 Exténué et 1 Brisé jusqu'à sa sortie.",255],
+  ["Malédiction de douleur paralysante",10,"FM mètres","1","BFM Rounds","Tu poignardes une poupée. Jambe ou bras : inutilisable. Corps : +1 Exténué et Résistance Difficile (–20) ou À Terre. Tête : 1 Sonné et Résistance Accessible (+20) ou Inconscient. Une Action et un Test de Focalisation pour changer d'endroit.",255],
+  ["Malédiction de malchance",8,"BFM kilomètres","1","BFM jours","Il faut un objet ou un cheveu de la cible. –10 à tous ses Tests, et elle ne peut plus dépenser de Points de Chance.",255],
+  ["Mauvais œil",6,"FM mètres","Spécial","Instantané","Test opposé Intimidation/Calme en ajoutant ton DR d'incantation. 1 État Exténué par tranche de 2 DR d'écart ; au-delà de 6, elle est aussi Brisée.",255],
+  ["Menace rampante",6,"FM mètres","1","BFM Rounds","Chaque cible est Engagée par une nuée de rats géants, d'araignées géantes ou de serpents. Une Action et un Test d'Emprise sur les animaux Intermédiaire (+0) pour changer de cible.",256]
+]},
+{"k":"demono","nom":"La Démonologie","fam":"Magie noire","rep":"Domaine proscrit","col":"#5b1a1a","reg":"Invoquer, lier et contrôler les démons. L'usage de ce domaine est interdit.","l":[
+  ["Destruction de Démon Mineur",6,"FM mètres","1","BFM Rounds","Un Démoniaque à la FM inférieure à la tienne perd BFM Blessures, sans BE ni PA. Tu gagnes +10 dans une Caractéristique au choix pour la durée.",256],
+  ["Détection de démon",4,"FM mètres","Spécial","Instantané","Tu sais s'il y a un démon actif à portée, même lié à un objet ou possédant quelqu'un.",256],
+  ["Manifestation de Démon Mineur",8,"BFM mètres","Spécial","BFM Rounds","Fait apparaître un Démon Mineur. Test opposé Focalisation (Dhar)/Force Mentale : réussi, il exécute un ordre à la lettre puis disparaît ; raté, il attaque.",256],
+  ["Octogramme",10,"Contact","ZdE (diamètre maximum égal au BFM)","FM minutes","Un Démoniaque ne peut ni entrer ni sortir du tracé, sauf si sa FM vaut au moins le double de la tienne.",256]
+]},
+{"k":"necro","nom":"La Nécromancie","fam":"Magie noire","rep":"Pure hérésie","col":"#3d4a3a","reg":"Maîtriser la mort et relever les cadavres. Considérée comme la forme de magie la plus infecte.","l":[
+  ["Crâne hurlant",8,"FM mètres","Spécial","Instantané","Un crâne de feu file tout droit à travers les obstacles : Projectile magique, BFM Dégâts, sauf sur les Morts-vivants. Test de Calme Intermédiaire (+0) par Blessure subie ou 1 État Brisé.",256],
+  ["L'appel de Vanhel",6,"FM mètres","Spécial","Instantané","BInt Morts-vivants gagnent tous une Action, ou tous un Mouvement, gratuit. +BInt cibles par +2 DR.",256],
+  ["Réanimation",8,"FM mètres","ZdE BFM mètres","Jusqu'au lever du soleil","Relève BFM + DR corps en zombies ou squelettes, À Terre, qui obéissent à des ordres simples. Autant de plus par +2 DR. Ils s'effondrent si tu meurs ou deviens Inconscient.",257],
+  ["Relever les morts",8,"FM mètres","ZdE BFM mètres","Jusqu'au lever du soleil","DR+1 Squelettes sortent du sol, À Terre, et obéissent à des ordres simples. +DR par +2 DR. Ils s'effondrent si tu meurs ou deviens Inconscient.",257]
+]},
+{"k":"nurgle","nom":"Nurgle","fam":"Magie du Chaos","rep":"Maladie et pourriture","col":"#6b7d2a","reg":"Un seul sort dans le livre de base, à ajouter aux sorts d'Arcane et de Démonologie pour tes cultistes.","l":[
+  ["Flot de Corruption",9,"Spécial","Spécial","Instantané","Attaque de Souffle immédiate : Projectile magique, BE Dégâts, ignore les PA, avec Corrosif et Poison. Plus de Blessures que son BE : Résistance Intermédiaire (+0) ou Infection du Sang. +2 Dégâts par +2 DR.",257]
+]},
+{"k":"slaanesh","nom":"Slaanesh","fam":"Magie du Chaos","rep":"Excès et tourments","col":"#b0578d","reg":"Un seul sort dans le livre de base, à ajouter aux sorts d'Arcane et de Démonologie pour tes cultistes.","l":[
+  ["Consentement",5,"FM mètres","1","BFM Rounds","L'Initiative de la cible tombe à 10. Elle se déplace au hasard en ressassant ses regrets, et n'agit que si elle réussit un Test de Calme Intermédiaire (+0).",257]
+]},
+{"k":"tzeentch","nom":"Tzeentch","fam":"Magie du Chaos","rep":"Changement et trahison","col":"#2a7f9e","reg":"Un seul sort dans le livre de base, à ajouter aux sorts d'Arcane et de Démonologie pour tes cultistes.","l":[
+  ["Trahison de Tzeentch",6,"FM mètres","1","BFM Rounds","La cible n'a plus ni Talents ni Augmentations de Compétences : tous ses Tests se font sur la Caractéristique brute.",257]
+]}
+];
+const SORTS=DOMAINES.flatMap(d=>d.l.map(a=>({g:d.k,nom:a[0],ni:a[1],por:a[2],cib:a[3],dur:a[4],ef:a[5],p:a[6]})));
+
+// Prix : "2 CO 5/–", "4 sc", "18/2", "ND"…
+function catPrix(p){
+  if(p==='ND')return "Ne s'achète pas";
+  const r=[],pl=(n,a,b)=>r.push(n+' '+(n==='1'?a:b));
+  let m=p.match(/(\d+) CO/);if(m)pl(m[1],"couronne d'or","couronnes d'or");
+  m=p.match(/(\d+|–)\/(\d+|–)/);
+  if(m){if(m[1]!=='–')pl(m[1],"pistole d'argent","pistoles d'argent");if(m[2]!=='–')pl(m[2],'sou de cuivre','sous de cuivre');}
+  m=p.match(/(\d+) sc/);if(m)pl(m[1],'sou de cuivre','sous de cuivre');
+  return r.length?r.join(', ')+(/\+$/.test(p)?' ou plus':''):p;
+}
+function catRow(l,v){return v===''||v==null?'':`<tr><th>${l}</th><td>${v}</td></tr>`;}
+
+// Catalogue générique : liste + fiche (à droite sur grand écran, sous la ligne sur téléphone)
+// o : items, groups [[clé,titre]], right(item), text(item), card(item), vide, picker, head()
+const CATS={};
+function makeCat(id,o){
+  const $=x=>document.getElementById(id+'_'+x),c={sel:-1,grp:''};
+  const sel=$('group'),names=Object.fromEntries(o.groups);
+  if(sel){
+    sel.innerHTML='<option value="">'+o.tous+'</option>'+o.groups.map(g=>`<option value="${g[0]}">${g[1]}</option>`).join('');
+    sel.onchange=()=>{c.grp=sel.value;c.render();};
+  }
+  $('search').oninput=()=>c.render();
+  c.render=()=>{
+    const s=arsNorm($('search').value.trim()),pick=o.picker&&!s&&!c.grp;
+    $('head').innerHTML=o.head?o.head(c,s):'';
+    $('list').parentNode.style.display=pick?'none':'';
+    let h='',cur=null;
+    if(!pick)o.items.forEach((w,i)=>{
+      if(c.grp&&w.g!==c.grp&&!(o.picker&&s))return;
+      if(s&&!arsNorm(o.text(w)+' '+names[w.g]).includes(s))return;
+      if(w.g!==cur){cur=w.g;if(!(o.picker&&!s))h+=`<div class="ars-group">${names[cur]}</div>`;}
+      h+=`<button type="button" class="ars-item" data-i="${i}" aria-expanded="false"><span>${w.nom}</span><span class="ars-dg">${o.right(w)}</span></button>`;
+    });
+    $('list').innerHTML=h||'<div class="ars-empty">Rien ne correspond. Essaie un autre mot.</div>';
+    c.show();
+  };
+  $('list').onclick=e=>{const b=e.target.closest('.ars-item');if(b)c.open(+b.dataset.i);};
+  c.open=i=>{
+    c.sel=(c.sel===i&&arsNarrow.matches)?-1:i;c.show();
+    const b=$('list').querySelector(`.ars-item[data-i="${i}"]`);
+    if(b&&c.sel===i&&arsNarrow.matches)b.scrollIntoView({block:'start'});
+  };
+  c.show=()=>{
+    const old=$('list').querySelector('.ars-card');if(old)old.remove();
+    const w=o.items[c.sel],card=w?`<div class="ars-card">${o.card(w,c.sel)}</div>`:'';
+    $('list').querySelectorAll('.ars-item').forEach(b=>{
+      const on=+b.dataset.i===c.sel;b.classList.toggle('sel',on);b.setAttribute('aria-expanded',on);
+      if(on&&arsNarrow.matches)b.insertAdjacentHTML('afterend',card);
+    });
+    $('side').innerHTML=arsNarrow.matches?'':(card||`<div class="ars-empty">${o.vide}</div>`);
+  };
+  c.setGroup=g=>{c.grp=g;c.sel=-1;$('search').value='';if(sel)sel.value=g;c.render();};
+  arsNarrow.addEventListener('change',c.show);
+  CATS[id]=c;c.render();
+}
+function catAddBtn(fn,i){return `<button class="btn" onclick="${fn}(${i},this)">Ajouter à ${arsEsc(charNom())}</button><span class="ars-ok" role="status"></span>`;}
+function catAdded(btn){btn.nextElementSibling.textContent='Ajouté dans son onglet Combat';}
+
+makeCat('armures',{
+  items:ARMURES.map(a=>({g:a[0],nom:a[1],prix:a[2],enc:a[3],dispo:a[4],pen:a[5],loc:a[6],pa:a[7],q:a[8]?a[8].split(','):[]})),
+  groups:Object.entries(ARM_T).map(([k,v])=>[k,v[0]]),tous:'Toutes les armures',vide:'Choisis une armure dans la liste pour voir sa fiche.',
+  right:w=>w.pa+' PA',text:w=>[w.nom,w.loc,w.q.join(' ')].join(' '),
+  card:(w,i)=>`<h3>${w.nom}</h3><div class="ars-sub">${ARM_T[w.g][0]}</div>
+    <div class="ars-dmg"><span>Protection</span><strong>${w.pa} PA</strong><span>${w.loc==='Tous'?'partout':w.loc}</span></div>
+    <table class="ars-stats"><tbody>${catRow('Pénalité',w.pen||'Aucune')}${catRow('Encombrement',w.enc+(+w.enc?` (${w.enc-1} si elle est portée)`:''))}${catRow('Prix',catPrix(w.prix))}${catRow('Disponibilité',w.dispo)}${catRow('Livre','p. '+(w.g==='rapide'?301:300))}</tbody></table>
+    ${w.q.map(q=>`<div class="ars-q${ARM_Q[q][0]==='d'?' def':''}"><b>${q}</b> : ${ARM_Q[q][1]}</div>`).join('')}
+    ${ARM_T[w.g][1]?`<div class="ars-note">${ARM_T[w.g][1]}</div>`:''}${catAddBtn('armureAdd',i)}`
+});
+document.getElementById('armures_foot').innerHTML='<div class="ars-note"><b>Dévier un Critique :</b> si le coup touche un endroit protégé, tu peux sacrifier 1 PA de l\'armure pour ignorer la Blessure Critique (les Blessures normales restent).</div><div class="ars-note"><b>Réparer :</b> 10 % du prix par PA perdu, 30 % si la pièce est complètement brisée.</div>';
+function armureAdd(i,b){
+  const a=ARMURES[i];
+  armors.push({name:a[1],loc:a[6],enc:a[3],pa:a[7],atout:a[8].replace(/,/g,', ')});
+  renderArmors();markUnsaved();catAdded(b);
+}
+
+const EQUIP_N=Object.fromEntries(EQUIP_G.map(g=>[g[0],g]));
+makeCat('equip',{
+  items:EQUIP.map(a=>({g:a[0],nom:a[1],prix:a[2],enc:a[3],dispo:a[4],cont:a[5],note:a[6]})),
+  groups:EQUIP_G.map(g=>[g[0],g[1]]),tous:'Tout l\'équipement',vide:'Choisis un objet dans la liste pour voir sa fiche.',
+  right:w=>w.prix,text:w=>w.nom+' '+w.note,
+  card:(w,i)=>`<h3>${w.nom}</h3><div class="ars-sub">${EQUIP_N[w.g][1]}</div>
+    <table class="ars-stats"><tbody>${catRow('Prix',catPrix(w.prix))}${catRow('Encombrement',w.enc==='–'?'':w.enc==='ND'?'Ne se transporte pas':w.enc)}${catRow('Peut contenir',w.cont&&w.cont!=='–'?w.cont+" points d'Encombrement":'')}${catRow('Disponibilité',w.dispo==='ND'?'':w.dispo)}${catRow('Livre','p. '+EQUIP_N[w.g][2])}</tbody></table>
+    ${w.note?`<div class="ars-q">${w.note}</div>`:''}${/\/nuit$/.test(w.nom)?'':catAddBtn('equipAdd',i)}`
+});
+document.getElementById('equip_foot').innerHTML='<div class="ars-note"><b>Trouver un objet :</b> Commune, toujours en stock. Limitée : 30 % au village, 60 % en ville, 90 % en cité. Rare : 15 %, 30 %, 45 %. Exotique : jamais en stock, sauf si tu en décides autrement.</div><div class="ars-group">Mercenaires et services (p. 309)</div><div class="svc-wrap"><table class="svc"><thead><tr><th>Qui</th><th>Travail rapide</th><th>Journée</th><th>Semaine</th><th>Remarque</th></tr></thead><tbody>'+MERCENAIRES.map(m=>'<tr>'+m.map((x,i)=>i?`<td>${x}</td>`:`<th>${x}</th>`).join('')+'</tr>').join('')+'</tbody></table></div>';
+function equipAdd(i,b){possessions.push(EQUIP[i][1]);renderPossessions();markUnsaved();catAdded(b);}
+
+// Remplace BFM, FM, BInt… par les valeurs de la fiche ouverte
+function sortCalc(t){
+  if(/de la cible/.test(t))return '';
+  let ok=false;
+  const v=t.replace(/BFM|BInt|BSoc|BI|BE|FM|Initiative|Intelligence/g,k=>{
+    const id={BFM:'fm_b',BInt:'int_b',BSoc:'soc_b',BI:'i_b',BE:'e_b',FM:'fm_c',Initiative:'i_c',Intelligence:'int_c'}[k];
+    const n=parseInt(document.getElementById(id).value)||0;if(n)ok=true;return n;
+  });
+  return ok?`<br><span style="font-weight:400">${v} pour ${arsEsc(charNom())}</span>`:'';
+}
+const DOM_N=Object.fromEntries(DOMAINES.map(d=>[d.k,d]));
+const SORT_LEG='<div class="cat-legend">NI : Niveau d\'Incantation. FM : Force Mentale, BFM : son bonus. BInt, BI, BE : bonus d\'Intelligence, d\'Initiative, d\'Endurance. ZdE : zone d\'effet (diamètre). DR : degrés de réussite.</div>';
+makeCat('sorts',{
+  picker:true,items:SORTS,groups:DOMAINES.map(d=>[d.k,d.nom]),vide:'Choisis un sort dans la liste pour voir sa fiche.',
+  right:w=>'NI '+w.ni,text:w=>w.nom+' '+w.ef,
+  head:(c,s)=>{
+    if(s)return SORT_LEG;
+    if(!c.grp){
+      let h='',f='';
+      DOMAINES.forEach(d=>{
+        if(d.fam!==f){h+=(f?'</div>':'')+`<div class="dom-fam">${d.fam}</div><div class="dom-grid">`;f=d.fam;}
+        h+=`<button type="button" class="dom-btn" onclick="CATS.sorts.setGroup('${d.k}')"><i style="background:${d.col}"></i><b>${d.nom}</b><span>${d.rep}, ${d.l.length} sort${d.l.length>1?'s':''}</span></button>`;
+      });
+      return h+'</div>';
+    }
+    const d=DOM_N[c.grp];
+    return `<div class="dom-head"><button type="button" class="btn" onclick="CATS.sorts.setGroup('')">← Tous les domaines</button><h3>${d.nom}</h3></div><div class="ars-note">${d.reg}</div>${SORT_LEG}`;
+  },
+  card:w=>`<h3>${w.nom}</h3><div class="ars-sub">${DOM_N[w.g].nom}, ${DOM_N[w.g].fam.toLowerCase()}</div>
+    <div class="ars-dmg"><span>Niveau d'Incantation</span><strong>${w.ni}</strong></div>
+    <div class="ars-q">${w.ef}</div>
+    <table class="ars-stats"><tbody>${catRow('Portée',w.por+sortCalc(w.por))}${catRow('Cible',w.cib+sortCalc(w.cib))}${catRow('Durée',w.dur+sortCalc(w.dur))}${catRow('Texte complet','livre p. '+w.p)}</tbody></table>`
+});
+
+loadAll();
 </script>
 </body>
 </html>
