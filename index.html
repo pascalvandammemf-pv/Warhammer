@@ -443,6 +443,82 @@ select{cursor:pointer}
   .section{border:1px solid var(--gold2);background:rgba(154,117,32,0.03)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
+/* ═══ PAGE JOUEUR ═══ */
+.pj-back,.joueur [data-mj]{display:none}
+.joueur .pj-back{display:block;margin-bottom:12px}
+.joueur{padding:8px}
+.joueur .outer-frame{border-width:3px;padding:3px}
+.joueur .parchment{padding:14px}
+.joueur .main-tab{flex:1 1 100px;padding:10px 6px}
+.pj-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.pj-head img{width:84px;height:84px;object-fit:cover;border:2px solid var(--gold)}
+.pj-head h2{font-family:'Cinzel',serif;font-size:28px;line-height:1.15;color:var(--blood);overflow-wrap:anywhere}
+.pj-head p{font-size:17px;color:#5a3508}
+.pj-head>div{flex:1;min-width:0}
+#view-fiche .btn,#pjd .btn{font-size:15px;min-height:48px;padding:10px 16px;text-transform:none;letter-spacing:0}
+.pj-cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:10px}
+.pj-c{border:2px solid var(--gold);background:rgba(255,248,220,.75);padding:10px;text-align:center}
+.pj-c>span{display:block;font-size:16px;color:#5a3508;margin-bottom:6px}
+.pj-c>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pj-c strong{font-family:'Cinzel',serif;font-size:30px;color:var(--ink);white-space:nowrap}
+.pj-c strong.low{color:#a01000}
+.pj-pm{width:56px;height:56px;flex:none;font-size:30px;line-height:1;font-weight:700;color:var(--blood);background:rgba(154,117,32,.14);border:1px solid var(--gold2);cursor:pointer;touch-action:manipulation}
+.pj-pm:active{background:rgba(154,117,32,.4)}
+.pj-line{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px;margin-bottom:6px}
+.pj-line b{color:var(--blood);font-size:20px}
+.pj-h{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:'Cinzel',serif;font-size:18px;font-weight:700;color:var(--blood);border-bottom:2px solid var(--gold);margin:22px 0 10px;padding-bottom:4px;min-height:40px}
+.pj-car{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pj-car button,.pj-sk button{font-family:'IM Fell English',Georgia,serif;color:var(--ink);background:rgba(255,248,220,.6);border:1px solid var(--gold2);cursor:pointer;touch-action:manipulation}
+.pj-car button{padding:8px 2px;min-height:78px}
+.pj-car span{display:block;font-size:15px;color:#5a3508}
+.pj-car b{display:block;font-size:26px;line-height:1.1}
+.pj-car small{font-size:14px;color:#5a3508}
+.pj-sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.pj-sk button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:6px 12px;font-size:18px;text-align:left}
+.pj-sk button b{font-size:22px;color:var(--blood)}
+.pj-sk button.tr{border-left:5px solid var(--blood)}
+.pj-w{border:1px solid var(--gold2);background:rgba(255,248,220,.6);padding:12px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;font-size:17px;line-height:1.4}
+.pj-w h3{font-size:21px;color:var(--blood)}
+.pj-w .btn{grid-row:span 2}
+.pj-arm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:16px}
+.pj-arm div{border:1px solid var(--gold2);background:rgba(255,248,220,.6);padding:8px}
+.pj-arm b{display:block;font-size:26px}
+.pj-ul{list-style:none;font-size:18px;line-height:1.45}
+.pj-ul li{padding:8px 0;border-top:1px solid rgba(196,162,68,.5)}
+.pj-ul li:first-child{border-top:0}
+.pj-ul small{display:block;font-size:16px;color:#5a3508}
+#view-fiche .lx{padding:4px 0}
+#pjd{margin:auto;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;border:4px double var(--gold);background:var(--parch);color:var(--ink);padding:18px}
+#pjd::backdrop{background:rgba(13,6,0,.75)}
+#pjd h3{font-family:'Cinzel',serif;font-size:22px;color:var(--blood)}
+#pjd label{font-size:15px;letter-spacing:0;text-transform:none;margin:14px 0 4px}
+#pjd select{font-size:18px;min-height:52px;padding:8px}
+#pjd input{font-size:30px;font-weight:700;min-height:64px;border:2px solid var(--blood)}
+#pjd .big{font-family:'Cinzel',serif;font-size:24px;font-weight:700;margin:14px 0;min-height:64px;line-height:1.3}
+#pjd .big small{display:block;font-family:'IM Fell English',Georgia,serif;font-size:17px;font-weight:400;color:#5a3508}
+/* l'éditeur complet, agrandi pour le doigt */
+@media screen{
+.joueur #view-perso .title-bar,.joueur #view-perso .ornament{display:none}
+.joueur #view-perso input:not([type=checkbox]):not([type=file]),.joueur #view-perso select,.joueur #view-perso textarea{font-size:16px!important;min-height:44px;padding:6px 8px}
+.joueur #view-perso label,.joueur #view-perso .row-label,.joueur #view-perso .skills-header,.joueur #view-perso .weapons-header,.joueur #view-perso .carac-table th,.joueur #view-perso .cost-table,.joueur #view-perso .cost-table th,.joueur #view-perso .cost-badge,.joueur #view-perso .save-status,.joueur #view-perso .skill-carac,.joueur #view-perso [style*="font-size:8px"],.joueur #view-perso [style*="font-size:9px"],.joueur #view-perso [style*="font-size:10px"]:not(input):not(textarea),.joueur #view-perso [style*="font-size:11px"]{font-size:14px!important;letter-spacing:0;text-transform:none}
+.joueur #view-perso .skill-name{font-size:17px}
+.joueur #view-perso .section-title,.joueur #view-perso .import-zone-title{font-size:15px;letter-spacing:1px}
+.joueur #view-perso .info-box,.joueur #view-perso .xp-history,.joueur #view-perso .xp-sub,.joueur #view-perso .xp-label,.joueur #view-perso .import-zone-sub,.joueur #view-perso .import-result{font-size:15px;letter-spacing:0}
+.joueur #view-perso .btn{font-size:14px!important;min-height:46px;padding:8px 14px}
+.joueur #view-perso .tab{font-size:14px;min-height:46px;padding:8px 14px;text-transform:none}
+.joueur #view-perso .wound-box{width:44px;height:44px}
+.joueur #view-perso .del-btn{font-size:28px;min-width:44px;min-height:44px;color:var(--blood)}
+.joueur #view-perso .skills-cols{grid-template-columns:minmax(0,1fr)}
+.joueur #view-perso .skills-cols>div+div>.skills-header{display:none}
+.joueur #view-perso .skill-row,.joueur #view-perso .skills-header{grid-template-columns:minmax(0,1fr) 80px 74px 64px 66px;gap:8px}
+.joueur #view-perso .talent-row,.joueur #view-perso [style*="1fr 55px 1fr 24px"]{grid-template-columns:minmax(0,1fr) 64px minmax(0,1.3fr) 44px!important}
+.joueur #view-perso .weapons-header,.joueur #view-perso .weapon-row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 52px 78px minmax(0,1.3fr) 78px 44px}
+.joueur #view-perso [style*="1fr 80px 55px 75px 80px 24px"]{grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 56px 56px minmax(0,1fr) 44px!important}
+.joueur #view-perso .carac-table td input{font-size:18px!important;padding:2px;min-width:0}
+.joueur #view-perso .row-label{white-space:normal}
+.joueur .ars-item{font-size:18px;min-height:52px}
+}
+@media(max-width:600px){.pj-car{grid-template-columns:repeat(4,1fr)}.pj-arm{grid-template-columns:repeat(2,1fr)}}
 /* ═══ LANCER UN SORT ═══ */
 #cb_sp .cb-det{margin:14px 0;border-color:var(--gold);background:rgba(255,248,220,.75)}
 .sp-ef{font-size:15px;line-height:1.45;border-left:3px solid var(--gold);padding:4px 0 4px 10px;margin:10px 0}
@@ -584,6 +660,7 @@ select{cursor:pointer}
   <nav class="main-nav no-print" aria-label="Onglets">
     <button type="button" class="main-tab go-home" data-view="home" aria-pressed="true" onclick="showMain('home')">Accueil</button>
     <button type="button" class="main-tab" data-view="perso" aria-pressed="false" onclick="showMain('perso')">Personnages</button>
+    <button type="button" class="main-tab" data-view="fiche" aria-pressed="false" onclick="showMain('fiche')" hidden>Ma fiche</button>
     <button type="button" class="main-tab" data-view="groupe" aria-pressed="false" onclick="showMain('groupe')">Groupe</button>
     <button type="button" class="main-tab" data-view="combat" aria-pressed="false" onclick="showMain('combat')">Combat</button>
     <button type="button" class="main-tab" data-view="ennemis" aria-pressed="false" onclick="showMain('ennemis')">Ennemis</button>
@@ -597,8 +674,13 @@ select{cursor:pointer}
     <button type="button" class="main-tab" id="tab_regles_chat" data-view="chat" aria-pressed="false" onclick="showMain('chat')" hidden>Règles</button>
   </nav>
 
+  <!-- ═══ PAGE JOUEUR : MA FICHE ═══ -->
+  <div id="view-fiche" class="main-view no-print"><div id="pj_box"></div></div>
+  <dialog id="pjd" aria-labelledby="pjd_t"></dialog>
+
   <!-- ═══ VUE PERSONNAGES ═══ -->
   <div id="view-perso" class="main-view">
+  <button type="button" class="btn pj-back no-print" onclick="showMain('fiche')">Retour à ma fiche</button>
   <div class="char-bar no-print" id="char_bar"></div>
 
   <div class="title-bar">
@@ -1420,6 +1502,8 @@ function showResult(msg,ok){
 
 // ── SAUVEGARDE ──
 let saveTimer=null;
+// Page des joueurs : même fichier, ouvert avec ?joueur
+const PJ=/[?&]joueur\b/.test(location.search);
 function markUnsaved(){
   document.getElementById('save_status').textContent='● Non sauvegardé';
   document.getElementById('save_status').className='save-status unsaved';
@@ -1642,9 +1726,9 @@ let talents=[];
 function renderTalents(){
   document.getElementById('talents_list').innerHTML=talents.length?talents.map((t,i)=>`
     <div class="talent-row">
-      <input type="text" value="${t.name}" oninput="talents[${i}].name=this.value;markUnsaved()" style="font-size:10px">
-      <input type="text" value="${t.niv||'—'}" oninput="talents[${i}].niv=this.value;markUnsaved()" style="text-align:center;font-size:10px">
-      <input type="text" value="${t.desc||''}" placeholder="Description..." oninput="talents[${i}].desc=this.value;markUnsaved()" style="font-size:10px">
+      <input type="text" value="${arsEsc(t.name)}" oninput="talents[${i}].name=this.value;markUnsaved()" style="font-size:10px">
+      <input type="text" value="${arsEsc(t.niv||'—')}" oninput="talents[${i}].niv=this.value;markUnsaved()" style="text-align:center;font-size:10px">
+      <input type="text" value="${arsEsc(t.desc||'')}" placeholder="Description..." oninput="talents[${i}].desc=this.value;markUnsaved()" style="font-size:10px">
       <button class="del-btn no-print" onclick="talents.splice(${i},1);renderTalents();markUnsaved()">×</button>
     </div>`).join(''):'<div style="font-size:10px;color:#8b6914;text-align:center;padding:8px">Aucun talent</div>';
 }
@@ -1654,12 +1738,12 @@ let weapons=[];
 function renderWeapons(){
   document.getElementById('weapons_list').innerHTML=weapons.length?weapons.map((w,i)=>`
     <div class="weapon-row">
-      <input type="text" value="${w.name}" oninput="weapons[${i}].name=this.value;markUnsaved()" style="font-size:10px">
-      <input type="text" value="${w.groupe||''}" oninput="weapons[${i}].groupe=this.value;markUnsaved()" style="font-size:10px;text-align:center">
-      <input type="text" value="${w.enc||'0'}" oninput="weapons[${i}].enc=this.value;markUnsaved()" style="font-size:10px;text-align:center">
-      <input type="text" value="${w.portee||'—'}" oninput="weapons[${i}].portee=this.value;markUnsaved()" style="font-size:10px;text-align:center">
-      <input type="text" value="${w.atout||'—'}" oninput="weapons[${i}].atout=this.value;markUnsaved()" style="font-size:10px">
-      <input type="text" value="${w.degats||'—'}" oninput="weapons[${i}].degats=this.value;markUnsaved()" style="font-size:10px;text-align:center">
+      <input type="text" value="${arsEsc(w.name)}" oninput="weapons[${i}].name=this.value;markUnsaved()" style="font-size:10px">
+      <input type="text" value="${arsEsc(w.groupe||'')}" oninput="weapons[${i}].groupe=this.value;markUnsaved()" style="font-size:10px;text-align:center">
+      <input type="text" value="${arsEsc(w.enc||'0')}" oninput="weapons[${i}].enc=this.value;markUnsaved()" style="font-size:10px;text-align:center">
+      <input type="text" value="${arsEsc(w.portee||'—')}" oninput="weapons[${i}].portee=this.value;markUnsaved()" style="font-size:10px;text-align:center">
+      <input type="text" value="${arsEsc(w.atout||'—')}" oninput="weapons[${i}].atout=this.value;markUnsaved()" style="font-size:10px">
+      <input type="text" value="${arsEsc(w.degats||'—')}" oninput="weapons[${i}].degats=this.value;markUnsaved()" style="font-size:10px;text-align:center">
       <button class="del-btn no-print" onclick="weapons.splice(${i},1);renderWeapons();markUnsaved()">×</button>
     </div>`).join(''):'<div style="font-size:10px;color:#8b6914;text-align:center;padding:8px">Aucune arme</div>';
 }
@@ -1669,11 +1753,11 @@ let armors=[];
 function renderArmors(){
   document.getElementById('armor_list').innerHTML=armors.length?armors.map((a,i)=>`
     <div style="display:grid;grid-template-columns:1fr 80px 55px 75px 80px 24px;gap:3px;margin-bottom:3px;align-items:center">
-      <input type="text" value="${a.name}" oninput="armors[${i}].name=this.value;markUnsaved()" style="font-size:10px">
-      <input type="text" value="${a.loc||''}" oninput="armors[${i}].loc=this.value;markUnsaved()" style="font-size:10px;text-align:center">
-      <input type="text" value="${a.enc||'0'}" oninput="armors[${i}].enc=this.value;markUnsaved()" style="font-size:10px;text-align:center">
-      <input type="text" value="${a.pa||'0'}" oninput="armors[${i}].pa=this.value;markUnsaved()" style="font-size:10px;text-align:center">
-      <input type="text" value="${a.atout||''}" oninput="armors[${i}].atout=this.value;markUnsaved()" style="font-size:10px">
+      <input type="text" value="${arsEsc(a.name)}" oninput="armors[${i}].name=this.value;markUnsaved()" style="font-size:10px">
+      <input type="text" value="${arsEsc(a.loc||'')}" oninput="armors[${i}].loc=this.value;markUnsaved()" style="font-size:10px;text-align:center">
+      <input type="text" value="${arsEsc(a.enc||'0')}" oninput="armors[${i}].enc=this.value;markUnsaved()" style="font-size:10px;text-align:center">
+      <input type="text" value="${arsEsc(a.pa||'0')}" oninput="armors[${i}].pa=this.value;markUnsaved()" style="font-size:10px;text-align:center">
+      <input type="text" value="${arsEsc(a.atout||'')}" oninput="armors[${i}].atout=this.value;markUnsaved()" style="font-size:10px">
       <button class="del-btn no-print" onclick="armors.splice(${i},1);renderArmors();markUnsaved()">×</button>
     </div>`).join(''):'<div style="font-size:10px;color:#8b6914;text-align:center;padding:8px">Aucune armure</div>';
 }
@@ -1683,7 +1767,7 @@ let possessions=[];
 function renderPossessions(){
   document.getElementById('possessions_list').innerHTML=possessions.length?possessions.map((p,i)=>`
     <div style="display:flex;gap:4px;margin-bottom:3px;align-items:center">
-      <input type="text" value="${p}" oninput="possessions[${i}]=this.value;markUnsaved()" style="flex:1;font-size:10px">
+      <input type="text" value="${arsEsc(p)}" oninput="possessions[${i}]=this.value;markUnsaved()" style="flex:1;font-size:10px">
       <button class="del-btn no-print" onclick="possessions.splice(${i},1);renderPossessions();markUnsaved()">×</button>
     </div>`).join(''):'<div style="font-size:10px;color:#8b6914;text-align:center;padding:8px">Aucune possession</div>';
 }
@@ -1776,6 +1860,7 @@ function showMain(v){
   if(CATS[v])CATS[v].show();
   if(v==='combat')cbOpen();
   if(v==='groupe')grOpen();
+  if(v==='fiche')pjRender();
   if(v==='carnet')cnOpen();
   if(v==='sauve')svRender();
   if(v==='ennemis')renRender();
@@ -2881,7 +2966,7 @@ function lexify(root,self){
 }
 // Armes et armures qui portent un mot-clé
 function lexUsers(x){
-  if(x.g==='trait'||x.g==='psy')return ENS.map((e,i)=>[trList(e.traits).concat(e.armes.map(a=>a.nom)).map(t=>(trLex(t)||{}).nom).concat(e.pa.c&&x.nom==='Armure'?['Armure']:[]),arsEsc(e.nom),'ennemis',i]).filter(a=>a[0].includes(x.nom));
+  if(x.g==='trait'||x.g==='psy')return PJ?[]:ENS.map((e,i)=>[trList(e.traits).concat(e.armes.map(a=>a.nom)).map(t=>(trLex(t)||{}).nom).concat(e.pa.c&&x.nom==='Armure'?['Armure']:[]),arsEsc(e.nom),'ennemis',i]).filter(a=>a[0].includes(x.nom));
   if(x.g==='armure')return ARMURES.map((a,i)=>[a[8].split(','),a[1],'armures',i]).filter(a=>a[0].includes(x.nom));
   if(x.g!=='atout'&&x.g!=='defaut')return [];
   return ARS_W.map((w,i)=>[w.q.map(q=>q.replace(/ \d+$/,'')).concat(w.g==='pou'||w.g==='ing'?['Poudre noire','Dévastatrice']:[]),w.nom,'armes',i]).filter(a=>a[0].includes(x.nom));
@@ -3032,7 +3117,7 @@ makeCat('sorts',{
   card:(w,i)=>`<h3>${w.nom}</h3><div class="ars-sub">${DOM_N[w.g].nom}, ${DOM_N[w.g].fam.toLowerCase()}</div>
     <div class="ars-dmg"><span>Niveau d'Incantation</span><strong>${w.ni}</strong></div>
     <div class="ars-q">${w.ef}</div>
-    <table class="ars-stats"><tbody>${catRow('Portée',w.por+sortCalc(w.por))}${catRow('Cible',w.cib+sortCalc(w.cib))}${catRow('Durée',w.dur+sortCalc(w.dur))}${catRow('Texte complet','livre p. '+w.p)}</tbody></table><button class="btn" onclick="spFrom(${i})">Lancer ce sort</button>`
+    <table class="ars-stats"><tbody>${catRow('Portée',w.por+sortCalc(w.por))}${catRow('Cible',w.cib+sortCalc(w.cib))}${catRow('Durée',w.dur+sortCalc(w.dur))}${catRow('Texte complet','livre p. '+w.p)}</tbody></table><button class="btn" data-mj onclick="spFrom(${i})">Lancer ce sort</button>`
 });
 
 // ── RÈGLES : LIVRE LOCAL + CHAT ──
@@ -3843,7 +3928,7 @@ function grOpen(){
     ${row("Bonus d'Endurance",c=>c.f.be)}${row('Armure',c=>{const p=c.f.pa;return `<span style="font-size:14px">tête ${p.t}, bras ${p.b}<br>corps ${p.c}, jambes ${p.j}</span>`;})}
     ${sec('Compétences utiles')}${R.key.map(sk).join('')}
     ${grAll?sec('Autres compétences de base')+R.base.map(sk).join('')+(R.adv.length?sec('Compétences avancées')+R.adv.map(sk).join(''):'')+sec('Caractéristiques')+R.car.map(sk).join('')+sec('À savoir')+txt('Talents',c=>(c.d.tal||[]).map(t=>t.name).filter(Boolean).join(', '))+txt('Psychologie',c=>c.d.f_psycho)+txt('Motivation',c=>c.d.f_motivation)+txt('Ambition courte',c=>c.d.f_amb_ct)+txt('Ambition longue',c=>c.d.f_amb_lt):''}
-    </tbody></table></div><div class="en-act"><button class="btn" onclick="grAll=!grAll;grOpen()">${grAll?'Montrer moins':'Tout montrer'}</button><button class="btn" onclick="grChance()">Nouvelle séance : rendre la Chance</button></div>`;
+    </tbody></table></div><div class="en-act"><button class="btn" onclick="grAll=!grAll;grOpen()">${grAll?'Montrer moins':'Tout montrer'}</button><button class="btn" onclick="grChance()">Nouvelle séance : rendre la Chance</button>${window.claude?'':'<button class="btn" onclick="pjLink(this)">Copier le lien des joueurs</button>'}</div>`;
   T.querySelectorAll('td.txt').forEach(x=>lexify(x));
   grTestForm(R);
 }
@@ -4211,7 +4296,66 @@ function spFrom(i){
   sp$('det').open=true;if(w.g!=='arcane'&&w.g!=='mineurs')sp$('g').value=w.g;spFill('g');sp$('s').value=i;spFill('s');sp$('det').scrollIntoView({block:'start'});
 }
 
+// ── PAGE JOUEUR ──
+let pjAll=false;
+function pjLink(b){
+  const u=location.origin+location.pathname+'?joueur',ok=()=>{b.textContent='Lien copié';};
+  if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,()=>say('Le lien des joueurs : '+u));else say('Le lien des joueurs : '+u);
+}
+function pjData(){const d=gatherData();return {d,f:cbFromSheet(d)};}
+function pjTests(d){
+  const car={};GR_CAR.forEach(([k,,l])=>{car[l]=(parseInt(d[k+'_i'])||0)+(parseInt(d[k+'_a'])||0);});
+  const sk=baseSkills.map((s,i)=>({n:s.name,v:car[s.car]+((d.bSA||[])[i]||0),t:((d.bSA||[])[i]||0)>0,c:s.car})).concat((d.advS||[]).filter(s=>(s.name||'').trim()).map(s=>({n:s.name.trim(),v:(car[s.car]||0)+(parseInt(s.aug)||0),t:true,c:s.car})));
+  return {car,sk:sk.sort((a,b)=>a.n.localeCompare(b.n,'fr'))};
+}
+function pjRender(){
+  const b=cb$('pj_box'),e=arsEsc;
+  if(charIsBlank()&&roster.list.length<2){b.innerHTML='<div class="ars-empty" style="font-size:18px"><p>Ta fiche est encore vide.</p><button class="btn" style="margin-top:14px" onclick="showMain(\'perso\')">Remplir ou importer ma fiche</button></div>';return;}
+  const {d,f}=pjData(),{car,sk}=pjTests(d),n=k=>parseInt(d[k])||0,bl=v=>Math.floor(v/10),seuil=f.be+bl(car.FM),cor=n('f_corruption'),
+    cnt=(k,l,t,low)=>`<div class="pj-c"><span>${l}</span><div><button type="button" class="pj-pm" aria-label="${l} : moins 1" onclick="pjAdd('${k}',-1)">−</button><strong class="${low?'low':''}">${t}</strong><button type="button" class="pj-pm" aria-label="${l} : plus 1" onclick="pjAdd('${k}',1)">+</button></div></div>`,
+    h=(t,x)=>`<div class="pj-h"><span>${t}</span>${x||''}</div>`,li=(a,g)=>`<ul class="pj-ul">${a.map(g).join('')}</ul>`,
+    show=pjAll?sk:sk.filter(x=>x.t),tal=(d.tal||[]).filter(t=>(t.name||'').trim()),pos=(d.pos||[]).filter(p=>(p||'').trim()),notes=[['Psychologie','f_psycho'],['Motivation','f_motivation'],['Ambition à court terme','f_amb_ct'],['Ambition à long terme','f_amb_lt']].filter(x=>(d[x[1]]||'').trim()),src=cb$('portrait_img').getAttribute('src');
+  b.innerHTML=(roster.list.length>1?`<div class="char-bar">${roster.list.map(c=>`<button type="button" class="char-chip${c.id===roster.active?' active':''}" aria-pressed="${c.id===roster.active}" onclick="selectChar('${e(c.id)}');pjRender()">${e(c.id===roster.active?charNom():c.nom||'Personnage sans nom')}</button>`).join('')}</div>`:'')+
+    `<div class="pj-head">${src?`<img src="${e(src)}" alt="Portrait">`:''}<div><h2>${e(f.nom)}</h2><p>${e([d.f_race,d.f_carriere,d.f_statut].map(x=>(x||'').trim()).filter(Boolean).join(', '))}</p></div><button class="btn" onclick="showMain('perso')">Modifier</button></div>
+    <div class="pj-cnt">${cnt('w','Blessures',f.w+' / '+f.wmax,f.w<=f.wmax/3)}${cnt('f_chance','Chance',n('f_chance')+' / '+n('f_destin'))}${cnt('f_corruption','Corruption',cor+' / '+seuil,cor>seuil)}</div>
+    ${!f.w&&f.wmax?'<p class="ars-note" style="font-size:17px">À 0 Blessure : tu es À Terre, et tu perds connaissance après '+f.be+' Rounds sans soin.</p>':''}${cor>seuil?'<p class="ars-note" style="font-size:17px">Seuil de Corruption dépassé : préviens ton MJ.</p>':''}
+    <div class="pj-line"><span>Destin <b>${n('f_destin')}</b></span><span>Résilience <b>${n('f_resilience')}</b></span><span>Mouvement <b>${n('f_marche')}</b></span><span>PX disponibles <b>${xpCurrent}</b></span></div>
+    ${h('Caractéristiques')}<div class="pj-car">${GR_CAR.map(([,t,l])=>`<button type="button" data-t="${t}" data-v="${car[l]}"><span>${l}</span><b>${car[l]}</b><small>Bonus ${bl(car[l])}</small></button>`).join('')}</div>
+    ${h('Compétences',`<button class="btn" onclick="pjAll=!pjAll;pjRender()">${pjAll?'Seulement les miennes':'Toutes'}</button>`)}${show.length?`<div class="pj-sk">${show.map(x=>`<button type="button" class="${x.t?'tr':''}" data-t="${e(x.n)}" data-v="${x.v}"><span>${e(x.n)}</span><b>${x.v}</b></button>`).join('')}</div>`:'<p class="ars-q" style="font-size:17px">Aucune compétence améliorée. « Toutes » montre les compétences de base.</p>'}
+    ${h('Armes')}${f.arme.length?f.arme.map((w,i)=>{const m=w.deg.replace(/\s/g,'').replace('–','-').match(/^(BF)?([+-]?\d+)?$/i),x=m&&(m[1]||m[2])?(m[1]?f.bf:0)+(parseInt(m[2])||0):null,o=(d.wep||[]).filter(y=>y.name)[i];return `<div class="pj-w"><h3>${e(w.nom)}</h3><button type="button" class="btn" data-t="${e(w.nom)}" data-v="${w.sk||(w.dist?f.ct:f.cc)}" data-d="${x===null?'':x}">Attaquer : ${w.sk||(w.dist?f.ct:f.cc)}</button><div>${x===null?'Dégâts '+e(w.deg):`<b>${x} Dégâts</b> + DR`}${o&&o.portee&&o.portee!=='—'?', portée '+e(o.portee):''}<br>${w.q.map(q=>{const l=LEX_BY[q.replace(/ \d+$/,'')];return l?`<button type="button" class="lx" data-lx="${l.nom}">${e(q)}</button>`:e(q);}).join(', ')}</div></div>`;}).join(''):'<p class="ars-q" style="font-size:17px">Aucune arme sur la fiche.</p>'}
+    ${h('Armure')}<div class="pj-arm">${[['Tête','t'],['Bras','b'],['Corps','c'],['Jambes','j']].map(([t,k])=>`<div>${t}<b>${f.pa[k]}</b></div>`).join('')}</div><p class="ars-q" style="margin-top:8px;font-size:16px">Tu retires en plus ton Bonus d'Endurance : ${f.be}.</p>
+    ${tal.length?h('Talents')+li(tal,t=>`<li><span class="pj-q">${e(t.name)}</span>${t.niv&&t.niv!=='—'&&t.niv!=='1'?' (niveau '+e(t.niv)+')':''}${t.desc?`<small>${e(t.desc)}</small>`:''}</li>`):''}
+    ${h('Bourse')}<div class="pj-cnt">${cnt('f_or',"Couronnes d'or",n('f_or'))}${cnt('f_argent',"Pistoles d'argent",n('f_argent'))}${cnt('f_cuivre','Sous de cuivre',n('f_cuivre'))}</div>
+    ${pos.length?h('Possessions')+li(pos,p=>`<li>${e(p)}</li>`):''}${notes.length?h('À garder en tête')+li(notes,x=>`<li>${x[0]}<small>${e(d[x[1]])}</small></li>`):''}`;
+  b.querySelectorAll('.pj-q').forEach(x=>lexify(x));
+}
+function pjAdd(k,n){
+  const {f}=pjData();
+  grWrite(roster.active,o=>{if(k==='w')o.wounds(f.wmax-Math.min(f.wmax,Math.max(0,f.w+n)),f.wmax);else o.set(k,Math.max(0,(parseInt(o.get(k))||0)+n));});
+  const y=window.scrollY;pjRender();window.scrollTo(0,y);
+}
+// Toucher une compétence : que faut-il faire, et que donne le jet ?
+function pjTest(t,v,deg){
+  const D=cb$('pjd');
+  D.innerHTML=`<h3 id="pjd_t">${arsEsc(t)}</h3><label for="pjd_x">Difficulté donnée par le MJ</label><select id="pjd_x">${CB_DIFF.map(x=>`<option value="${x}"${x?'':' selected'}>${CB_DN[x]} (${cbSg(x)})</option>`).join('')}</select>
+    <label for="pjd_r">Ton jet (1 à 100)</label><input type="number" id="pjd_r" min="1" max="100" inputmode="numeric"><div class="big" id="pjd_o" role="status"></div><button class="btn" style="width:100%" onclick="cb$('pjd').close()">Fermer</button>`;
+  const calc=()=>{
+    const c=v+ +cb$('pjd_x').value,x=parseInt(cb$('pjd_r').value),o=cb$('pjd_o');
+    if(!(x>=1&&x<=100)){o.innerHTML=`Fais ${Math.max(5,Math.min(95,c))} ou moins`;return;}
+    const T=cbTest(x,c),inv=x===100?100:(x%10)*10+Math.floor(x/10)||100;
+    o.innerHTML=`<span class="${T.ok?'gr-ok':'gr-ko'}">${T.ok?'Réussi':'Raté'}, ${cbSg(T.dr)} DR</span><small>${deg===undefined?(T.dbl?'Double : dis-le au MJ.':''):T.ok?`Localisation : ${cbTab(CB_LOC,inv)[1].toLowerCase()}. Annonce ton jet au MJ, il calcule les Dégâts.`:T.dbl?'Double raté : Maladresse, dis-le au MJ.':''}${deg!==undefined&&T.ok&&T.dbl?' Double : Coup Critique !':''}</small>`;
+  };
+  cb$('pjd_x').onchange=calc;cb$('pjd_r').oninput=calc;calc();D.showModal();
+}
+cb$('pj_box').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)pjTest(b.dataset.t,+b.dataset.v,b.dataset.d);});
+if(PJ){
+  document.body.classList.add('joueur');document.title='Ma fiche — Warhammer';
+  const ok=['fiche','armes','armures','equip','sorts','lexique'];
+  document.querySelectorAll('.main-tab').forEach(b=>{b.hidden=!ok.includes(b.dataset.view);});
+}
+
 loadAll();
+if(PJ)showMain('fiche');
 </script>
 </body>
 </html>
