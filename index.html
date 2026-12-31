@@ -443,6 +443,51 @@ select{cursor:pointer}
   .section{border:1px solid var(--gold2);background:rgba(154,117,32,0.03)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
+/* ═══ LANCER UN SORT ═══ */
+#cb_sp .cb-det{margin:14px 0;border-color:var(--gold);background:rgba(255,248,220,.75)}
+.sp-ef{font-size:15px;line-height:1.45;border-left:3px solid var(--gold);padding:4px 0 4px 10px;margin:10px 0}
+/* ═══ CARNET ET SAUVEGARDE ═══ */
+.cn-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cn-card label{font-size:12px;letter-spacing:0;text-transform:none;margin-top:10px;display:block}
+.cn-card input:not([type=checkbox]),.cn-card select,.cn-card textarea{font-size:16px;padding:8px;width:100%}
+.cn-card textarea{min-height:220px;line-height:1.5;resize:vertical;font-family:'IM Fell English',Georgia,serif;color:var(--ink);background:rgba(255,248,220,.8);border:1px solid var(--gold2)}
+.cn-card input[type=date]{font-family:'IM Fell English',Georgia,serif;color:var(--ink);background:rgba(255,248,220,.8);border:1px solid var(--gold2)}
+.cn-card input.ti{font-size:20px;font-weight:700;color:var(--blood)}
+.cn-px{border-top:1px solid var(--gold);margin-top:14px;padding-top:10px}
+.cn-px .cb-chk{margin-top:6px}
+#view-carnet .btn,#view-sauve .btn{font-size:13px;padding:10px 14px}
+#view-carnet .btn.main,#view-sauve .btn.main{background:var(--blood);color:var(--parch);border-color:var(--blood)}
+#view-sauve p{font-size:16px;line-height:1.5;margin-bottom:10px}
+/* ═══ GROUPE ET ENNEMIS ═══ */
+.gr-wrap{overflow-x:auto;margin-bottom:8px}
+.gr-t{border-collapse:collapse;width:100%;font-size:16px}
+.gr-t th,.gr-t td{border-top:1px solid rgba(196,162,68,.5);padding:7px 10px;text-align:center;min-width:120px}
+.gr-t th:first-child{text-align:left;min-width:130px;font-weight:400;color:#5a3508;position:sticky;left:0;background:#efdfb4}
+.gr-t thead th{border-top:0;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--blood);vertical-align:bottom}
+.gr-t thead small{display:block;font-family:'IM Fell English',Georgia,serif;font-size:14px;font-weight:400;color:#5a3508}
+.gr-t td.best{font-weight:700;color:var(--blood);background:rgba(154,117,32,.18)}
+.gr-t td.txt{font-size:14px;line-height:1.4;vertical-align:top;text-align:left}
+.gr-t .cb-num{justify-content:center}
+.gr-t .cb-num strong{min-width:34px}
+.gr-sk{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--gold);padding:4px 0;cursor:pointer;text-align:left}
+.gr-sec td{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--blood);text-align:left!important;padding-top:16px}
+.gr-row{display:grid;grid-template-columns:minmax(0,1.2fr) 90px 110px minmax(0,1.5fr);gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(196,162,68,.5);font-size:16px}
+#view-groupe input,#view-groupe select,#view-ennemis input:not([type=checkbox]),#view-ennemis select{font-size:16px;padding:8px}
+#view-groupe .btn,#view-ennemis .btn{font-size:13px;padding:10px 14px}
+#view-ennemis .btn.main{background:var(--blood);color:var(--parch);border-color:var(--blood)}
+.gr-ok{color:#3a5a10;font-weight:700}.gr-ko{color:#a01000;font-weight:700}
+.en-c{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:15px;table-layout:fixed}
+.en-c th,.en-c td{border:1px solid rgba(196,162,68,.6);text-align:center;padding:5px 1px}
+.en-c th{font-size:13px;color:#5a3508;font-weight:400}.en-c td{font-weight:700}
+.en-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.en-act input[type=number]{width:70px!important}.en-act select{width:auto;max-width:100%}
+.en-act .btn{margin-top:0!important}
+.ren-l{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0;font-size:16px}
+.ren-l strong{min-width:26px;text-align:center}
+.ren-b{border-top:1px solid var(--gold);padding:10px 0}
+#view-ennemis label,#view-groupe label{font-size:12px;letter-spacing:0;text-transform:none}
+.ef-w{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:6px}
+@media(max-width:700px){.gr-row{grid-template-columns:minmax(0,1fr) auto}.gr-row>:last-child{grid-column:1/-1}.gr-t th,.gr-t td{min-width:104px;padding:7px 6px}.gr-t th:first-child{min-width:96px}.gr-t .cb-num{gap:2px}.ef-w{grid-template-columns:minmax(0,1fr) 90px}}
 /* ═══ COMBAT ═══ */
 .cb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .cb-bar h3{font-family:'Cinzel',serif;font-size:22px;color:var(--blood);margin-right:auto}
@@ -539,12 +584,16 @@ select{cursor:pointer}
   <nav class="main-nav no-print" aria-label="Onglets">
     <button type="button" class="main-tab go-home" data-view="home" aria-pressed="true" onclick="showMain('home')">Accueil</button>
     <button type="button" class="main-tab" data-view="perso" aria-pressed="false" onclick="showMain('perso')">Personnages</button>
+    <button type="button" class="main-tab" data-view="groupe" aria-pressed="false" onclick="showMain('groupe')">Groupe</button>
     <button type="button" class="main-tab" data-view="combat" aria-pressed="false" onclick="showMain('combat')">Combat</button>
+    <button type="button" class="main-tab" data-view="ennemis" aria-pressed="false" onclick="showMain('ennemis')">Ennemis</button>
+    <button type="button" class="main-tab" data-view="carnet" aria-pressed="false" onclick="showMain('carnet')">Carnet</button>
     <button type="button" class="main-tab" data-view="armes" aria-pressed="false" onclick="showMain('armes')">Armes</button>
     <button type="button" class="main-tab" data-view="armures" aria-pressed="false" onclick="showMain('armures')">Armures</button>
     <button type="button" class="main-tab" data-view="equip" aria-pressed="false" onclick="showMain('equip')">Équipement</button>
     <button type="button" class="main-tab" data-view="sorts" aria-pressed="false" onclick="showMain('sorts')">Sorts</button>
     <button type="button" class="main-tab" data-view="lexique" aria-pressed="false" onclick="showMain('lexique')">Lexique</button>
+    <button type="button" class="main-tab" data-view="sauve" aria-pressed="false" onclick="showMain('sauve')">Sauvegarde</button>
     <button type="button" class="main-tab" id="tab_regles_chat" data-view="chat" aria-pressed="false" onclick="showMain('chat')" hidden>Règles</button>
   </nav>
 
@@ -1028,6 +1077,54 @@ select{cursor:pointer}
     </div>
   </div>
 
+  <!-- CARNET DE CAMPAGNE -->
+  <div id="view-carnet" class="main-view no-print">
+    <div class="section">
+      <div class="section-title">Carnet de campagne</div>
+      <div class="cn-tabs" id="cn_tabs"></div>
+      <div class="ars-tools"><input type="text" id="cn_search" placeholder="Chercher dans tout le carnet" aria-label="Chercher dans tout le carnet" oninput="cnList()"><button class="btn" id="cn_new" onclick="cnNew()"></button></div>
+      <div class="ars-layout"><div id="cn_list"></div><div class="ars-side" id="cn_side"></div></div>
+    </div>
+  </div>
+
+  <!-- SAUVEGARDE COMPLÈTE -->
+  <div id="view-sauve" class="main-view no-print">
+    <div class="section">
+      <div class="section-title">Sauvegarde</div>
+      <div id="sv_box"></div>
+      <input type="file" id="sv_file" accept=".json,application/json" style="display:none" onchange="svFile(this)">
+    </div>
+  </div>
+
+  <!-- GROUPE -->
+  <div id="view-groupe" class="main-view no-print">
+    <div class="section">
+      <div class="section-title">Le groupe</div>
+      <div id="gr_top"></div>
+      <div id="gr_test"></div>
+    </div>
+  </div>
+
+  <!-- ENNEMIS -->
+  <div id="view-ennemis" class="main-view no-print">
+    <div class="section">
+      <div class="section-title">Ennemis et créatures</div>
+      <div id="ren_box"></div>
+      <div id="ef_box"></div>
+      <div class="ars-tools">
+        <input type="text" id="ennemis_search" placeholder="Chercher un ennemi ou un trait" aria-label="Chercher un ennemi ou un trait">
+        <select id="ennemis_group" aria-label="Type d'ennemi"></select>
+        <button class="btn" onclick="efOpen()">Créer un ennemi</button>
+      </div>
+      <div id="ennemis_head"></div>
+      <div class="ars-layout">
+        <div id="ennemis_list"></div>
+        <div class="ars-side" id="ennemis_side"></div>
+      </div>
+      <div class="ars-note">Profils du livre : pages 311 à 337. Clique sur un Trait pour voir ce qu'il fait (pages 338 à 343).</div>
+    </div>
+  </div>
+
   <!-- COMBAT -->
   <div id="view-combat" class="main-view no-print">
     <div class="section">
@@ -1037,6 +1134,7 @@ select{cursor:pointer}
       <div id="cb_list"></div>
       <div id="cb_end"></div>
       <div id="cb_atk"></div>
+      <div id="cb_sp"></div>
       <div id="cb_ref"></div>
     </div>
   </div>
@@ -1677,6 +1775,10 @@ function showMain(v){
   if(v==='armes')arsRefresh();
   if(CATS[v])CATS[v].show();
   if(v==='combat')cbOpen();
+  if(v==='groupe')grOpen();
+  if(v==='carnet')cnOpen();
+  if(v==='sauve')svRender();
+  if(v==='ennemis')renRender();
 }
 function showTab(name,el){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
@@ -2187,7 +2289,7 @@ const ARS_W=[
 let arsSel=-1;
 const arsNarrow=window.matchMedia('(max-width:700px)');
 function arsNorm(t){return t.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'");}
-function arsEsc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function arsEsc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 function arsBF(){return parseInt(document.getElementById('f_b').value)||0;}
 function arsMelee(w){return ARS_MELEE.includes(w.g);}
 function arsPrix(p){
@@ -2695,7 +2797,8 @@ function catPrix(p){
 function catRow(l,v){return v===''||v==null?'':`<tr><th>${l}</th><td>${v}</td></tr>`;}
 
 // ── LEXIQUE ──
-const LEX_G=[['atout',"Atouts d'arme"],['defaut',"Défauts d'arme"],['armure',"Atouts et défauts d'armure"],['etat','États'],['regle','Règles de base'],['psy','Psychologie'],['talent','Talents']];
+const LEX_G=[['atout',"Atouts d'arme"],['defaut',"Défauts d'arme"],['armure',"Atouts et défauts d'armure"],['etat','États'],['regle','Règles de base'],['psy','Psychologie'],['talent','Talents'],['trait','Traits de créature']];
+const TRAITS=[["À distance", "Attaque à distance. Le premier chiffre donne les Dégâts, Force comprise, celui entre parenthèses la portée en mètres.", 338], ["À Sang-froid", "Lente à réagir : elle peut inverser ses Tests de Force Mentale ratés.", 338, ["À sang-froid"]], ["Affamé", "Dès qu'elle tue ou neutralise quelqu'un, ou trouve un cadavre frais : Test de Force Mentale Accessible (+20), ou elle s'arrête pour manger et perd sa prochaine Action et son prochain Mouvement.", 338], ["Amphibie", "Nage à sa pleine vitesse de Mouvement et ajoute son Bonus d'Agilité au DR en Natation.", 338], ["Arboricole", "En forêt, ajoute son Bonus d'Agilité au DR en Escalade et en Discrétion.", 338], ["Arme", "Arme de Corps à corps, griffes ou dents. Le chiffre donne les Dégâts, Force déjà comprise.", 338], ["Armure", "Peau épaisse ou protection : autant de PA que l'indice, sur toutes les localisations.", 338, ["Peau"]], ["Attaque caudale", "À son tour, une Attaque gratuite avec la queue pour 1 Avantage. Une cible plus petite qui perd des Blessures est aussi mise À Terre.", 339], ["Belliqueux", "Tant qu'elle a plus d'Avantages que son adversaire, elle est immunisée à la Psychologie.", 339], ["Béni", "Peut accorder les Bénédictions de la divinité indiquée.", 339], ["Bestial", "Sans raison ni langage. Ne se défend qu'avec Esquive. Touchée par le feu, elle gagne 1 État Brisé. Elle fuit après avoir perdu plus de la moitié de ses Blessures, sauf acculée, Territoriale ou protégeant son petit : elle entre alors en Frénésie.", 339], ["Bond", "Double son Mouvement quand elle Charge ou Court, et passe par-dessus terrains et personnages.", 339], ["Brutal", "Profil modifié : –1 en Mouvement, –10 en Agilité, +10 en Force et en Endurance.", 339], ["Champion", "Quand elle gagne le Test opposé en se défendant au Corps à corps, elle inflige ses Dégâts comme si elle attaquait.", 339], ["Constricteur", "Chaque coup réussi donne 1 État Empêtré, et elle peut enchaîner sur une Empoignade.", 339], ["Coriace", "Profil modifié : +10 en Endurance et en Force Mentale.", 339], ["Cornes", "Quand elle gagne un Avantage en Chargeant, elle a une Attaque gratuite de cornes. L'indice donne les Dégâts, Force comprise.", 339], ["Corruption (Trait)", "Souillée par le Chaos : la côtoyer expose à la Corruption, au degré indiqué.", 339], ["Corruption mentale", "Son esprit est atteint : tire son effet sur le tableau de la page 185.", 339], ["Démoniaque", "Après chaque coup reçu, lance 1d10 : si le résultat atteint l'indice, le coup est ignoré, même un Critique. À 0 Blessure, elle quitte ce monde. Ses attaques sont magiques.", 339], ["Dressé", "Animal entraîné. Dompté : ignore Bestial. Guerre : +10 en CC et ne craint plus le bruit. Magie : ne craint plus la magie. Garder : devient Territorial. Monture : accepte un cavalier. Trait : tire un véhicule. Rapporter, Divertir, Revenir : ce que leur nom indique.", 339], ["Effrayé", "Ressent la Peur (indice 0) devant la cible indiquée.", 339, ["Craintif"]], ["Élite", "Profil modifié : +20 en CC, CT et Force Mentale.", 339], ["Endurant", "Gagne autant de Blessures que son Bonus d'Endurance, avant l'effet de la Taille.", 339], ["Éthéré", "Immatérielle : traverse les objets, et seules les attaques magiques la blessent.", 339], ["Étreinte glaciale", "Pour 2 Avantages et son Action : Test opposé de Corps à corps contre Corps à corps ou Esquive. Réussi, la cible perd 1d10 + DR Blessures, sans Endurance ni PA. Attaque magique.", 339], ["Fabriqué", "Créature animée par magie, sans Int, FM ni Soc : ces Tests sont réussis d'office. Sans maître, elle erre. Ses attaques sont magiques.", 339], ["Foulée", "Son Mouvement de Course est multiplié par 1,5.", 339], ["Furtif", "Ajoute son Bonus d'Agilité au DR en Discrétion.", 339], ["Grand", "Profil modifié : +10 en Force et en Endurance, –5 en Agilité.", 339], ["Grimpant", "Se déplace à pleine vitesse sur les murs et les plafonds, et réussit d'office en Escalade.", 339], ["Hurlement fantomatique", "Dépense tous ses Avantages (2 minimum), sans utiliser son Action. Tous les vivants à portée (son Initiative en mètres) perdent 1d10 Blessures sans Endurance ni PA, gagnent 3 États Assourdi, et font un Test de Résistance Accessible (+20) ou gagnent 1 État Brisé.", 339], ["Immunité", "Ignore tous les Dégâts du type indiqué, Critiques compris.", 339], ["Immunité Psychologique", "Rien ne lui fait peur : elle ignore les règles de Psychologie.", 340], ["Increvable", "Se remet de toute Blessure Critique non mortelle si on rattache les morceaux. Même morte et recollée, elle tente un Test de Résistance (6 DR) à chaque Round, pendant autant de Rounds que son Bonus d'Endurance, pour revenir avec 1 Blessure.", 340], ["Infecté", "Qui perd des Blessures à cause d'elle fait un Test de Résistance Facile (+40), ou attrape une Blessure Purulente (p. 186).", 340], ["Infravision", "Voit dans le noir comme en plein jour.", 340], ["Insensible à la douleur", "Ignore les pénalités des Blessures Critiques, sauf les amputations. Les États s'appliquent normalement.", 340], ["Instable", "Si elle finit le Round Engagée avec un adversaire qui a plus d'Avantages, elle perd autant de Blessures que l'écart. Si elle était déjà à 0, elle est détruite.", 340], ["Intelligent", "Profil modifié : +20 en Intelligence, +10 en Initiative.", 340], ["Lanceur de Sorts", "Peut lancer les sorts du domaine indiqué entre parenthèses.", 340], ["Langue préhensile", "À son tour, une Attaque gratuite à distance pour 1 Avantage. Touchée, la cible gagne 1 État Empêtré et, si elle est plus petite, elle est tirée jusqu'à la créature.", 340], ["Limicole", "Se déplace sans pénalité dans les marais.", 341], ["Magique", "Toutes ses attaques comptent comme magiques.", 341], ["Maladie", "Porteuse de la maladie indiquée : un Test permet d'éviter de l'attraper (p. 186).", 341], ["Meneur", "Profil modifié : +10 en Sociabilité et en Force Mentale.", 341], ["Miracles", "Peut accomplir les Miracles de la divinité indiquée.", 341], ["Morsure", "À son tour, une Attaque gratuite pour 1 Avantage. L'indice donne les Dégâts, Force comprise.", 341], ["Mort-vivant", "Ni vivante ni morte : ni air, ni eau, ni nourriture. Certains sorts et Miracles ne touchent que ces créatures.", 341], ["Mutation", "A au moins une mutation, à tirer page 184.", 341], ["Nerveux", "Un bruit fort ou de la magie l'effraie : 3 États Brisé.", 341], ["Nuée", "Un grand nombre de petites créatures traitées comme une seule : 5 fois plus de Blessures, +10 en CC, ignore la Psychologie et la Taille. +40 pour lui tirer dessus. À la fin du Round, tous ceux qui sont Engagés avec elle perdent 1 Blessure.", 341], ["Parasité", "Couverte de vermine : –10 pour la toucher au Corps à corps.", 341], ["Perturbant", "Odeur, aspect ou musc : –20 à tous les Tests de ceux qui sont proches (son Bonus d'Endurance en mètres). Une seule fois, même face à plusieurs.", 341], ["Pisteur", "Ajoute son Bonus d'Initiative au DR en Pistage.", 341], ["Préjugé", "Test de Psychologie face au groupe visé. Réussi : seulement –10 en Sociabilité avec lui. Raté : elle y succombe, avec un nouveau Test possible à chaque Round (p. 190).", 341], ["Protection", "Après chaque coup reçu, lance 1d10 : si le résultat atteint l'indice, le coup est ignoré, même un Critique.", 341], ["Rage", "Peut dépenser tous ses Avantages : 1 minimum pour la Haine contre ses adversaires au Corps à corps, 3 minimum pour la Frénésie.", 341], ["Rapide (Trait)", "Profil modifié : +1 en Mouvement, +10 en Agilité.", 341], ["Regard pétrifiant", "Pour son Action et au moins 1 Avantage : Test opposé de CT contre Initiative, +1 DR par Avantage dépensé. La cible gagne 1 État Sonné par tranche de 2 DR. À 6 DR ou plus, elle est changée en pierre.", 341], ["Régénération", "Au début du Round, regagne 1d10 Blessures. À 0 Blessure, elle n'en regagne qu'une, sur 8 ou plus. Un 10 guérit aussi une Blessure Critique. Le feu ne se régénère pas.", 341], ["Résistance à la Magie (Trait)", "Le DR des sorts qui la visent baisse de l'indice.", 341, ["Résistance magique"]], ["Rusé", "Profil modifié : +10 en Sociabilité, en Intelligence et en Initiative.", 341], ["Sang corrosif", "Blessée, elle éclabousse : tous ceux qui sont Engagés avec elle subissent 1d10 Dégâts, réduits par l'Endurance et les PA (1 minimum).", 341], ["Se cabrer", "Contre plus petit qu'elle, son Mouvement peut servir à une attaque de Piétinement.", 341], ["Souffle", "Attaque gratuite pour 2 Avantages. Portée : Bonus d'Endurance + 20 mètres. Touche la cible, ceux qui l'entourent (Bonus de Force en mètres) et ceux sur le trajet. Test opposé de CT contre Esquive pour chacun. Feu, électricité et poison ignorent les PA et donnent Enflammé, Sonné ou Empoisonné. Froid : 1 Sonné par tranche de 5 Blessures. Corrosif : 1 Dégât aux armes et armures.", 341], ["Stupide", "Sans allié plus malin pour la guider : Test d'Intelligence Facile (+40) au début du Round, ou elle perd son Mouvement et son Action.", 341], ["Taille (Trait)", "Sept tailles : Minuscule, Très petite, Petite, Moyenne (humain, nain, elfe), Grande, Énorme, Monstrueuse. Contre plus petit : Dévastatrice, Percutante à partir de 2 tailles d'écart, et Dégâts multipliés par l'écart. Contre plus grand : +10 pour toucher, mais –2 DR par taille d'écart en parade. Une grande créature agressive cause la Peur, ou la Terreur à 2 tailles d'écart. Piétinement : Attaque gratuite pour 1 Avantage, Dégâts BF+0.", 342], ["Tentacules", "Une Attaque gratuite par tentacule. Si elle blesse, elle peut donner 1 État Empêtré et passer en Empoignade.", 343], ["Territorial", "Défend son territoire jusqu'à la mort, mais ne poursuit pas au-delà.", 343], ["Toile", "Chaque coup réussi donne 1 État Empêtré, dont la Force est l'indice.", 343], ["Vampirique", "Sa Morsure lui rend autant de Blessures qu'elle en fait perdre. C'est sa seule façon de guérir.", 343], ["Venin", "Quand elle fait perdre des Blessures, sa cible gagne 1 État Empoisonné. La difficulté pour y résister est entre parenthèses, Intermédiaire (+0) sinon.", 343], ["Vision nocturne", "Voit bien dans l'obscurité, dès qu'il y a un peu de lumière.", 343], ["Vol", "Vole jusqu'à l'indice en mètres, par-dessus tout, et peut Charger ainsi. En vol, elle a –20 à distance, et on lui tire dessus comme si elle était une portée plus loin.", 343], ["Vomissement", "Attaque gratuite pour 3 Avantages, à portée de son Bonus d'Endurance en mètres. CT Facile (+40) contre Esquive, pour la cible et tous ceux à moins de 2 mètres. Raté : Dégâts égaux au Bonus d'Endurance + 4, 1 État Sonné, et 1 Dégât aux armes et armures.", 343]];
 // [type, nom, définition résumée, page, autres formes reconnues dans les textes]
 const LEX=[
   ...Object.entries(ARS_Q).map(([k,v])=>[v[0]==='a'?'atout':'defaut',k,v[1].replace(/\bN\b/g,"(l'indice de l'arme)"),v[0]==='a'?'297-298':'299',[]]),
@@ -2745,12 +2848,15 @@ const LEX=[
   ['talent','Seconde vue',"Tu perçois les Vents de Magie.",'144',[]],
   ['talent','Seigneur de guerre',"Une fois par Round, les subalternes qui te voient ajoutent ton niveau de Seigneur de guerre au DR d'un Test de Force Mentale.",'144',[]],
   ['talent','Sens aiguisé',"Un de tes sens est très développé : tu perçois avec lui des détails normalement imperceptibles.",'144',[]]
+,...TRAITS.map(t=>['trait',t[0],t[1],String(t[2]),t[3]||[]])
 ].map(a=>({g:a[0],nom:a[1],def:a[2],p:a[3],al:a[4]}))
   .sort((a,b)=>LEX_G.findIndex(g=>g[0]===a.g)-LEX_G.findIndex(g=>g[0]===b.g)||a.nom.localeCompare(b.nom,'fr'));
 const LEX_BY=Object.fromEntries(LEX.flatMap(x=>[x.nom,...x.al].map(n=>[n,x])));
 // Mots courants : liés seulement là où ils désignent sûrement l'atout, pas dans les phrases
 const LEX_AMB=['Explosion','Lente','Pistolet','Pointue','Précise','Rapide','Recharge','Répétition','Taille','Protectrice','Imprécise','Dangereuse','Défensive','Perturbante','Partielle','Flexible','Poudre noire','État','États','Surprise'];
-const LEX_RE=new RegExp('(?<![\\p{L}\\d-])('+Object.keys(LEX_BY).filter(k=>!LEX_AMB.includes(k)).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\d-])','gu');
+// Traits au nom assez particulier pour être reconnus dans une phrase
+const LEX_TR=['Éthéré','Infravision','Vision nocturne','Démoniaque','Regard pétrifiant','Insensible à la douleur'];
+const LEX_RE=new RegExp('(?<![\\p{L}\\d-])('+Object.keys(LEX_BY).filter(k=>!LEX_AMB.includes(k)&&(LEX_BY[k].g!=='trait'||LEX_TR.includes(k))).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\d-])','gu');
 function lexBtn(txt,x){const b=document.createElement('button');b.type='button';b.className='lx';b.textContent=txt;b.dataset.lx=x.nom;return b;}
 // Rend cliquables les mots-clés d'un bloc : une fois par mot, sauf « self », le terme déjà affiché
 function lexify(root,self){
@@ -2775,13 +2881,14 @@ function lexify(root,self){
 }
 // Armes et armures qui portent un mot-clé
 function lexUsers(x){
+  if(x.g==='trait'||x.g==='psy')return ENS.map((e,i)=>[trList(e.traits).concat(e.armes.map(a=>a.nom)).map(t=>(trLex(t)||{}).nom).concat(e.pa.c&&x.nom==='Armure'?['Armure']:[]),arsEsc(e.nom),'ennemis',i]).filter(a=>a[0].includes(x.nom));
   if(x.g==='armure')return ARMURES.map((a,i)=>[a[8].split(','),a[1],'armures',i]).filter(a=>a[0].includes(x.nom));
   if(x.g!=='atout'&&x.g!=='defaut')return [];
   return ARS_W.map((w,i)=>[w.q.map(q=>q.replace(/ \d+$/,'')).concat(w.g==='pou'||w.g==='ing'?['Poudre noire','Dévastatrice']:[]),w.nom,'armes',i]).filter(a=>a[0].includes(x.nom));
 }
 function lexBody(x){
   const u=lexUsers(x);
-  return `<p>${x.def}</p>${x.p?`<p class="lex-src">Livre p. ${x.p}</p>`:''}${u.length?`<p class="lex-src">${x.g==='armure'?'Armures concernées':'Armes concernées'}</p><div class="lex-w">${u.map(a=>`<button type="button" data-go="${a[2]}" data-i="${a[3]}">${a[1]}</button>`).join('')}</div>`:''}`;
+  return `<p>${x.def}</p>${x.p?`<p class="lex-src">Livre p. ${x.p}</p>`:''}${u.length?`<p class="lex-src">${x.g==='armure'?'Armures concernées':x.g==='trait'||x.g==='psy'?'Créatures concernées':'Armes concernées'}</p><div class="lex-w">${u.map(a=>`<button type="button" data-go="${a[2]}" data-i="${a[3]}">${a[1]}</button>`).join('')}</div>`:''}`;
 }
 const lexStack=[];
 function lexOpen(nom,back){
@@ -2832,7 +2939,7 @@ function makeCat(id,o){
       if(c.grp&&w.g!==c.grp&&!(o.picker&&s))return;
       if(s&&!arsNorm(o.text(w)+' '+names[w.g]).includes(s))return;
       if(w.g!==cur){cur=w.g;if(!(o.picker&&!s))h+=`<div class="ars-group">${names[cur]}</div>`;}
-      h+=`<button type="button" class="ars-item" data-i="${i}" aria-expanded="false"><span>${w.nom}</span><span class="ars-dg">${o.right(w)}</span></button>`;
+      h+=`<button type="button" class="ars-item" data-i="${i}" aria-expanded="false"><span>${arsEsc(w.nom)}</span><span class="ars-dg">${o.right(w)}</span></button>`;
     });
     $('list').innerHTML=h||'<div class="ars-empty">Rien ne correspond. Essaie un autre mot.</div>';
     c.show();
@@ -2922,10 +3029,10 @@ makeCat('sorts',{
     const d=DOM_N[c.grp];
     return `<div class="dom-head"><button type="button" class="btn" onclick="CATS.sorts.setGroup('')">← Tous les domaines</button><h3>${d.nom}</h3></div><div class="ars-note">${d.reg}</div>${SORT_LEG}`;
   },
-  card:w=>`<h3>${w.nom}</h3><div class="ars-sub">${DOM_N[w.g].nom}, ${DOM_N[w.g].fam.toLowerCase()}</div>
+  card:(w,i)=>`<h3>${w.nom}</h3><div class="ars-sub">${DOM_N[w.g].nom}, ${DOM_N[w.g].fam.toLowerCase()}</div>
     <div class="ars-dmg"><span>Niveau d'Incantation</span><strong>${w.ni}</strong></div>
     <div class="ars-q">${w.ef}</div>
-    <table class="ars-stats"><tbody>${catRow('Portée',w.por+sortCalc(w.por))}${catRow('Cible',w.cib+sortCalc(w.cib))}${catRow('Durée',w.dur+sortCalc(w.dur))}${catRow('Texte complet','livre p. '+w.p)}</tbody></table>`
+    <table class="ars-stats"><tbody>${catRow('Portée',w.por+sortCalc(w.por))}${catRow('Cible',w.cib+sortCalc(w.cib))}${catRow('Durée',w.dur+sortCalc(w.dur))}${catRow('Texte complet','livre p. '+w.p)}</tbody></table><button class="btn" onclick="spFrom(${i})">Lancer ce sort</button>`
 });
 
 // ── RÈGLES : LIVRE LOCAL + CHAT ──
@@ -3112,6 +3219,17 @@ if(window.claude&&window.claude.use){
   window.claude.use('sample').then(f=>{if(!f)return;RG.sample=f;document.getElementById('tab_regles_chat').hidden=false;rgRead();}).catch(()=>{});
 }
 
+// ── TRAITS DE CRÉATURE ──
+const trList=t=>(t||'').split(/,(?![^(]*\))/).map(x=>x.trim()).filter(Boolean);
+const trBase=t=>t.replace(/\s*\(.*$/,'').replace(/\s*\+?\d+\+?$/,'').replace(/^\d+ [x×] /,'').trim();
+const TR_BY={};LEX.forEach(x=>{if(x.g==='trait'||x.g==='psy')[x.nom.replace(' (Trait)',''),...x.al].forEach(n=>{TR_BY[arsNorm(n)]=x;});});
+const trLex=t=>TR_BY[arsNorm(trBase(t))];
+const trHTML=t=>trList(t).map(x=>{const l=trLex(x);return l?`<button type="button" class="lx" data-lx="${l.nom}">${arsEsc(x)}</button>`:arsEsc(x);}).join(', ');
+// Trait d'un combattant, tel qu'il est écrit, ou undefined
+const cbT=(c,n)=>trList(c.traits).find(x=>arsNorm(trBase(x))===arsNorm(n));
+const CB_SIZE=['minuscule','tres petite','petite','moyenne','grande','enorme','monstrueuse'];
+function cbSize(c){const t=cbT(c,'Taille'),m=t&&t.match(/\((.*)\)/),i=m?CB_SIZE.indexOf(arsNorm(m[1].trim())):-1;return i>=0?i:c.size===undefined?3:c.size;}
+
 // ── COMBAT ──
 // Tableaux des Critiques (p. 173-177) : [jusqu'à, nom, Blessures, États, effet résumé]. États : code + nombre.
 const CB_ST={H:'Hémorragique',V:'Aveuglé',A:'Assourdi',S:'Sonné',T:'À Terre',I:'Inconscient',X:'Exténué',E:'Empêtré',P:'Empoisonné',F:'En flammes',B:'Brisé',U:'Surpris'};
@@ -3124,6 +3242,11 @@ jambe:[[10,'Orteil contusionné',1,'',"Résistance Accessible (+20) ou –10 en 
 const OUPS=[[20,'Il se blesse tout seul : 1 Blessure perdue, sans Endurance ni PA.'],[40,"Son arme prend 1 Dégât. Au prochain Round, il agit en dernier."],[60,'Mauvaise posture : –10 à son Action du prochain Round.'],[70,'Il trébuche : prochain Mouvement perdu.'],[80,'Il lâche son arme ou ses munitions : prochaine Action perdue.'],[90,'Cheville tordue : déchirure musculaire mineure, qui compte comme une Blessure Critique.'],[100,"Il touche un allié au hasard, avec le dé des unités comme DR. S'il n'y en a pas : il se frappe et gagne 1 État Sonné."]];
 const CB_LOC=[[9,'Tête','tete'],[24,'Bras gauche','bras'],[44,'Bras droit','bras'],[79,'Corps','corps'],[89,'Jambe gauche','jambe'],[100,'Jambe droite','jambe']];
 const CB_PAK={tete:'t',bras:'b',corps:'c',jambe:'j'};
+// Créatures : pattes, ailes, et tableaux des serpents et araignées (p. 310)
+const CB_LOCS={q:[[9,'Tête','tete'],[24,'Patte avant gauche','bras'],[44,'Patte avant droite','bras'],[79,'Corps','corps'],[89,'Patte arrière gauche','jambe'],[100,'Patte arrière droite','jambe']],
+  o:[[9,'Tête','tete'],[24,'Aile gauche','bras'],[44,'Aile droite','bras'],[79,'Corps','corps'],[89,'Patte gauche','jambe'],[100,'Patte droite','jambe']],
+  s:[[19,'Tête','tete'],[100,'Corps','corps']],a:[[9,'Tête','tete'],[79,'Pattes','jambe'],[100,'Abdomen','corps']],p:[[9,'Tête','tete'],[44,'Tentacule','bras'],[79,'Corps','corps'],[100,'Tentacule','bras']]};
+const cbLocT=c=>CB_LOCS[c.loc]||CB_LOC;
 const cbTab=(t,n)=>t.find(x=>n<=x[0]);
 let CBT={round:1,turn:null,n:1,list:[]},cbUndo=[],cbEndOn=false;
 const cb$=id=>document.getElementById(id);
@@ -3145,7 +3268,7 @@ function cbFromSheet(d){
     const sk=dist?v('ct')+(adv(/projectile/,lab)||0):v('cc')+(adv(/corps a corps/,lab)??(arsNorm(lab)==='base'?aug(7):aug(8)));
     return {nom:w.name,deg:w.degats||'BF+0',q:(w.atout||'').split(',').map(x=>x.trim()).filter(x=>x&&x!=='—'),dist,g,sk};
   });
-  return {nom:(d.f_nom||'').trim()||'Personnage sans nom',ini:v('i'),ag:v('ag'),cc:v('cc')+aug(7),ct:v('ct'),esq:v('ag')+aug(13),bf:b('f'),be:b('e'),pa,wmax,w:Math.max(0,wmax-hit),arme,poing:v('cc')+(adv(/corps a corps/,'Bagarre')||0)};
+  return {size:/halfling/.test(arsNorm(d.f_race||''))?2:3,nom:(d.f_nom||'').trim()||'Personnage sans nom',ini:v('i'),ag:v('ag'),cc:v('cc')+aug(7),ct:v('ct'),esq:v('ag')+aug(13),bf:b('f'),be:b('e'),pa,wmax,w:Math.max(0,wmax-hit),arme,poing:v('cc')+(adv(/corps a corps/,'Bagarre')||0),fm:v('fm'),int:v('int'),lang:adv(/magick/,'')===null?0:v('int')+adv(/magick/,''),foc:adv(/focalisation/,'')===null?0:v('fm')+adv(/focalisation/,''),magie:[...(d.advS||[]),...(d.tal||[])].map(x=>x.name||'').filter(x=>/magi|focalis|diction|harmonisation|sorcellerie/.test(arsNorm(x))).join(', ')};
 }
 function cbSheetData(id){return id===roster.active?gatherData():readChar(id);}
 function cbRefresh(){
@@ -3163,10 +3286,25 @@ function cbSyncSheets(){
 function cbNew(o){return Object.assign({id:'c'+Date.now().toString(36)+CBT.n,n:CBT.n++,src:null,av:0,gain:false,st:{},old:{},crit:0,zero:0,dead:false,mineur:false},o);}
 function cbAddPJ(id){const d=cbSheetData(id);if(d)cbDo(()=>{CBT.list.push(cbNew(Object.assign({src:id},cbFromSheet(d))));});}
 function cbAddEn(){
-  const g=k=>cb$('en_'+k).value.trim(),n=k=>Math.max(0,parseInt(g(k))||0),nb=Math.min(20,Math.max(1,n('nb'))),nom=g('nom')||'Ennemi',a=ARS_W[+g('arme')];
-  const w={nom:a.nom,deg:g('deg')||a.deg,q:arsQ(a),dist:!arsMelee(a),g:a.g,sk:arsMelee(a)?n('cc'):n('ct')},deja=CBT.list.filter(c=>c.base===nom).length;
-  cbDo(()=>{for(let i=1;i<=nb;i++)CBT.list.push(cbNew({nom:nb>1||deja?nom+' '+(deja+i):nom,base:nom,ini:n('ini'),ag:n('ag'),cc:n('cc'),ct:n('ct'),esq:n('ag'),bf:n('bf'),be:n('be'),pa:{t:n('pa'),b:n('pa'),c:n('pa'),j:n('pa')},wmax:Math.max(1,n('bl')),w:Math.max(1,n('bl')),arme:[w],poing:n('cc'),mineur:cb$('en_mineur').checked}));});
-  cb$('cb_say').textContent=(nb>1?nb+' × ':'')+nom+' au combat';
+  const g=k=>cb$('en_'+k).value.trim(),n=k=>Math.max(0,parseInt(g(k))||0),a=ARS_W[+g('arme')],pa=n('pa');
+  const e={nom:g('nom')||'Ennemi',i:n('ini'),ag:n('ag'),cc:n('cc'),ct:n('ct'),f:n('bf')*10,e:n('be')*10,b:Math.max(1,n('bl')),pa:{t:pa,b:pa,c:pa,j:pa},armes:[{nom:a.nom,deg:g('deg')||a.deg}],mineur:cb$('en_mineur').checked};
+  if(cb$('en_keep').checked&&!enSaveNew(e))return;
+  cbAddMany([[e,n('nb')]]);
+}
+// Ajoute n exemplaires de chaque ennemi, numérotés à la suite de ceux déjà là
+function cbAddMany(l){
+  const dit=[];cbRefresh();
+  cbDo(()=>l.forEach(([e,nb])=>{
+    nb=Math.min(30,Math.max(1,nb||1));dit.push((nb>1?nb+' × ':'')+e.nom);
+    let k=Math.max(0,...CBT.list.filter(c=>c.base===e.nom).map(c=>c.num||1));const seul=nb===1&&!k;
+    for(let i=0;i<nb;i++){k++;CBT.list.push(cbNew(Object.assign(enFight(e),{nom:seul?e.nom:e.nom+' '+k,base:e.nom,num:k})));}
+  }));
+  cb$('cb_say').textContent=dit.join(', ')+' au combat';return dit.join(', ');
+}
+// Profil enregistré → valeurs de combat
+function enFight(e){
+  const arme=(e.armes||[]).map(x=>{const a=ARS_W.find(w=>arsNorm(w.nom)===arsNorm(x.nom)),dist=a?!arsMelee(a):!!x.dist;return {nom:x.nom,deg:x.deg||(a?a.deg:'BF+0'),q:a?arsQ(a):[],dist,g:a?a.g:'base',sk:dist?e.ct:e.cc};});
+  return {ini:e.i,ag:e.ag,cc:e.cc,ct:e.ct,esq:e.ag,bf:Math.floor(e.f/10),be:Math.floor(e.e/10),pa:Object.assign({},e.pa),wmax:e.b,w:e.b,arme,poing:e.cc,mineur:!!e.mineur,loc:e.loc||'',traits:e.traits||'',fm:e.fm||0,int:e.int||0,lang:e.int||0,foc:e.fm||0};
 }
 function arsQ(a){return a.q.concat(a.g==='pou'||a.g==='ing'?['Poudre noire','Dévastatrice']:[]);}
 // ── Changements sur un combattant
@@ -3180,6 +3318,7 @@ function cbSt(c,e,n){
 }
 function cbHurt(c,n){
   if(n<=0)return;c.w=Math.max(0,c.w-n);c.av=0;
+  if(!c.w&&cbT(c,'Démoniaque')){c.dead=true;return;}
   if(!c.w){if(!c.st['À Terre'])cbSt(c,'À Terre',1);if(c.st['Hémorragique']&&!c.st['Inconscient'])cbSt(c,'Inconscient',1);}
 }
 function cbStates(str){return str?str.split(' ').map(x=>[CB_ST[x[0]],+x.slice(1)]):[];}
@@ -3205,6 +3344,10 @@ function cbEndItems(){
     if(S['Surpris'])add('U',"N'est plus Surpris.");
     if(!c.w&&!S['Inconscient'])add('Z',c.zero+1>=c.be?'À 0 Blessure depuis trop longtemps : devient Inconscient.':`À 0 Blessure : Inconscient dans ${c.be-c.zero-1} Round${c.be-c.zero-1>1?'s':''} sans soin.`);
     if(!c.w&&S['Inconscient']&&c.crit>c.be)add('M',`${c.crit} Blessures Critiques pour un Bonus d'Endurance de ${c.be} : il meurt.`);
+    if(cbT(c,'Instable'))add('IN',"Instable : si un adversaire Engagé a plus d'Avantages que lui, note l'écart.",'Écart');
+    if(cbT(c,'Régénération'))add('RG','Régénération : lance 1d10'+(c.w?'.':'. À 0 Blessure, il en regagne une sur 8 ou plus.'),'1d10');
+    if(cbT(c,'Stupide'))add('SP',"Stupide : sans allié pour le guider, Test d'Intelligence Facile (+40) ou il perd son prochain tour.");
+    if(cbT(c,'Nuée'))add('NU','Nuée : tous ceux qui sont Engagés avec elle perdent 1 Blessure, à retirer à la main.');
     if(c.av&&!c.gain)add('AV','Pas gagné d\'Avantage ce Round : en perd 1.');
   });
   return o;
@@ -3226,6 +3369,8 @@ function cbEndApply(){
       if(k==='Z'){c.zero++;if(c.zero>=c.be)cbSt(c,'Inconscient',1);}
       if(k==='M')c.dead=true;
       if(k==='AV'&&c.av)c.av--;
+      if(k==='IN'&&ok&&v>0){if(c.w)cbHurt(c,v);else c.dead=true;}
+      if(k==='RG'&&ok&&v>0){if(c.w)c.w=Math.min(c.wmax,c.w+v);else if(v>=8){c.w=1;c.zero=0;}if(v>=10&&c.crit)c.crit--;}
     });
     CBT.list.forEach(c=>{if(c.w)c.zero=0;c.gain=false;c.old=Object.assign({},c.st);});
     CBT.round++;const f=CBT.list.find(cbUp);CBT.turn=f?f.id:null;cbEndOn=false;
@@ -3249,25 +3394,31 @@ function cbRenderAdd(){
     const f=(k,l,v)=>`<div><label for="en_${k}">${l}</label><input type="number" id="en_${k}" value="${v}"></div>`;
     box.innerHTML=`<details class="cb-det"><summary>Ajouter des combattants</summary><div>
       <div class="ars-q"><b>Personnages</b></div><div class="lex-w" id="cb_pj"></div>
-      <div class="ars-q" style="margin-top:14px"><b>Ennemis et PNJ</b> : les valeurs de départ sont celles d'un humain moyen.</div>
+      <div class="ars-q" style="margin-top:14px"><b>Ennemis enregistrés</b></div>
+      <div class="en-act"><select id="eb_e" aria-label="Ennemi enregistré"></select><input type="number" id="eb_n" value="1" min="1" max="30" aria-label="Combien"><button class="btn" onclick="cbAddMany([[enGet(cb$('eb_e').value),+cb$('eb_n').value]])">Ajouter</button></div>
+      <div class="lex-w" id="eb_r"></div>
+      <div class="ars-q" style="margin-top:16px"><b>Ennemi improvisé</b> : les valeurs de départ sont celles d'un humain moyen.</div>
       <div class="cb-f"><div class="w"><label for="en_nom">Nom</label><input type="text" id="en_nom" placeholder="Gobelin"></div>
       ${f('nb','Combien',1)}${f('ini','Initiative',30)}${f('ag','Agilité / Esquive',30)}${f('cc','Corps à corps',30)}${f('ct','Projectiles',30)}${f('bf','Bonus de Force',3)}${f('be',"Bonus d'Endurance",3)}${f('bl','Blessures',12)}${f('pa','PA partout',0)}
       <div><label for="en_arme">Arme</label><select id="en_arme">${ARS_W.map((w,i)=>`<option value="${i}">${w.nom} (${w.deg})</option>`).join('')}</select></div>
       <div><label for="en_deg">Dégâts différents</label><input type="text" id="en_deg" placeholder="BF+4"></div>
-      <label class="cb-chk w"><input type="checkbox" id="en_mineur" checked> Ennemi mineur : hors combat dès que les Dégâts dépassent ses Blessures (option Mort subite, p. 173)</label></div>
+      <label class="cb-chk w"><input type="checkbox" id="en_mineur" checked> Ennemi mineur : hors combat dès que les Dégâts dépassent ses Blessures (option Mort subite, p. 173)</label>
+      <label class="cb-chk w"><input type="checkbox" id="en_keep"> Le garder dans l'onglet Ennemis</label></div>
       <button class="btn" style="margin-top:10px" onclick="cbAddEn()">Ajouter au combat</button><span class="ars-ok" id="cb_say" role="status"></span></div></details>`;
     box.querySelector('details').open=open;
   }
   const p=cb$('cb_pj');p.textContent='';
   libres.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=(x.id===roster.active?charNom():x.nom||'Personnage sans nom');b.onclick=()=>cbAddPJ(x.id);p.append(b);});
   if(!libres.length)p.textContent='Tous les personnages sont déjà au combat.';
+  const v=cb$('eb_e').value;cb$('eb_e').innerHTML=EN_G.map(([g,t])=>{const l=ENS.filter(e=>e.g===g);return l.length?`<optgroup label="${t}">${l.map(e=>`<option value="${e.id}">${arsEsc(e.nom)}</option>`).join('')}</optgroup>`:'';}).join('');if(enGet(v))cb$('eb_e').value=v;
+  const R=cb$('eb_r');R.textContent='';ENR.forEach(x=>{if(!x.l.length)return;const b=document.createElement('button');b.type='button';b.textContent='Rencontre : '+x.nom;b.onclick=()=>renGo(x.id,true);R.append(b);});
 }
 function cbRenderList(){
   const l=cb$('cb_list');
   l.innerHTML=CBT.list.length?CBT.list.map(c=>{
     const e=arsEsc,out=!cbUp(c),I=`'${c.id}'`;
     return `<div class="cb-row${c.id===CBT.turn?' now':''}${out?' out':''}">
-      <div class="cb-name"><b>${e(c.nom)}</b><span>${c.dead?'Mort ou hors combat':c.id===CBT.turn?'À lui de jouer. ':''}${c.dead?'':`Initiative ${c.ini}, BE ${c.be}, PA tête ${c.pa.t}, bras ${c.pa.b}, corps ${c.pa.c}, jambes ${c.pa.j}`}${c.crit?`, ${c.crit} Blessure${c.crit>1?'s':''} Critique${c.crit>1?'s':''}`:''}</span></div>
+      <div class="cb-name"><b>${e(c.nom)}</b><span>${c.dead?'Mort ou hors combat':c.id===CBT.turn?'À lui de jouer. ':''}${c.dead?'':`Initiative ${c.ini}, BE ${c.be}, PA tête ${c.pa.t}, bras ${c.pa.b}, corps ${c.pa.c}, jambes ${c.pa.j}`}${c.crit?`, ${c.crit} Blessure${c.crit>1?'s':''} Critique${c.crit>1?'s':''}`:''}${c.traits&&!c.dead?'<br>'+trHTML(c.traits):''}</span></div>
       <div class="cb-num">Blessures <button class="cb-pm" aria-label="Retirer 1 Blessure à ${e(c.nom)}" onclick="cbW(${I},-1)">−</button><strong class="${c.w<=c.wmax/3?'low':''}">${c.w}/${c.wmax}</strong><button class="cb-pm" aria-label="Rendre 1 Blessure à ${e(c.nom)}" onclick="cbW(${I},1)">+</button></div>
       <div class="cb-num">Avantage <button class="cb-pm" aria-label="Retirer 1 Avantage à ${e(c.nom)}" onclick="cbA(${I},-1)">−</button><strong style="min-width:24px">${c.av}</strong><button class="cb-pm" aria-label="Donner 1 Avantage à ${e(c.nom)}" onclick="cbA(${I},1)">+</button></div>
       <div class="cb-st">${Object.entries(c.st).map(([k,n])=>`<span class="cb-chip"><button type="button" class="lx" data-lx="${k}">${k}${n>1?' '+n:''}</button><button class="x" aria-label="Retirer 1 ${k}" onclick="cbS(${I},'${k}',-1)">×</button></span>`).join('')}
@@ -3288,9 +3439,9 @@ function cbRenderEnd(){
     <button class="btn main" style="margin-top:10px" onclick="cbEndApply()">Appliquer et passer au Round ${CBT.round+1}</button> <button class="btn" onclick="cbEndOn=false;cbRender()">Revenir au Round</button></div>`;
   lexify(b);
 }
-function cbRender(){cbRenderTop();cbRenderAdd();cbRenderList();cbRenderEnd();cbAtkForm();}
+function cbRender(){cbRenderTop();cbRenderAdd();cbRenderList();cbRenderEnd();cbAtkForm();spForm();}
 function cbOpen(){
-  saveAll();cbRefresh();cbSort();cbStore();cbRender();
+  saveAll();const w0=CBT.list.map(c=>c.w).join();cbRefresh();if(CBT.list.map(c=>c.w).join()!==w0)cbUndo=[];cbSort();cbStore();cbRender();
   if(!cb$('cb_ref').innerHTML)cbRenderRef();
 }
 // ── Attaque
@@ -3335,8 +3486,8 @@ function cbAtkFill(k,quiet){
     ['r','dr'].forEach(x=>{cb$('at_'+x).value='';});cb$('at_x').value='0';cb$('at_p').value='0';cb$('at_dx').value='0';
   }
   if(k!=='t'){
-    const no=d.st['Inconscient']||d.st['Surpris'],opt=cbArmes(d).map((x,i)=>x.dist?'':`<option value="p${i}">Parade : ${arsEsc(x.nom)}</option>`).join('')+'<option value="e">Esquive</option><option value="n">Rien (non opposé)</option>',t=cb$('at_t');
-    t.innerHTML=opt;t.value=no||w.dist?'n':(t.querySelector('option').value);
+    const no=d.st['Inconscient']||d.st['Surpris'],opt=(cbT(d,'Bestial')?[]:cbArmes(d)).map((x,i)=>x.dist?'':`<option value="p${i}">Parade : ${arsEsc(x.nom)}</option>`).join('')+'<option value="e">Esquive</option><option value="n">Rien (non opposé)</option>',t=cb$('at_t');
+    t.innerHTML=opt;t.value=no?'n':/^Souffle/.test(w.nom)?'e':w.dist?'n':(t.querySelector('option').value);
   }
   const t=cb$('at_t').value;cb$('at_ds').value=t==='e'?d.esq:t==='n'?'':cbArmes(d)[+t.slice(1)].sk||d.cc;
   cb$('at_ds').disabled=cb$('at_dr').disabled=t==='n';if(t==='n')cb$('at_dr').value='';
@@ -3365,6 +3516,9 @@ function cbAtkCalc(){
   if(+V('x'))m('situation',+V('x'));if(w.dist&&+V('p'))m('portée',+V('p'));
   if(!w.dist&&d.st['À Terre'])m('cible À Terre',20);if(!w.dist&&d.st['Surpris'])m('cible Surpris',20);if(!w.dist&&d.st['Aveuglé'])m('cible Aveuglé',10);if(a.st['À Terre'])m('attaquant À Terre',-10);
   if(cbHas(q,'Précise'))m('Précise',10);
+  const sz=cbSize(a)-cbSize(d),sf=(w.nom.match(/^Souffle ?(.*)$/)||[])[1],sfl=sf!==undefined;
+  if(!w.dist){if(sz<0)m('cible plus grande',10);if(cbT(d,'Parasité'))m('cible Parasité',-10);if(cbT(d,'Perturbant'))m('cible Perturbant',-20);}
+  if(sz>0&&!sfl&&!cbHas(q,'Dévastatrice'))q.push('Dévastatrice');if(sz>1&&!sfl&&!cbHas(q,'Percutante'))q.push('Percutante');
   const cap=Math.max(-30,Math.min(60,dif));if(cap!==dif)why.push('plafonné à '+cbSg(cap));
   const av=a.av+(charge?1:0)+(!w.dist&&d.st['Sonné']?1:0);if(av)why.push(`${av} Avantage${av>1?'s':''} +${av*10}`);
   if(!w.dist&&d.st['Sonné'])notes.push('Cible Sonné : +1 Avantage déjà compté.');
@@ -3378,6 +3532,7 @@ function cbAtkCalc(){
     if(d.av){dc+=d.av*10;dwhy.push(`${d.av} Avantage${d.av>1?'s':''} +${d.av*10}`);}
     const x=cbStMod(d,true);let sd=x?x[1]:0,sl=x?x[0]:'';if(d.st['À Terre']&&t==='e'&&sd>-20){sd=-20;sl='À Terre';}
     if(sd){dc+=sd;dwhy.push(sl+' '+cbSg(sd));}
+    if(!w.dist&&cbT(a,'Perturbant')){dc-=20;dwhy.push('attaquant Perturbant –20');}
     if(cbHas(q,'Rapide')&&!w.dist&&dw&&!cbHas(dw.q,'Rapide')){dc-=10;dwhy.push('arme Rapide en face –10');}
     cb$('at_wd').innerHTML=`<b>Il doit faire ${Math.max(5,Math.min(95,dc))} ou moins</b>${dwhy.length?' : '+(N('ds')||0)+', '+dwhy.join(', '):''}`;
   }else cb$('at_wd').textContent=d.st['Inconscient']?"Inconscient : l'attaque touche d'office. Entre quand même le jet.":d.st['Surpris']?'Surpris : ne peut pas se défendre.':"L'attaquant doit seulement réussir son Test.";
@@ -3388,7 +3543,7 @@ function cbAtkCalc(){
   if(!B&&d.st['Inconscient']&&!A.ok){A.ok=true;A.dr=Math.max(0,A.dr);}
   let ad=A.dr,bd=B?B.dr:0;const ab=[],bb=[];
   if(cbHas(q,'Pointue')&&A.ok){ad++;ab.push('Pointue +1');}if(cbHas(q,'Imprécise')){ad--;ab.push('Imprécise –1');}
-  if(B){if(dw&&cbHas(dw.q,'Défensive')){bd++;bb.push('Défensive +1');}if(dw&&cbHas(q,'À Enroulement')){bd--;bb.push('À Enroulement –1');}if(cbHas(q,'Lente')){bd++;bb.push('arme Lente +1');}}
+  if(B){if(dw&&cbHas(dw.q,'Défensive')){bd++;bb.push('Défensive +1');}if(dw&&cbHas(q,'À Enroulement')){bd--;bb.push('À Enroulement –1');}if(cbHas(q,'Lente')){bd++;bb.push('arme Lente +1');}if(dw&&sz>0&&!w.dist){bd-=2*sz;bb.push('attaquant plus grand –'+2*sz);}}
   const s1=N('s')||0,s2=N('ds')||0;let win;
   if(B)win=ad>bd||(ad===bd&&s1>s2)?1:ad===bd&&s1===s2?0:-1;else win=A.ok?1:-1;
   const net=B?ad-bd:ad;
@@ -3410,26 +3565,26 @@ function cbAtkCalc(){
   const G=id=>{const e=cb$(id),v=e?parseInt(e.value):NaN;return good(v)?v:null;};
   const show=(id,loc,c)=>{const e=cb$(id);if(!e)return null;const k=loc&&c?cbTab(CRIT[loc[2]],c):null;e.innerHTML=k?`<b>${loc[1]} : ${k[1]}</b>. ${k[2]==='M'?'':`${k[2]} Blessure${k[2]>1?'s':''}, sans Endurance ni PA. `}${cbStates(k[3]).map(([s,n])=>n+' '+s).join(', ')}${k[3]?'. ':''}${k[4]}`:'';if(k)lexify(e);return k;};
   // Localisation : jet inversé, ou tirée au dé sur un Critique
-  const inv=R===100?100:(R%10)*10+Math.floor(R/10)||100;let loc=cbTab(CB_LOC,inv);
-  const kl=G('k_l');if(aC&&kl)loc=cbTab(CB_LOC,kl);
-  const kk=show('k_t',kl?cbTab(CB_LOC,kl):null,G('k_c')),jk=show('j_t',G('j_l')?cbTab(CB_LOC,G('j_l')):null,G('j_c'));
+  const inv=R===100?100:(R%10)*10+Math.floor(R/10)||100;let loc=cbTab(cbLocT(d),inv);
+  const kl=G('k_l');if(aC&&kl)loc=cbTab(cbLocT(d),kl);
+  const kk=show('k_t',kl?cbTab(cbLocT(d),kl):null,G('k_c')),jk=show('j_t',G('j_l')?cbTab(cbLocT(a),G('j_l')):null,G('j_c'));
   ['a','b'].forEach(x=>{const e=cb$('o_'+x+'t'),v=G('o_'+x);if(e){e.textContent=v?cbTab(OUPS,v)[1]:'';lexify(e);}});
   if(aF&&['pou','ing','exp'].includes(w.g)&&R%2===0)notes.push(`Incident de tir : l'arme explose. ${arsEsc(a.nom)} subit tous ses Dégâts au bras principal, avec ${A.u} comme DR, et l'arme est détruite.`);
-  let lost=0,over=null;
+  let lost=0,over=null,lostA=0,heal=0;const eff=[];
   if(win===1){
     const mm=w.deg.replace(/\s/g,'').replace('–','-').match(/^(BF)?([+-]?\d+)?$/i),base=mm?(mm[1]?a.bf:0)+(parseInt(mm[2])||0):null;
     if(base===null||w.deg==='—'){out.push('<b>Touché.</b> Cette arme n\'a pas de Dégâts chiffrés : applique son effet à la main.');}
     else{
       const fat=cbHas(q,'Épuisante')&&!charge,ino=cbHas(q,'Inoffensive'),dev=cbHas(q,'Dévastatrice')&&!fat&&!ino,per=cbHas(q,'Percutante')&&!fat&&!ino,l=[];
-      let dr=net;if(dev&&A.u>net){dr=A.u;l.push(`Dévastatrice : dé des unités ${A.u} au lieu du DR`);}
+      let dr=sfl?0:net;if(dev&&A.u>net){dr=A.u;l.push(`Dévastatrice : dé des unités ${A.u} au lieu du DR`);}
       const mu=am&&am[3].match(/Dégâts \+(\d+)/),plus=mu?+mu[1]:0;
-      const dmg=base+dr+(per?A.u:0)+plus;
+      const brut=base+dr+(per?A.u:0)+plus,dmg=sz>1&&!sfl?brut*sz:brut;
       let pa=d.pa[CB_PAK[loc[2]]];const sh=dw?cbIdx(dw.q,'Protectrice'):0;
       if(cbHas(q,'Perforante')&&pa){pa--;notes.push('Perforante : 1 PA ignoré. Si l\'armure n\'est pas en métal, aucun PA ne compte.');}
-      pa+=sh;if(ino)pa*=2;
+      pa+=sh;if(ino)pa*=2;if(sfl&&/feu|lectri|poison/i.test(sf))pa=0;
       lost=Math.max(ino?0:1,dmg-d.be-pa);
       out.push(`<span class="big">${loc[1]} : ${lost} Blessure${lost>1?'s':''}</span>`);
-      out.push(`${dmg} Dégâts (arme ${base}, DR ${cbSg(dr)}${per?', Percutante +'+A.u:''}${plus?', munition +'+plus:''}) moins Endurance ${d.be}${pa?` et armure ${pa}${sh?' (bouclier compris)':''}${ino?' (doublée)':''}`:''}.${l.length?' '+l.join('. ')+'.':''}`);
+      out.push(`${dmg} Dégâts (${sfl?'souffle':'arme'} ${base}${sfl?'':', DR '+cbSg(dr)}${per?', Percutante +'+A.u:''}${plus?', munition +'+plus:''}${dmg!==brut?', × '+sz+' pour la Taille':''}) moins Endurance ${d.be}${pa?` et armure ${pa}${sh?' (bouclier compris)':''}${ino?' (doublée)':''}`:''}.${l.length?' '+l.join('. ')+'.':''}`);
       if(lost>d.w){
         if(d.mineur){out.push(`<b>${arsEsc(d.nom)} est hors combat</b> (Mort subite).`);over={mort:1};}
         else if(!aC){const x=lost-d.w,red=x<d.be;over={red};cb$('v_box').hidden=false;const v=G('v_c'),k=show('v_t',loc,v?Math.max(1,v-(red?20:0)):null);over.k=k;if(red)notes.push(`Dépassement de ${x}, sous son Bonus d'Endurance : –20 au jet de Critique, déjà compté.`);}
@@ -3437,16 +3592,37 @@ function cbAtkCalc(){
       if(cbHas(q,'Assommante')&&loc[2]==='tete')notes.push('Assommante : Test opposé de Force contre Résistance, ou la cible gagne 1 État Sonné.');
       if(cbHas(q,'Taille'))notes.push(`Taille : l'armure touchée perd 1 PA.`);
     }
+    const nm=w.nom,pr=cbT(d,'Démoniaque')||cbT(d,'Protection'),D1=arsEsc(d.nom);
+    if(pr)notes.push(`Avant d'appliquer, lance 1d10 pour ${D1} (${pr}). À ${parseInt(pr.match(/\d+/))||8} ou plus, le coup est ignoré : efface le jet.`);
+    if(cbT(d,'Éthéré')&&!['Magique','Démoniaque','Fabriqué'].some(x=>cbT(a,x)))notes.push(`Éthéré : seule une attaque magique blesse ${D1}.`);
+    if(lost){
+      if(cbT(a,'Venin'))eff.push(['Empoisonné',1]);
+      if(/^Attaque caudale/.test(nm)&&sz>0)eff.push(['À Terre',1]);
+      if(/^Morsure/.test(nm)&&cbT(a,'Vampirique')){heal=Math.min(lost,d.w);out.push(`Vampirique : ${arsEsc(a.nom)} récupère ${heal} Blessure${heal>1?'s':''}.`);}
+      if(cbT(a,'Infecté')&&!cbT(d,'Mort-vivant'))notes.push(`Infecté : ${D1} fait un Test de Résistance Facile (+40) ou attrape une Blessure Purulente.`);
+      if(cbT(d,'Sang corrosif'))notes.push('Sang corrosif : tous ceux qui sont Engagés avec lui subissent 1d10 Dégâts, réduits par Endurance et PA (1 minimum).');
+      if(/Tentacules/.test(nm))notes.push('Tentacule : peut aussi donner 1 État Empêtré et passer en Empoignade.');
+    }
+    if(!w.dist&&(cbT(a,'Constricteur')||cbT(a,'Toile'))||/^Langue/.test(nm))eff.push(['Empêtré',1]);
+    if(sfl){if(/feu/i.test(sf))eff.push(['En flammes',1]);if(/lectri/i.test(sf))eff.push(['Sonné',1]);if(/poison/i.test(sf))eff.push(['Empoisonné',1]);if(/froid/i.test(sf)&&lost)eff.push(['Sonné',Math.max(1,Math.floor(lost/5))]);if(/corrosif/i.test(sf))notes.push('Corrosif : 1 Dégât à toutes les armes et armures touchées.');notes.push('Souffle : un Test opposé pour chaque cible dans la zone.');}
+    if(eff.length&&!(over&&over.mort))out.push(`${D1} gagne ${eff.map(x=>x[1]+' État '+x[0]).join(' et ')}.`);
     if(cbHas(q,'Immobilisante'))notes.push(`Immobilisante : ${arsEsc(d.nom)} gagne 1 État Empêtré.`);
     if(cbHas(q,'Perturbante'))notes.push(`Perturbante : au choix, recul de ${Math.max(0,net)} mètre${net>1?'s':''} au lieu des Blessures.`);
     if(cbHas(q,'Explosion'))notes.push(`Explosion : mêmes Dégâts à moins de ${cbIdx(q,'Explosion')} mètres.`);
-  }else out.push(`<span class="big">${win?(B?arsEsc(d.nom)+' se défend':'Manqué'):'Égalité : rien ne se passe'}</span>`);
+  }else{
+    if(win===-1&&B&&dw&&!w.dist&&cbT(d,'Champion')){
+      const mm=dw.deg.replace(/\s/g,'').match(/^(BF)?([+-]?\d+)?$/i),li=cbTab(cbLocT(a),D===100?100:(D%10)*10+Math.floor(D/10)||100);
+      if(mm){const x=((mm[1]?d.bf:0)+(parseInt(mm[2])||0)+bd-ad)*(sz<-1?-sz:1),p=a.pa[CB_PAK[li[2]]];lostA=Math.max(1,x-a.be-p);out.push(`<b>Champion : ${arsEsc(a.nom)} perd ${lostA} Blessure${lostA>1?'s':''}</b> (${li[1]}, ${x} Dégâts moins Endurance ${a.be}${p?' et armure '+p:''}).`);if(lostA>a.w)notes.push(`${arsEsc(a.nom)} tombe sous 0 : Blessure Critique à tirer.`);}
+    }
+    out.push(`<span class="big">${win?(B?arsEsc(d.nom)+' se défend':'Manqué'):'Égalité : rien ne se passe'}</span>`);
+  }
   if(!over||!('red' in over))cb$('v_box').hidden=true;
   if(cbHas(q,'Poudre noire'))notes.push(`Poudre noire : ${arsEsc(d.nom)} fait un Test de Calme Accessible (+20) ou gagne 1 État Brisé.`);
+  if(/^(Morsure|Attaque caudale|Langue)/.test(w.nom))notes.push('Attaque gratuite : coûte 1 Avantage, à retirer à la main.');if(sfl)notes.push('Attaque gratuite : coûte 2 Avantages, à retirer à la main.');
   if(B||win===1)out.push(win===1?`${arsEsc(a.nom)} gagne 1 Avantage${B?`, ${arsEsc(d.nom)} perd les siens`:lost?`, ${arsEsc(d.nom)} perd les siens`:''}.`:win===-1&&B?`${w.dist?'':arsEsc(d.nom)+' gagne 1 Avantage, '}${arsEsc(a.nom)} perd les siens.`:'');
   res.innerHTML=out.filter(Boolean).map(x=>`<div>${x}</div>`).join('')+(notes.length?'<ul>'+notes.map(x=>`<li>${x}</li>`).join('')+'</ul>':'');
   lexify(res);
-  ATK={a:a.id,d:d.id,win,B:!!B,lost,over,kk,jk,charge,dist:w.dist,imm:win===1&&cbHas(q,'Immobilisante'),oa:G('o_a'),ob:G('o_b')};
+  ATK={eff,heal,lostA,a:a.id,d:d.id,win,B:!!B,lost,over,kk,jk,charge,dist:w.dist,imm:win===1&&cbHas(q,'Immobilisante'),oa:G('o_a'),ob:G('o_b')};
   go.disabled=false;
 }
 function cbAtkApply(){
@@ -3455,15 +3631,17 @@ function cbAtkApply(){
     const a=cbGet(K.a),d=cbGet(K.d);
     if(K.lost)cbHurt(d,K.lost);
     if(K.over&&K.over.mort)d.dead=true;
+    if(!d.dead)K.eff.forEach(([e,n])=>cbSt(d,e,n));
+    if(K.heal)a.w=Math.min(a.wmax,a.w+K.heal);if(K.lostA)cbHurt(a,K.lostA);
     if(K.over&&K.over.k)cbCritApply(d,K.over.k);
     if(K.kk)cbCritApply(d,K.kk);if(K.jk)cbCritApply(a,K.jk);
     if(K.imm)cbSt(d,'Empêtré',1);
     [[a,K.oa],[d,K.ob]].forEach(([c,v])=>{if(v&&v<=20)cbHurt(c,1);});
-    const aTouche=K.jk||K.oa&&K.oa<=20;
+    const aTouche=K.lostA||K.jk||K.oa&&K.oa<=20;
     if(K.win===1){if(!aTouche){a.av+=1+(K.charge?1:0);a.gain=true;}if(K.B)d.av=0;}
     if(K.win===-1&&K.B){a.av=0;if(!K.dist&&!K.kk&&!(K.ob&&K.ob<=20)){d.av++;d.gain=true;}}
     if(K.win===0&&K.charge&&!aTouche){a.av++;a.gain=true;}
-    txt=`Appliqué : ${d.nom} ${d.dead?'hors combat':d.w+'/'+d.wmax}${K.jk?`, ${a.nom} ${a.w}/${a.wmax}`:''}`;
+    txt=`Appliqué : ${d.nom} ${d.dead?'hors combat':d.w+'/'+d.wmax}${K.jk||K.lostA||K.heal?`, ${a.nom} ${a.w}/${a.wmax}`:''}`;
   });
   ['r','dr'].forEach(x=>{const e=cb$('at_'+x);if(e)e.value='';});
   if(cb$('at_a')){cb$('at_c').checked=false;cbAtkCalc();cb$('at_ok').textContent=txt;}
@@ -3478,11 +3656,560 @@ function cbRenderRef(){
     D('Localisation (p. 158)',T(['Jet inversé','Zone'],CB_LOC.map((x,i)=>[rg(CB_LOC,i),x[1]])))+
     D('Tableau des Oups ! (p. 160)',T(['1d100','Effet'],OUPS.map((x,i)=>[rg(OUPS,i),x[1]])))+
     [['tete','Critiques à la tête (p. 173)'],['bras','Critiques au bras (p. 174)'],['corps','Critiques au corps (p. 175)'],['jambe','Critiques à la jambe (p. 176)']].map(([k,t])=>D(t,T(['1d100','Effet'],CRIT[k].map((x,i)=>[rg(CRIT[k],i),`<b>${x[1]}</b>. ${x[2]==='M'?'':`${x[2]} Blessure${x[2]>1?'s':''}. `}${cbStates(x[3]).map(([s,n])=>n+' '+s).join(', ')}${x[3]?'. ':''}${x[4]}`])))).join('')+
+    D('Lancer un sort et focaliser (p. 234)','<div class="ars-q"><b>Incanter</b> : Test de Langue (Magick). Réussi avec au moins autant de DR que le NI, le sort part. Chaque +2 DR au-delà étend la portée, la zone, la durée ou les cibles.</div><div class="ars-q"><b>Projectile magique</b> : Dégâts du sort, plus Bonus de Force Mentale, plus DR. Localisation : jet inversé.</div><div class="ars-q"><b>Focaliser</b> : Test étendu de Focalisation. Au NI atteint, le sort part au Round suivant avec un NI de 0.</div><div class="ars-q"><b>Dissiper</b> : Test opposé de Langue (Magick), un seul sort par Round. Pour un sort qui dure : Action et Test étendu, jusqu\'à son NI.</div><div class="ars-q"><b>Avantage</b> : +1 si la cible a déjà reçu un sort du même domaine ce Round. Les Avantages aident à incanter, pas à focaliser.</div>'+T(['1d10','Vents de Magie (option)'],[['1','–30'],['2–3','–10'],['4–7','+0'],['8–9','+10'],['10','+30']]))+
+    D('Incantations Imparfaites Mineures (p. 234)',T(['1d100','Effet'],SP_MIN.map((x,i)=>[rg(SP_MIN,i),x[1]])))+
+    D('Incantations Imparfaites Majeures (p. 235)',T(['1d100','Effet'],SP_MAJ.map((x,i)=>[rg(SP_MAJ,i),x[1]])))+
     D('Mouvement (p. 164)',T(['Mouvement','Marche','Course'],[3,4,5,6,7,8].map(n=>[n,n*2+' m',n*4+' m']))+'<p class="cb-why">Courir : Action et Test d\'Athlétisme Accessible (+20), pour la Course plus le DR en mètres. Chute : 1d10, plus 3 Dégâts par mètre, réduits par l\'Endurance mais pas par l\'armure.</p>')+
     D('Quitter un combat (p. 165)','<div class="ars-q">Avec plus d\'Avantages que l\'adversaire : les perdre tous et partir librement.</div><div class="ars-q">Sinon : Action, Test opposé d\'Esquive contre Corps à corps. Réussi : +1 Avantage et Mouvement libre. Raté : l\'adversaire gagne 1 Avantage.</div><div class="ars-q">Fuir : l\'adversaire gagne 1 Avantage et une attaque gratuite non opposée à +20.</div>');
   cb$('cb_ref').querySelectorAll('details>div').forEach(x=>lexify(x));
 }
 try{const x=JSON.parse(localStorage.getItem('wfrp_combat'));if(x&&Array.isArray(x.list))CBT=x;}catch(e){}
+
+// ── ENNEMIS ──
+// Livre p. 311-337 : [groupe, nom, M, CC, CT, F, E, I, Ag, Dex, Int, FM, Soc, Blessures, PA, armes, Traits, Facultatif, page, options, note]
+const EN_G=[['moi','Mes ennemis'],['peuple','Peuples du Reikland'],['pnj','PNJ d\'exemple'],['bete','Bêtes du Reikland'],['monstre','Bêtes monstrueuses'],['vert','Peaux-vertes'],['mort','Morts-vivants'],['chaos','Hommes-bêtes et serviteurs du Chaos'],['demon','Démons'],['skaven','Skavens']];
+const EN_BOOK=[
+['peuple','Humain',4,30,30,30,30,30,30,30,30,30,30,12,0,'Arme +7','Préjugé (un au choix)','À distance +8 (50), Lanceur de Sorts, Maladie',311,'m'],
+['peuple','Nain',3,40,30,30,40,30,20,40,30,50,20,16,0,'Arme +7','Animosité (une au choix), Haine (peaux-vertes), Préjugé (un au choix), Résistance à la Magie, Vision nocturne','À distance +8 (50), Rage',311,'m'],
+['peuple','Halfling',3,20,40,20,30,30,30,40,30,40,40,10,0,'Arme +5','Taille (Petite), Vision nocturne','À distance +7 (25), Furtif',311,'m'],
+['peuple','Elfe (haut ou sylvain)',5,40,40,30,30,50,40,40,40,40,30,13,0,'Arme +7','Animosité (une au choix), Préjugé (un au choix), Vision nocturne','À distance +9 (150), Arboricole, Furtif, Lanceur de Sorts (un au choix), Magique, Pisteur, Résistance magique',311,'m'],
+['peuple','Ogre',6,30,20,45,45,10,25,20,20,30,20,30,1,'Arme +8','Affamé, Peau 1, Préjugé (Maigrichons), Taille (Grande), Vision nocturne','Belliqueux, Infecté, Pisteur',312,''],
+['pnj','Bella la Noire, bandit',3,32,35,41,45,30,25,29,27,34,33,19,2,'Arme +8|À distance +8 (50)','Animosité (les riches et les hommes-bêtes), Arboricole, Brutal, Endurant, Préjugé (Baillis, Juristes)','',313,'','Hors-la-loi de la route de Karstadt-Siedlung, connue pour sa brutalité.'],
+['pnj','Pol Dankels, sorcier',4,24,26,27,46,49,26,34,65,47,44,14,0,'Arme +5','Coriace, Intelligent, Lanceur de Sorts (Sorcellerie), Préjugé (sigmarites), Rusé','',313,'','Fils de boulanger devenu sorcier, en fuite avec ses trois enfants.'],
+['bete','Cheval',7,25,0,45,35,15,30,0,10,10,10,22,0,'Arme +7','Bestial, Foulée, Nerveux, Taille (Grande)','Armure, Dressé',314,'mq'],
+['bete','Araignée géante',5,35,25,15,25,10,35,30,5,25,0,2,0,'Arme +3','Bestial, Grimpant, Taille (Petite), Toile 40, Vision nocturne','Arboricole, Armure 1, Dressé, Morsure, Nuée, Taille (de Petite à Énorme), Venin (Moyen)',314,'ma'],
+['bete','Ours',4,35,0,55,45,20,25,15,10,15,0,28,1,'Arme +8|Morsure +9','Peau 1, Bestial, Foulée, Nerveux, Taille (Grande), Vision nocturne','Affamé, Dressé, Infecté, Parasité, Taille (Énorme), Territorial',315,'q'],
+['bete','Loup',4,35,0,35,30,35,30,0,15,15,0,10,1,'Arme +6','Bestial, Foulée, Nerveux, Pisteur, Vision nocturne','Dressé, Frénésie, Infecté, Taille (Grande), Territorial',315,'mq'],
+['bete','Chien',4,25,0,20,20,35,30,0,15,10,15,5,0,'Arme +5','Bestial, Foulée, Nerveux, Taille (Petite), Vision nocturne','Armure 1, Dressé, Frénésie, Infecté, Pisteur, Taille (de Petite à Moyenne), Territorial',315,'mq'],
+['bete','Sanglier',7,35,0,35,35,35,35,0,10,10,0,10,1,'Arme +6','Peau 1, Bestial, Cornes (Défenses), Foulée, Nerveux, Vision nocturne','Belliqueux, Dressé, Frénésie, Infecté, Parasité, Taille (Grande), Territorial',316,'mq'],
+['bete','Rat géant',4,25,0,30,25,25,35,0,15,15,0,5,0,'Arme +4','Bestial, Foulée, Infecté, Nerveux, Taille (Petite), Vision nocturne','Armure 1, Dressé, Maladie (Fièvre du rongeur ou Peste Noire), Nuée, Taille (de Petite à Moyenne)',316,'mq'],
+['bete','Pigeon',2,15,0,5,15,25,40,0,10,20,10,1,0,'Arme +0','Bestial, Nerveux, Taille (Minuscule), Vol 100','Dressé, Taille (Petite)',316,'mo'],
+['bete','Serpent',3,40,0,30,25,25,40,0,5,45,0,8,1,'Arme +5','À Sang-froid, Bestial, Rapide, Taille (Petite)','Constricteur, Limicole, Nuée, Taille (de Minuscule à Énorme), Venin (Très Facile à Très Difficile)',317,'ms'],
+['monstre','Basilic',4,45,35,55,55,25,15,0,15,15,0,64,2,'Arme +9|Attaque caudale +8|Morsure +9','À Sang-froid, Bestial, Foulée, Immunité (Poison), Infecté, Regard pétrifiant, Taille (Énorme), Venin, Vision nocturne','Mutation, Territorial',317,'q'],
+['monstre','Demigriffon',7,35,0,55,40,30,45,0,15,25,0,30,1,'Arme +9|Morsure +9','Bestial, Foulée, Taille (Grande), Vision nocturne','Dressé',318,'q'],
+['monstre','Bête des marais',5,35,0,50,55,10,15,10,0,0,0,40,0,'Arme +8','Fabriqué, Increvable, Infecté, Infravision, Instable, Limicole, Régénération, Stupide, Taille (Grande)','Affamé, Frénésie, Parasité, Territorial',318,''],
+['monstre','Fimir',6,35,20,45,40,30,20,20,30,30,15,30,2,'Arme +8','À Sang-froid, Limicole, Taille (Grande), Vision nocturne','Attaque caudale +7, Lanceur de Sorts (Démonologie)',319,''],
+['monstre','Dragon',6,65,60,65,65,60,25,15,45,85,25,104,5,'Arme +10|Attaque caudale +9|Morsure +10|Souffle +15 (divers)','Taille (Énorme), Vision nocturne, Vol 80','Arboricole, Corruption mentale, Dressé (Monture), Immunité (une au choix), Lanceur de Sorts (Divers), Limicole, Magique, Mort-vivant, Mutation, Parasité, Taille (Monstrueuse), Venin',319,'q'],
+["monstre", "Géant", 6, 30, 30, 65, 55, 30, 20, 15, 25, 25, 20, 72, 1, "Arme +10", "Coriace, Foulée, Taille (Énorme), Vision nocturne", "Affamé, Bestial, Infecté, Parasité, Souffle (Vomi d'ivrogne), Stupide, Taille (Monstrueuse)", 320, ""],
+["monstre", "Griffon", 6, 50, 0, 50, 50, 45, 60, 0, 20, 40, 0, 76, 1, "Arme +9|Morsure +9", "Bestial, Taille (Énorme), Vision nocturne, Vol 80", "Dressé (Dompté, Garde, Guerre, Magie, Monture)", 320, "q"],
+["monstre", "Hippogriffe", 7, 45, 0, 55, 50, 20, 55, 0, 5, 35, 0, 36, 0, "Arme +9|Morsure +9", "Animosité (Tout), Belliqueux, Bestial, Foulée, Taille (Grande), Territorial, Vision nocturne, Vol 120", "Dressé (Dompté, Monture), Frénésie, Haine (Tout), Rage", 321, "q"],
+["monstre", "Hydre", 6, 45, 0, 50, 55, 15, 35, 0, 15, 25, 0, 68, 3, "Arme +9|Souffle +10 (Feu)", "Bestial, Constricteur, Foulée, Furtif, Pisteur, Régénération, Taille (Énorme), Vision nocturne", "Belliqueux, Territorial, Venin", 321, "q"],
+["monstre", "Jabberslythe", 7, 45, 40, 55, 50, 20, 35, 0, 10, 20, 0, 68, 3, "Arme +9|Attaque caudale +8|Langue préhensile +5 (12)|Morsure +9", "Bestial, Bond, Infecté, Perturbant, Sang corrosif, Taille (Énorme), Venin, Vision nocturne", "Mutation, Territorial", 322, "q", "Tous ceux qui le regardent perdent l'esprit."],
+["monstre", "Manticore", 6, 55, 0, 55, 55, 50, 65, 0, 10, 35, 0, 72, 2, "Arme +9|Attaque caudale +8|Morsure +9", "Bestial, Taille (Énorme), Territorial, Venin, Vol 80", "Dressé (Dompté, Magie, Monture), Haine (Prédateurs), Mutation", 322, "q"],
+["monstre", "Pégase", 8, 35, 0, 45, 40, 30, 45, 0, 20, 25, 0, 28, 0, "Arme +7", "Foulée, Taille (Grande), Vol 100", "Dressé (Dompté, Guerre, Magie, Monture, Trait)", 323, "q"],
+["monstre", "Pieuvre des tourbières", 3, 35, 0, 80, 75, 15, 55, 0, 5, 65, 0, 56, 0, "8 × Tentacules +9", "Amphibie, Bestial, Constricteur, Furtif, Limicole, Taille (Grande)", "Taille (Énorme-Monstrueuse), Territorial", 323, "p"],
+["monstre", "Squig des cavernes", 4, 45, 0, 50, 30, 10, 40, 0, 5, 15, 0, 12, 0, "Arme +9", "Bestial, Bond, Infecté, Vision nocturne", "Amphibie, Cornes, Frénésie, Infravision, Rage, Souffle (acide ou gaz), Taille (Minuscule-Énorme)", 323, "m"],
+["monstre", "Troll", 6, 30, 15, 55, 45, 10, 15, 15, 10, 20, 5, 30, 2, "Arme +9|Morsure +8", "Coriace, Increvable, Infecté, Régénération, Stupide, Taille (Grande), Vomissement", "Affamé, Amphibie, Bestial, Frénésie, Furtif, Insensible à la douleur, Limicole, Mutation, Parasité, Résistance à la Magie, Vision nocturne", 324, "", "Troll du Chaos : ajoute une ou plusieurs Mutations. Troll de pierre : peau en plaques, plus d'armure. Troll des rivières : à l'affût dans les marais (Amphibie, Furtif, Limicole)."],
+["monstre", "Vouivre", 4, 55, 0, 60, 55, 15, 45, 0, 10, 50, 0, 84, 2, "Arme +10", "Bestial, Taille (Énorme), Venin, Vol 90", "Attaque caudale +9, Cornes, Dressé (Dompté, Garde, Guerre, Magie, Monture), Souffle (Poison)", 325, "o"],
+["vert", "Orc", 4, 35, 30, 35, 45, 20, 25, 20, 25, 35, 20, 14, 3, "Arme +8", "Animosité (peaux-vertes), Belliqueux, Increvable, Infecté, Vision nocturne", "À distance +8 (50), Insensible à la douleur, Taille (Grande)", 325, "m"],
+["vert", "Gobelin", 4, 25, 30, 30, 30, 20, 35, 30, 30, 20, 20, 11, 1, "Arme +7", "Animosité (peaux-vertes), Craintif (elfes), Infecté, Vision nocturne", "À distance +7 (25), Arboricole, Haine (nains), Infravision, Venin", 326, "m"],
+["vert", "Snotling", 4, 25, 15, 25, 20, 20, 30, 0, 15, 30, 0, 7, 0, "Arme +4", "Bestial, Infecté, Taille (Petite), Vision nocturne", "Dressé (Dompté, Rapporter, Garde), Nuée, Venin", 326, "m"],
+["mort", "Banshee", 6, 30, 0, 30, 30, 20, 30, 30, 25, 40, 20, 13, 0, "Arme +7", "Éthéré, Hurlement fantomatique, Infravision, Instable, Mort-vivant, Terreur 3", "Bestial, Insensible à la douleur, Rage, Territorial, Vol", 327, ""],
+["mort", "Varghulf (chauve-souris vampire)", 8, 55, 0, 55, 55, 30, 50, 20, 10, 60, 0, 42, 1, "Arme +9|Morsure +8", "Affamé, Bestial, Haine (Vivant), Infravision, Mort-vivant, Peur 4, Régénération, Taille (Grande), Terreur 3, Vampirique", "Corruption (Mineure), Frénésie, Pisteur, Rage, Territorial, Vol", 327, ""],
+["mort", "Fantôme", 6, 30, 0, 30, 30, 10, 30, 20, 15, 15, 0, 10, 0, "Arme +6", "Éthéré, Infravision, Instable, Mort-vivant, Peur 2", "Bestial, Haine, Nuée, Rage, Territorial", 328, "m"],
+["mort", "Goule de crypte", 4, 30, 0, 35, 30, 30, 35, 25, 20, 20, 5, 11, 0, "Arme +6|Morsure +5", "Infecté, Vision nocturne", "Bestial, Insensible à la douleur, Venin", 328, "m"],
+["mort", "Loup funeste", 9, 30, 0, 35, 35, 30, 30, 0, 0, 0, 0, 24, 1, "Arme +6", "Fabriqué, Foulée, Infravision, Instable, Mort-vivant, Peur 2, Pisteur, Taille (Grande)", "Corruption (Mineure), Infecté, Insensible à la douleur, Perturbant, Territorial", 328, "q"],
+["mort", "Spectre de cairn", 6, 35, 0, 35, 30, 15, 30, 25, 25, 50, 15, 14, 0, "Arme +9", "Éthéré, Étreinte glaciale, Infravision, Instable, Mort-vivant, Terreur 3", "Bestial, Champion, Insensible à la douleur, Territorial", 329, ""],
+["mort", "Squelette", 4, 25, 25, 30, 30, 20, 20, 25, 0, 0, 0, 12, 2, "Arme +7", "Fabriqué, Infravision, Insensible à la douleur, Instable, Mort-vivant, Peur 2", "Corruption (Mineure), Infecté, Territorial", 329, "m", "Option du livre : –1 Dégât pour les armes qui n'ont pas l'Atout Assommante."],
+["mort", "Vampire", 6, 60, 40, 50, 40, 50, 70, 40, 40, 60, 40, 19, 0, "Arme +9|Morsure +8", "Mort-vivant, Vampirique, Vision nocturne", "Affamé, Bestial, Champion, Corruption (Mineure), Corruption mentale, Frénésie, Grimpant, Increvable, Infravision, Insensible à la douleur, Lanceur de Sorts (Mort ou Nécromancie), Perturbant, Peur 1, Pisteur, Rage, Regard pétrifiant, Régénération, Vol", 330, ""],
+["mort", "Zombie", 4, 15, 0, 30, 30, 5, 10, 15, 0, 0, 0, 12, 0, "Arme +7", "Fabriqué, Infravision, Insensible à la douleur, Instable, Mort-vivant, Peur 2", "Armure, Corruption (Mineure), Infecté, Maladie, Parasité, Perturbant, Territorial", 330, "m"],
+["chaos", "Chamane-bray", 4, 40, 30, 30, 45, 40, 35, 25, 30, 50, 30, 16, 0, "Arme +7|Cornes +6", "Arboricole, Corruption (Mineure), Lanceur de Sorts (Bêtes, n'importe laquelle du Chaos, Mort ou Ombres), Rage, Vision nocturne", "Infecté, Maladie (Vérole du Tanneur), Mutation, Parasité, Taille (Grande)", 331, ""],
+["chaos", "Gor", 4, 45, 30, 35, 45, 30, 35, 25, 25, 30, 25, 14, 1, "Arme +7|Cornes +6", "Arboricole, Rage, Vision nocturne", "Armure 2, Corruption (Mineure), Infecté, Lanceur de Sorts (Bêtes), Maladie (Vérole du Tanneur), Mutation, Parasité, Taille (Grande)", 332, "m"],
+["chaos", "Minotaure", 6, 45, 25, 44, 45, 20, 35, 25, 20, 30, 15, 30, 0, "Arme +9|Cornes +9", "Affamé, Taille (Grande), Vision nocturne", "Arboricole, Belliqueux, Corruption (Mineure), Infecté, Maladie (Vérole du Tanneur), Mutation, Parasité, Rage", 332, ""],
+["chaos", "Ungor", 4, 35, 30, 30, 35, 30, 35, 25, 25, 35, 25, 12, 0, "Arme +6", "Arboricole, Vision nocturne", "À distance +7 (25), Armure 1, Corruption (Mineure), Infecté, Maladie (Vérole du Tanneur), Mutation, Parasité, Taille (Petite)", 332, "m"],
+["chaos", "Cultiste", 4, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 12, 0, "Arme +6", "", "Armure 1, Corruption (Mineure), Lanceur de Sorts (Chaos), Mutation", 333, "m"],
+["chaos", "Mutant", 4, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 12, 0, "Arme +7", "Corruption (Mineure), Mutation", "Tous les traits", 333, "m", "Facultatif : tous les Traits."],
+["chaos", "Guerrier du Chaos", 4, 55, 30, 45, 45, 45, 55, 30, 35, 55, 25, 17, 5, "Arme +8", "Champion, Corruption (Mineure)", "Belliqueux, Corruption mentale, Frénésie, Lanceur de Sorts (Chaos), Maladie, Mutation, Perturbant", 334, ""],
+["demon", "Sanguinaire de Khorne", 5, 55, 35, 45, 35, 60, 40, 30, 25, 70, 15, 17, 5, "Arme +9|Cornes +8", "Arme (griffes), Champion, Corruption (Modérée), Démoniaque 8+, Frénésie, Insensible à la douleur, Instable, Peur 3", "", 335, ""],
+["demon", "Démonette de Slaanesh", 4, 60, 50, 40, 30, 65, 60, 35, 30, 70, 45, 17, 0, "Arme +9", "Champion, Corruption (Modérée), Démoniaque 8+, Instable, Perturbant, Peur 2, Vision nocturne", "", 335, ""],
+["demon", "Slenderthigh Whiptongue, Prince démon de Slaanesh", 6, 95, 110, 115, 120, 100, 95, 40, 70, 85, 85, 86, 1, "Arme +16|Cornes +15", "Champion, Corruption (Majeure), Démoniaque 8+, Instable, Lanceur de Sorts (Slaanesh), Perturbant, Taille (Grande), Terreur 3, Vision nocturne", "", 336, ""],
+["demon", "Fr'hough Mournbreath, Prince démon de Nurgle", 4, 70, 35, 120, 150, 50, 20, 30, 85, 120, 50, 108, 4, "Arme +15|Cornes +14|Souffle +12 (Corrosif)", "Corruption (Majeure), Démoniaque 7+, Infecté, Infravision, Instable, Lanceur de Sorts (Nurgle), Maladie (Vérole urticante), Parasité, Taille (Grande), Terreur 3", "", 336, ""],
+["skaven", "Guerrier des clans", 5, 30, 30, 30, 30, 40, 35, 30, 30, 20, 20, 11, 2, "Arme +7", "Infecté, Vision nocturne", "Furtif, Maladie (Fièvre du rongeur), Mutation, Nerveux, Pisteur", 337, "m"],
+["skaven", "Rat ogre", 5, 35, 10, 55, 45, 35, 45, 25, 10, 25, 15, 30, 1, "Arme +9", "Infecté, Stupide, Taille (Grande), Vision nocturne", "Attaque caudale +8, Corruption (Mineure), Dressé (Dompté, Garde, Guerre, Monture), Infravision, Maladie (Fièvre du rongeur), Mutation, Parasité, Pisteur", 337, ""],
+["skaven", "Vermine de choc", 5, 45, 35, 35, 35, 55, 50, 30, 30, 25, 20, 11, 4, "Arme +8", "Infecté, Vision nocturne", "Maladie (Fièvre du rongeur), Mutation, Pisteur", 337, "m"]
+].map(a=>({id:'b:'+a[1],g:a[0],nom:a[1],m:a[2],cc:a[3],ct:a[4],f:a[5],e:a[6],i:a[7],ag:a[8],dex:a[9],int:a[10],fm:a[11],soc:a[12],b:a[13],pa:{t:a[14],b:a[14],c:a[14],j:a[14]},
+  armes:a[15].split('|').map(x=>{const m=x.match(/^(.*?) (\+\d+)(.*)$/);return {nom:(m[1]==='Arme'?'Arme naturelle ou de base':m[1])+m[3],deg:m[2],dist:/distance|Souffle/.test(m[1])};}),traits:a[16],opt:a[17],p:a[18],mineur:a[19].includes('m'),loc:a[19].replace('m',''),note:a[20]||''}));
+const EN_C=[['m','M'],['cc','CC'],['ct','CT'],['f','F'],['e','E'],['i','I'],['ag','Ag'],['dex','Dex'],['int','Int'],['fm','FM'],['soc','Soc'],['b','B']];
+const EN_L=[['','Humanoïde'],['q','Quadrupède'],['o','Oiseau'],['s','Serpent'],['a','Araignée'],['p','Pieuvre']];
+let ENS=[],ENR=[],enMine=[];
+const enGet=id=>ENS.find(e=>e.id===id);
+try{const x=JSON.parse(localStorage.getItem('wfrp_ennemis'));if(x){enMine=(x.mine||[]).filter(e=>e&&e.nom&&e.pa);ENR=(x.ren||[]).filter(e=>e&&Array.isArray(e.l));}}catch(e){}
+function enStore(){try{localStorage.setItem('wfrp_ennemis',JSON.stringify({mine:enMine,ren:ENR}));return true;}catch(e){say("Pas assez de place dans le navigateur pour enregistrer. Un portrait trop lourd sur une fiche en est souvent la cause.");return false;}}
+function enBuild(){
+  enMine.sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
+  ENS.length=0;ENS.push(...enMine,...EN_BOOK);
+  ENR.forEach(x=>{x.l=x.l.filter(y=>enGet(y[0]));});
+}
+const enUid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function enSaveNew(e){
+  const n=Object.assign({m:4,dex:0,int:0,fm:0,soc:0,traits:'',note:'',loc:''},e,{id:'m:'+enUid(),g:'moi'});
+  enMine.push(n);if(!enStore()){enMine.pop();return null;}
+  enBuild();CATS.ennemis.render();return n;
+}
+function enCard(e){
+  const d=x=>x||'–',P=e.pa,all=P.t===P.b&&P.b===P.c&&P.c===P.j,mine=e.g==='moi',I=arsEsc(e.id);
+  return `<h3>${arsEsc(e.nom)}</h3><div class="ars-sub">${EN_G.find(g=>g[0]===e.g)[1]}${e.p?', livre p. '+e.p:''}</div>
+    <table class="en-c"><thead><tr>${EN_C.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody><tr>${EN_C.map(c=>`<td>${d(e[c[0]])}</td>`).join('')}</tr></tbody></table>
+    <table class="ars-stats"><tbody>${e.armes.map(a=>`<tr><th>${trHTML(a.nom)}</th><td>${arsEsc(a.deg||'')} Dégâts</td></tr>`).join('')}
+      <tr><th>Armure</th><td>${all?(P.t?P.t+' PA partout':'Aucune'):`Tête ${P.t}, bras ${P.b}, corps ${P.c}, jambes ${P.j}`}</td></tr>
+      <tr><th>À 0 Blessure</th><td>${e.mineur?'Hors combat dès que les Dégâts dépassent (Mort subite)':'Blessures Critiques normales'}</td></tr></tbody></table>
+    ${e.traits?`<div class="ars-q"><i>Traits</i> : ${trHTML(e.traits)}</div>`:''}${e.opt?`<div class="ars-q"><i>Facultatif</i> : ${trHTML(e.opt)}</div>`:''}${e.note?`<div class="ars-note">${arsEsc(e.note)}</div>`:''}
+    <div class="en-act"><input type="number" id="ec_n" value="1" min="1" max="30" aria-label="Combien"><button class="btn main" onclick="enToFight('${I}')">Au combat</button><button class="btn" onclick="renAdd('${I}')">À la rencontre</button><select id="ec_r" aria-label="Rencontre">${ENR.map(x=>`<option value="${x.id}"${x.id===renCur?' selected':''}>${arsEsc(x.nom)}</option>`).join('')}<option value="">Nouvelle rencontre</option></select></div>
+    <div class="en-act"><button class="btn" onclick="efOpen('${I}')">${mine?'Modifier':'Copier et modifier'}</button>${mine?`<button class="btn btn-danger" onclick="enDel('${I}')">Supprimer</button>`:''}<span class="ars-ok" id="ec_ok" role="status"></span></div>`;
+}
+function enToFight(id){cb$('ec_ok').textContent=cbAddMany([[enGet(id),+cb$('ec_n').value]])+' au combat';}
+function enDel(id){const e=enGet(id);ask('Supprimer '+e.nom+' de tes ennemis enregistrés ?','Supprimer',()=>{enMine=enMine.filter(x=>x.id!==id);enBuild();enStore();CATS.ennemis.setGroup('');renRender();});}
+// ── Rencontres préparées
+let renCur='';
+function renAdd(id){
+  const n=Math.min(30,Math.max(1,+cb$('ec_n').value||1));let x=ENR.find(r=>r.id===cb$('ec_r').value);
+  if(!x){x={id:enUid(),nom:'Rencontre '+(ENR.length+1),l:[]};ENR.push(x);}
+  const y=x.l.find(z=>z[0]===id);if(y)y[1]+=n;else x.l.push([id,n]);
+  renCur=x.id;if(!enStore())return;renRender(true);
+  const t=enGet(id).nom+' ajouté à '+x.nom;CATS.ennemis.show();cb$('ec_ok').textContent=t;
+}
+function renRender(open){
+  const b=cb$('ren_box'),d=b.querySelector('details'),o=open||(d?d.open:ENR.length>0);
+  b.innerHTML=`<details class="cb-det"${o?' open':''}><summary>Rencontres préparées${ENR.length?' ('+ENR.length+')':''}</summary><div>${ENR.length?ENR.map(x=>`<div class="ren-b"><div class="ren-l"><input type="text" style="flex:1 1 200px;width:auto" value="${arsEsc(x.nom)}" aria-label="Nom de la rencontre" onchange="renName('${x.id}',this.value)"><button class="btn main" ${x.l.length?'':'disabled'} onclick="renGo('${x.id}')">Lancer</button><button class="btn btn-danger" onclick="renDel('${x.id}')">Supprimer</button></div>
+    ${x.l.map(([id,n])=>{const e=enGet(id),N=arsEsc(e.nom);return `<div class="ren-l"><button class="cb-pm" aria-label="Un ${N} de moins" onclick="renN('${x.id}','${arsEsc(id)}',-1)">−</button><strong>${n}</strong><button class="cb-pm" aria-label="Un ${N} de plus" onclick="renN('${x.id}','${arsEsc(id)}',1)">+</button><span>${N}</span></div>`;}).join('')||'<div class="ars-q">Vide. Choisis un ennemi plus bas, puis « À la rencontre ».</div>'}</div>`).join(''):'<div class="ars-q">Prépare tes combats avant la partie : choisis un ennemi dans la liste, puis « À la rencontre ».</div>'}</div></details>`;
+}
+function renName(id,v){ENR.find(x=>x.id===id).nom=v.trim()||'Rencontre';enStore();renRender();CATS.ennemis.show();}
+function renN(id,e,n){const x=ENR.find(r=>r.id===id),y=x.l.find(z=>z[0]===e);y[1]=Math.min(30,y[1]+n);if(y[1]<1)x.l=x.l.filter(z=>z!==y);enStore();renRender();}
+function renDel(id){ask('Supprimer cette rencontre ? Les ennemis restent enregistrés.','Supprimer',()=>{ENR=ENR.filter(x=>x.id!==id);enStore();renRender();CATS.ennemis.show();});}
+function renGo(id){const x=ENR.find(r=>r.id===id);cbAddMany(x.l.map(([e,n])=>[enGet(e),n]));showMain('combat');}
+// ── Créer ou modifier un ennemi
+let efId=null;
+function efOpen(id){
+  const e=id?enGet(id):null,mine=e&&e.g==='moi',v=e||{nom:'',m:4,cc:30,ct:30,f:30,e:30,i:30,ag:30,dex:30,int:30,fm:30,soc:30,b:12,pa:{t:0,b:0,c:0,j:0},armes:[{nom:'Arme simple',deg:'BF+4'}],traits:'',note:'',mineur:true,loc:''};
+  efId=mine?id:null;
+  const f=(k,l,x)=>`<div><label for="ef_${k}">${l}</label><input type="number" id="ef_${k}" value="${x}" min="0"></div>`,A=[0,1,2,3].map(i=>v.armes[i]||{nom:'',deg:''});
+  cb$('ef_box').innerHTML=`<div class="cb-box"><h4>${mine?'Modifier '+arsEsc(v.nom):e?'Copie de '+arsEsc(v.nom):'Créer un ennemi'}</h4>
+    <label for="ef_nom">Nom</label><input type="text" id="ef_nom" value="${arsEsc(mine||!e?v.nom:v.nom+' (copie)')}" placeholder="Garde de Reikland">
+    <div class="cb-f" style="grid-template-columns:repeat(auto-fit,minmax(84px,1fr));margin-top:10px">${EN_C.map(([k,l])=>f(k,{m:'Mouvement',b:'Blessures',cc:'CC',ct:'CT'}[k]||l,v[k])).join('')}</div>
+    <div class="cb-f" style="grid-template-columns:repeat(auto-fit,minmax(84px,1fr));margin-top:10px">${f('pt','PA tête',v.pa.t)}${f('pb','PA bras',v.pa.b)}${f('pc','PA corps',v.pa.c)}${f('pj','PA jambes',v.pa.j)}<div style="grid-column:span 2"><label for="ef_loc">Forme du corps</label><select id="ef_loc">${EN_L.map(l=>`<option value="${l[0]}"${l[0]===(v.loc||'')?' selected':''}>${l[1]}</option>`).join('')}</select></div></div>
+    <div class="ars-q" style="margin:14px 0 0"><b>Attaques</b> : une arme du livre reprend ses atouts. Les Dégâts s'écrivent BF+4, ou +7 pour un total fixe.</div>
+    <datalist id="ef_dl">${ARS_W.map(w=>`<option value="${w.nom}">`).join('')}</datalist>
+    ${A.map((a,i)=>`<div class="ef-w"><input type="text" id="ef_a${i}" list="ef_dl" value="${arsEsc(a.nom)}" placeholder="Arme ou attaque" aria-label="Attaque ${i+1}" onchange="efArme(${i})"><input type="text" id="ef_d${i}" value="${arsEsc(a.deg||'')}" placeholder="Dégâts" aria-label="Dégâts de l'attaque ${i+1}"><label class="cb-chk"><input type="checkbox" id="ef_t${i}"${a.dist?' checked':''}> à distance</label></div>`).join('')}
+    <div style="margin-top:12px"><label for="ef_traits">Traits, talents, sorts</label><input type="text" id="ef_traits" value="${arsEsc(v.traits||'')}" placeholder="Animosité (elfes), Vision nocturne"></div>
+    <div style="margin-top:10px"><label for="ef_note">Notes</label><input type="text" id="ef_note" value="${arsEsc(v.note||'')}"></div>
+    <label class="cb-chk" style="margin-top:12px"><input type="checkbox" id="ef_mineur"${v.mineur?' checked':''}> Ennemi mineur : hors combat dès que les Dégâts dépassent ses Blessures</label>
+    <div class="en-act"><button class="btn main" onclick="efSave()">Enregistrer</button><button class="btn" onclick="efClose()">Annuler</button><span class="ars-ok" id="ef_ok" role="status"></span></div></div>`;
+  cb$('ef_box').scrollIntoView({block:'start'});cb$('ef_nom').focus({preventScroll:true});
+}
+function efArme(i){const a=ARS_W.find(w=>arsNorm(w.nom)===arsNorm(cb$('ef_a'+i).value));if(a){cb$('ef_d'+i).value=a.deg;cb$('ef_t'+i).checked=!arsMelee(a);}}
+function efClose(){cb$('ef_box').innerHTML='';efId=null;}
+function efSave(){
+  const g=k=>cb$('ef_'+k).value.trim(),n=k=>Math.max(0,parseInt(g(k))||0),nom=g('nom');
+  if(!nom){cb$('ef_ok').textContent='Donne-lui un nom.';cb$('ef_nom').focus();return;}
+  const e={nom,pa:{t:n('pt'),b:n('pb'),c:n('pc'),j:n('pj')},loc:g('loc'),traits:g('traits'),note:g('note'),mineur:cb$('ef_mineur').checked,armes:[0,1,2,3].filter(i=>g('a'+i)).map(i=>({nom:g('a'+i),deg:g('d'+i)||'BF+0',dist:cb$('ef_t'+i).checked}))};
+  EN_C.forEach(c=>{e[c[0]]=n(c[0]);});e.b=Math.max(1,e.b);
+  let id=efId;
+  if(id){const o=enMine.find(x=>x.id===id),old=Object.assign({},o);Object.assign(o,e);if(!enStore()){Object.assign(o,old);return;}enBuild();}
+  else{const x=enSaveNew(e);if(!x)return;id=x.id;}
+  efClose();CATS.ennemis.setGroup('');CATS.ennemis.open(ENS.findIndex(x=>x.id===id));renRender();
+}
+enBuild();
+makeCat('ennemis',{items:ENS,groups:EN_G,tous:'Tous les ennemis',vide:"Choisis un ennemi dans la liste pour voir son profil.",right:e=>e.b+' Blessures',text:e=>[e.nom,e.traits,e.note].join(' '),card:enCard});
+
+// ── GROUPE ──
+const GR_KEY=['Perception','Intuition','Calme','Résistance','Esquive','Discrétion','Athlétisme','Charme'];
+const GR_CAR=[['cc','Capacité de Combat','CC'],['ct','Capacité de Tir','CT'],['f','Force','F'],['e','Endurance','E'],['i','Initiative','I'],['ag','Agilité','Ag'],['dex','Dextérité','Dex'],['int','Intelligence','Int'],['fm','Force Mentale','FM'],['soc','Sociabilité','Soc']];
+let grAll=false,GR=[];
+function grLoad(){
+  saveAll();GR=[];
+  roster.list.forEach(x=>{
+    const d=cbSheetData(x.id);if(!d||!((d.f_nom||'').trim()||CF.slice(0,10).some(k=>parseInt(d[k]))))return;
+    const f=cbFromSheet(d),car={},sk={};
+    GR_CAR.forEach(([k,,l])=>{car[l]=(parseInt(d[k+'_i'])||0)+(parseInt(d[k+'_a'])||0);});
+    baseSkills.forEach((s,i)=>{sk[s.name]=car[s.car]+((d.bSA||[])[i]||0);});
+    (d.advS||[]).forEach(s=>{const n=(s.name||'').trim();if(n)sk[n]=(car[s.car]||0)+(parseInt(s.aug)||0);});
+    GR.push({id:x.id,d,f,car,sk});
+  });
+}
+function grRows(){
+  const base=baseSkills.map(s=>s.name),adv=[...new Set(GR.flatMap(c=>Object.keys(c.sk)))].filter(n=>!base.includes(n)).sort((a,b)=>a.localeCompare(b,'fr'));
+  return {key:GR_KEY,base:base.filter(n=>!GR_KEY.includes(n)),adv,car:GR_CAR.map(c=>c[1])};
+}
+const grVal=(c,n)=>{const k=GR_CAR.find(x=>x[1]===n);return k?c.car[k[2]]:c.sk[n];};
+function grOpen(){
+  grLoad();const T=cb$('gr_top');
+  if(!GR.length){T.innerHTML='<div class="ars-empty">Aucune fiche remplie. Crée ou importe les personnages dans l\'onglet Personnages.</div>';cb$('gr_test').innerHTML='';return;}
+  const R=grRows(),e=arsEsc,n=GR.length+1,num=(c,k,v,l)=>`<div class="cb-num"><button class="cb-pm" aria-label="${l} de ${e(c.f.nom)} : moins 1" onclick="grAdd('${c.id}','${k}',-1)">−</button><strong>${v}</strong><button class="cb-pm" aria-label="${l} de ${e(c.f.nom)} : plus 1" onclick="grAdd('${c.id}','${k}',1)">+</button></div>`;
+  const row=(l,fn)=>`<tr><th>${l}</th>${GR.map(c=>`<td>${fn(c)}</td>`).join('')}</tr>`,sec=t=>`<tr class="gr-sec"><td colspan="${n}">${t}</td></tr>`;
+  const sk=x=>{const v=GR.map(c=>grVal(c,x)),m=Math.max(...v.filter(y=>y!==undefined));return `<tr><th><button type="button" class="gr-sk" data-sk="${e(x)}">${e(x)}</button></th>${v.map(y=>`<td${y===m&&v.some(z=>z!==m)?' class="best"':''}>${y===undefined?'–':y}</td>`).join('')}</tr>`;};
+  const txt=(l,fn)=>GR.some(c=>fn(c))?`<tr><th>${l}</th>${GR.map(c=>`<td class="txt">${e(fn(c)||'–')}</td>`).join('')}</tr>`:'',v=(c,k)=>parseInt(c.d[k])||0;
+  T.innerHTML=`<div class="gr-wrap"><table class="gr-t"><thead><tr><th></th>${GR.map(c=>`<th scope="col">${e(c.f.nom)}<small>${e([c.d.f_race,c.d.f_carriere].filter(Boolean).join(', '))}</small></th>`).join('')}</tr></thead><tbody>
+    ${row('Blessures',c=>num(c,'w',c.f.w+'/'+c.f.wmax,'Blessures'))}${row('Chance',c=>num(c,'f_chance',v(c,'f_chance'),'Chance'))}${row('Destin',c=>v(c,'f_destin'))}${row('Résilience',c=>v(c,'f_resilience'))}${row('Corruption',c=>num(c,'f_corruption',v(c,'f_corruption')+' / '+(c.f.be+Math.floor(c.car.FM/10)),'Corruption')+(v(c,'f_corruption')>c.f.be+Math.floor(c.car.FM/10)?'<div class="gr-ko" style="font-size:14px">Seuil dépassé : Test de Résistance (p. 182)</div>':''))}
+    ${row("Bonus d'Endurance",c=>c.f.be)}${row('Armure',c=>{const p=c.f.pa;return `<span style="font-size:14px">tête ${p.t}, bras ${p.b}<br>corps ${p.c}, jambes ${p.j}</span>`;})}
+    ${sec('Compétences utiles')}${R.key.map(sk).join('')}
+    ${grAll?sec('Autres compétences de base')+R.base.map(sk).join('')+(R.adv.length?sec('Compétences avancées')+R.adv.map(sk).join(''):'')+sec('Caractéristiques')+R.car.map(sk).join('')+sec('À savoir')+txt('Talents',c=>(c.d.tal||[]).map(t=>t.name).filter(Boolean).join(', '))+txt('Psychologie',c=>c.d.f_psycho)+txt('Motivation',c=>c.d.f_motivation)+txt('Ambition courte',c=>c.d.f_amb_ct)+txt('Ambition longue',c=>c.d.f_amb_lt):''}
+    </tbody></table></div><div class="en-act"><button class="btn" onclick="grAll=!grAll;grOpen()">${grAll?'Montrer moins':'Tout montrer'}</button><button class="btn" onclick="grChance()">Nouvelle séance : rendre la Chance</button></div>`;
+  T.querySelectorAll('td.txt').forEach(x=>lexify(x));
+  grTestForm(R);
+}
+// Écrit une valeur sur la fiche, ouverte ou non
+function grWrite(id,fn){
+  if(id===roster.active){const g=k=>cb$(k);fn({get:k=>g(k).value,set:(k,v)=>{g(k).value=v;},wounds:h=>[...document.querySelectorAll('#wounds .wound-box')].forEach((b,i)=>b.classList.toggle('hit',i<h))});saveAll();return;}
+  const d=readChar(id);if(!d)return;
+  fn({get:k=>d[k],set:(k,v)=>{d[k]=String(v);},wounds:(h,m)=>{d.wounds=Array.from({length:m},(_,i)=>i<h);}});
+  try{localStorage.setItem(id,JSON.stringify(d));}catch(e){say("La fiche n'a pas pu être enregistrée : le navigateur n'a plus de place.");}
+}
+function grAdd(id,k,n){
+  const c=GR.find(x=>x.id===id);
+  grWrite(id,o=>{if(k==='w')o.wounds(c.f.wmax-Math.min(c.f.wmax,Math.max(0,c.f.w+n)),c.f.wmax);else o.set(k,Math.max(0,(parseInt(o.get(k))||0)+n));});
+  grOpen();
+}
+function grChance(){ask('Remettre la Chance de tout le groupe au niveau de son Destin ?','Rendre la Chance',()=>{GR.forEach(c=>grWrite(c.id,o=>o.set('f_chance',parseInt(o.get('f_destin'))||0)));grOpen();});}
+// ── Test de groupe
+function grTestForm(R){
+  const b=cb$('gr_test'),old=cb$('gt_s')&&cb$('gt_s').value,dif=cb$('gt_d')?cb$('gt_d').value:'0',og=(t,l)=>l.length?`<optgroup label="${t}">${l.map(x=>`<option>${arsEsc(x)}</option>`).join('')}</optgroup>`:'',rolls={};
+  b.querySelectorAll('[data-r]').forEach(i=>{rolls[i.dataset.r]=i.value;});
+  b.innerHTML=`<div class="cb-box"><h4>Test secret ou de groupe</h4><div class="cb-f"><div><label for="gt_s">Compétence</label><select id="gt_s">${og('Utiles',R.key)}${og('De base',R.base)}${og('Avancées',R.adv)}${og('Caractéristiques',R.car)}</select></div><div><label for="gt_d">Difficulté</label><select id="gt_d">${CB_DIFF.map(n=>`<option value="${n}">${CB_DN[n]} (${cbSg(n)})</option>`).join('')}</select></div></div><div id="gt_l" style="margin-top:10px"></div></div>`;
+  if(old)cb$('gt_s').value=old;if(cb$('gt_s').selectedIndex<0)cb$('gt_s').selectedIndex=0;cb$('gt_d').value=dif;
+  cb$('gt_s').onchange=()=>grTestRows({});cb$('gt_d').onchange=()=>grTestCalc();grTestRows(rolls);
+}
+function grTestRows(rolls){
+  cb$('gt_l').innerHTML=GR.map(c=>`<div class="gr-row"><b>${arsEsc(c.f.nom)}</b><span data-c="${c.id}"></span><input type="number" min="1" max="100" data-r="${c.id}" placeholder="Jet" aria-label="Jet pour ${arsEsc(c.f.nom)}" value="${rolls[c.id]||''}" oninput="grTestCalc()"><span data-o="${c.id}"></span></div>`).join('');grTestCalc();
+}
+function grTestCalc(){
+  const s=cb$('gt_s').value,d=+cb$('gt_d').value,b=cb$('gt_l');
+  GR.forEach(c=>{
+    const v=grVal(c,s),q=k=>b.querySelector(`[data-${k}="${c.id}"]`),r=parseInt(q('r').value),o=q('o');
+    q('r').disabled=v===undefined;q('c').textContent=v===undefined?'':(v+d)+' %';
+    if(v===undefined){o.textContent="N'a pas cette Compétence avancée.";o.className='';return;}
+    if(!(r>=1&&r<=100)){o.textContent='';return;}
+    const t=cbTest(r,v+d);o.className=t.ok?'gr-ok':'gr-ko';o.textContent=(t.ok?'Réussi':'Raté')+', '+cbSg(t.dr)+' DR';
+  });
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.gr-sk');if(!b)return;cb$('gt_s').value=b.dataset.sk;grTestRows({});cb$('gr_test').scrollIntoView({block:'center'});cb$('gt_l').querySelector('input').focus({preventScroll:true});});
+
+// ── CARNET DE CAMPAGNE ──
+const CN_T={
+  s:{t:'Séances',un:'Nouvelle séance',nom:'Titre de la séance',vide:'Séance sans titre',f:[['date','Date','date'],['notes','Ce qui s\'est passé','texte'],['suite','À préparer pour la prochaine fois','ligne']]},
+  p:{t:'PNJ',un:'Nouveau PNJ',nom:'Nom du PNJ',vide:'PNJ sans nom',f:[['role','Rôle ou métier','ligne'],['lieu','Où le trouver','ligne'],['att','Attitude envers le groupe',['Inconnue','Allié','Neutre','Méfiant','Hostile','Mort']],['notes','Notes et secrets','texte']]},
+  l:{t:'Lieux',un:'Nouveau lieu',nom:'Nom du lieu',vide:'Lieu sans nom',f:[['type','Type de lieu','ligne'],['notes','Description et secrets','texte']]},
+  q:{t:'Quêtes',un:'Nouvelle quête',nom:'Titre de la quête',vide:'Quête sans titre',f:[['etat','État',['En cours','Pas commencée','Réussie','Échouée','Abandonnée']],['qui','Donnée par','ligne'],['gain','Récompense','ligne'],['notes','Notes','texte']]}
+};
+let CN={s:[],p:[],l:[],q:[]},cnCat='s',cnSel=null,cnTimer,cnWarn=false;
+function cnClean(x){const o={};Object.keys(CN_T).forEach(k=>{o[k]=(Array.isArray(x&&x[k])?x[k]:[]).filter(e=>e&&typeof e==='object').map(e=>{const n={id:/^\w+$/.test(e.id)?e.id:enUid(),nom:String(e.nom||'')};CN_T[k].f.forEach(f=>{n[f[0]]=String(e[f[0]]||'');});if(k==='p')n.prof=String(e.prof||'');if(k==='s'){n.px=parseInt(e.px)||0;n.don=(Array.isArray(e.don)?e.don:[]).map(String);}return n;});});return o;}
+try{CN=cnClean(JSON.parse(localStorage.getItem('wfrp_carnet')));}catch(e){}
+function cnStore(){clearTimeout(cnTimer);cnTimer=0;try{localStorage.setItem('wfrp_carnet',JSON.stringify(CN));cnWarn=false;return true;}catch(e){if(!cnWarn){cnWarn=true;say("Le carnet n'a pas pu être enregistré : le navigateur n'a plus de place. Copie ton texte avant de fermer la page.");}return false;}}
+window.addEventListener('pagehide',()=>{if(cnTimer)cnStore();});
+const cnFind=id=>{for(const k in CN){const e=CN[k].find(x=>x.id===id);if(e)return [k,e];}return null;};
+const cnDate=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d.split('-').reverse().join('/'):'';
+const cnNom=(k,e)=>e.nom.trim()||CN_T[k].vide;
+const cnRight=(k,e)=>k==='s'?cnDate(e.date):k==='p'?e.att:k==='q'?e.etat:e.type;
+function cnToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function cnOpen(){cnTabs();cnList();}
+function cnTabs(){
+  cb$('cn_tabs').innerHTML=Object.entries(CN_T).map(([k,t])=>`<button type="button" class="char-chip${k===cnCat?' active':''}" aria-pressed="${k===cnCat}" onclick="cnGo('${k}')">${t.t} (${CN[k].length})</button>`).join('');
+  cb$('cn_new').textContent=CN_T[cnCat].un;
+}
+function cnGo(k){cnCat=k;cnSel=null;cb$('cn_search').value='';cnOpen();}
+function cnSorted(k){return k==='s'?CN.s.slice().sort((a,b)=>b.date.localeCompare(a.date)):k==='q'?CN.q.slice().sort((a,b)=>CN_T.q.f[0][2].indexOf(a.etat)-CN_T.q.f[0][2].indexOf(b.etat)||a.nom.localeCompare(b.nom,'fr')):CN[k].slice().sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));}
+function cnList(){
+  const s=arsNorm(cb$('cn_search').value.trim());let h='';
+  (s?Object.keys(CN_T):[cnCat]).forEach(k=>{
+    const l=cnSorted(k).filter(e=>!s||arsNorm(e.nom+' '+CN_T[k].f.map(f=>e[f[0]]).join(' ')).includes(s));
+    if(s&&l.length)h+=`<div class="ars-group">${CN_T[k].t}</div>`;
+    h+=l.map(e=>`<button type="button" class="ars-item${e.id===cnSel?' sel':''}" data-id="${e.id}" aria-expanded="${e.id===cnSel}" onclick="cnShow('${e.id}')"><span>${arsEsc(cnNom(k,e))}</span><span class="ars-dg">${arsEsc(cnRight(k,e)||'')}</span></button>`).join('');
+  });
+  cb$('cn_list').innerHTML=h||`<div class="ars-empty">${s?'Rien ne correspond. Essaie un autre mot.':'Rien ici pour l\'instant. Commence avec « '+CN_T[cnCat].un+' ».'}</div>`;
+  cnCard();
+}
+function cnShow(id){const f=cnFind(id);if(!f)return;const same=cnSel===id;cnSel=same&&arsNarrow.matches?null:id;if(f[0]!==cnCat&&!cb$('cn_search').value.trim()){cnCat=f[0];cnTabs();}cnList();const b=cb$('cn_list').querySelector(`[data-id="${id}"]`);if(b&&arsNarrow.matches&&cnSel)b.scrollIntoView({block:'start'});}
+function cnNew(){
+  const e={id:enUid(),nom:''};CN_T[cnCat].f.forEach(f=>{e[f[0]]=Array.isArray(f[2])?f[2][0]:f[2]==='date'?cnToday():'';});
+  if(cnCat==='s'){e.px=0;e.don=[];}if(cnCat==='p')e.prof='';
+  CN[cnCat].push(e);cnStore();cnSel=e.id;cb$('cn_search').value='';cnOpen();const t=cb$('cn_nom');if(t)t.focus();
+}
+function cnCard(){
+  const side=cb$('cn_side');side.innerHTML='';const old=cb$('cn_list').querySelector('.cn-card');if(old)old.remove();
+  const f=cnSel&&cnFind(cnSel),row=f&&cb$('cn_list').querySelector(`[data-id="${cnSel}"]`);
+  if(!f||!row){if(!arsNarrow.matches&&CN[cnCat].length)side.innerHTML='<div class="ars-empty">Choisis une ligne dans la liste pour la lire ou la modifier.</div>';return;}
+  const [k,e]=f,T=CN_T[k],c=document.createElement('div');c.className='ars-card cn-card';
+  c.innerHTML=`<label for="cn_nom">${T.nom}</label><input type="text" class="ti" id="cn_nom" data-f="nom" value="${arsEsc(e.nom)}">`+T.f.map(([n,l,t])=>`<label for="cn_${n}">${l}</label>`+(Array.isArray(t)?`<select id="cn_${n}" data-f="${n}">${t.map(o=>`<option${o===e[n]?' selected':''}>${o}</option>`).join('')}</select>`:t==='texte'?`<textarea id="cn_${n}" data-f="${n}">${arsEsc(e[n])}</textarea>`:`<input type="${t==='date'?'date':'text'}" id="cn_${n}" data-f="${n}" value="${arsEsc(e[n])}">`)).join('')+
+    (k==='p'?`<label for="cn_prof">Profil de combat</label><select id="cn_prof" data-f="prof"><option value="">Aucun</option>${EN_G.map(([g,t])=>{const l=ENS.filter(x=>x.g===g);return l.length?`<optgroup label="${t}">${l.map(x=>`<option value="${arsEsc(x.id)}"${x.id===e.prof?' selected':''}>${arsEsc(x.nom)}</option>`).join('')}</optgroup>`:'';}).join('')}</select>`:'')+
+    '<div id="cn_px"></div><div id="cn_men"></div>'+
+    `<div class="en-act">${k==='p'?'<button class="btn main" onclick="cnFight()">Au combat</button>':''}<button class="btn btn-danger" onclick="cnDel()">Supprimer</button><span class="ars-ok" id="cn_ok" role="status">Enregistré automatiquement</span></div>`;
+  c.oninput=ev=>{const n=ev.target.dataset.f;if(!n)return;e[n]=ev.target.value;clearTimeout(cnTimer);cnTimer=setTimeout(cnStore,400);
+    const b=cb$('cn_list').querySelector(`[data-id="${e.id}"]`);if(b){b.children[0].textContent=cnNom(k,e);b.children[1].textContent=cnRight(k,e)||'';}
+    if(n==='nom')cnMen(k,e);};
+  if(arsNarrow.matches)row.after(c);else side.append(c);
+  if(k==='s')cnPx(e);cnMen(k,e);
+}
+// Où ce nom est-il cité ailleurs dans le carnet ?
+function cnMen(k,e){
+  const n=arsNorm(e.nom.trim()),b=cb$('cn_men');if(!b)return;b.innerHTML='';if(k==='s'||n.length<3)return;
+  const re=new RegExp('(^|[^a-z0-9])'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9])'),l=[];
+  Object.keys(CN_T).forEach(c=>cnSorted(c).forEach(x=>{if(x!==e&&re.test(arsNorm(x.nom+' \n '+CN_T[c].f.map(f=>x[f[0]]).join(' \n '))))l.push(x);}));
+  if(l.length)b.innerHTML='<p class="lex-src" style="margin-top:12px">Cité dans</p><div class="lex-w">'+l.map(x=>`<button type="button" onclick="cb$('cn_search').value='';cnSel=null;cnShow('${x.id}')">${arsEsc(cnNom(cnFind(x.id)[0],x))}</button>`).join('')+'</div>';
+}
+function cnDel(){const f=cnFind(cnSel);ask('Supprimer « '+cnNom(f[0],f[1])+' » du carnet ?','Supprimer',()=>{CN[f[0]]=CN[f[0]].filter(x=>x!==f[1]);cnSel=null;cnStore();cnOpen();});}
+function cnFight(){
+  const e=cnFind(cnSel)[1],b=enGet(e.prof);if(!b){cb$('cn_ok').textContent='Choisis d\'abord un profil de combat.';return;}
+  cb$('cn_ok').textContent=cbAddMany([[Object.assign({},b,{nom:cnNom('p',e),mineur:false}),1]])+' au combat';
+}
+// ── PX de la séance
+function cnPx(e){
+  grLoad();const b=cb$('cn_px');
+  b.innerHTML=`<div class="cn-px"><b>Points d'Expérience</b>${e.don.length?`<div class="ars-q" style="margin-top:6px">Déjà donné : ${e.don.map(arsEsc).join(' ; ')}</div>`:''}${GR.length?`<label for="cn_n">PX par personnage</label><input type="number" id="cn_n" min="1" step="5" value="${e.px||''}" placeholder="100">${GR.map(c=>`<label class="cb-chk"><input type="checkbox" value="${c.id}" checked> ${arsEsc(c.f.nom)}</label>`).join('')}<div class="en-act"><button class="btn" onclick="cnGive()">Donner les PX</button><span class="ars-ok" id="cn_pok" role="status"></span></div>`:'<div class="ars-q">Aucune fiche de personnage pour l\'instant.</div>'}</div>`;
+}
+function cnGive(){
+  const e=cnFind(cnSel)[1],n=parseInt(cb$('cn_n').value)||0,ids=[...cb$('cn_px').querySelectorAll('input:checked')].map(x=>x.value);
+  if(n<=0||!ids.length){cb$('cn_pok').textContent=n<=0?'Indique le nombre de PX.':'Coche au moins un personnage.';return;}
+  const go=()=>{
+    const rai=arsEsc(cnNom('s',e)),ok=[];
+    ids.forEach(id=>{
+      const nom=GR.find(c=>c.id===id).f.nom;
+      if(id===roster.active){xpCurrent+=n;xpTotal+=n;xpLog.push({msg:`${rai} — +${n}PX (Restant: ${xpCurrent})`});updateXPDisplay();if(saveAll())ok.push(nom);return;}
+      const d=readChar(id);if(!d)return;d.xpC=(d.xpC||0)+n;d.xpT=(d.xpT||0)+n;d.xpL=(d.xpL||[]).concat({msg:`${rai} — +${n}PX (Restant: ${d.xpC})`});
+      try{localStorage.setItem(id,JSON.stringify(d));ok.push(nom);}catch(x){}
+    });
+    if(ok.length){e.px=n;e.don.push(n+' PX à '+ok.join(', '));cnStore();}
+    cnPx(e);cb$('cn_pok').textContent=ok.length===ids.length?'PX ajoutés aux fiches':'Certaines fiches n\'ont pas pu être enregistrées';
+  };
+  if(e.don.length)ask('Des PX ont déjà été donnés pour cette séance. En donner encore '+n+' ?','Donner',go);else go();
+}
+arsNarrow.addEventListener('change',()=>{if(cnSel)cnCard();});
+
+// ── SAUVEGARDE COMPLÈTE ──
+const SV_K=['wfrp_combat','wfrp_ennemis','wfrp_carnet'];let svAvant=null;
+function svData(){
+  saveAll();if(cnTimer)cnStore();
+  const d={};['wfrp_roster',...roster.list.map(c=>c.id),...SV_K].forEach(k=>{const v=localStorage.getItem(k);if(v!==null)d[k]=v;});return d;
+}
+function svSum(d){
+  const j=k=>{try{return JSON.parse(d[k])||{};}catch(e){return {};}},R=j('wfrp_roster').list||[],E=j('wfrp_ennemis'),C=j('wfrp_carnet'),n=(x,a,b)=>x+' '+(x>1?b:a),noms=R.map(c=>c.nom||'sans nom');
+  return [n(R.length,'fiche','fiches')+(noms.length?' ('+noms.join(', ')+')':''),n((E.mine||[]).length,'ennemi créé','ennemis créés'),n((E.ren||[]).length,'rencontre','rencontres'),n(((j('wfrp_combat').list)||[]).length,'combattant en cours','combattants en cours'),n(['s','p','l','q'].reduce((a,k)=>a+(C[k]||[]).length,0),'page de carnet','pages de carnet')];
+}
+function svRender(msg){
+  const l=localStorage.getItem('wfrp_svdate'),j=l?Math.floor((Date.now()-l)/864e5):null;
+  cb$('sv_box').innerHTML=`<p>Tout est déjà enregistré dans ce navigateur. Le fichier de sauvegarde te protège si tu effaces tes données de navigation ou changes d'ordinateur.</p>
+    <div class="cb-box"><h4>Tout sauvegarder</h4><ul class="cb-end">${svSum(svData()).map(x=>`<li>${arsEsc(x)}</li>`).join('')}</ul>
+      <div class="en-act"><button class="btn main" onclick="svSave()">Télécharger la sauvegarde</button><span class="ars-ok" id="sv_ok" role="status">${msg||''}</span></div>
+      <p class="cb-why">${j===null?'Pas encore de sauvegarde faite ici.':'Dernière sauvegarde : '+(j<1?'moins de 24 heures':j===1?'hier':'il y a '+j+' jours')+'.'} Le livre de règles chargé pour le chat n'est pas dans le fichier.</p></div>
+    <div class="cb-box"><h4>Restaurer une sauvegarde</h4><p>Remplace tout ce qui est dans l'outil par le contenu du fichier.</p>
+      <div class="en-act"><button class="btn" onclick="svPick()">Choisir une sauvegarde</button>${svAvant?'<button class="btn" onclick="svUndo()">Revenir à avant la restauration</button>':''}</div></div>`;
+}
+async function svSave(){
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  const txt=JSON.stringify({app:'wfrp-mj',v:1,date:new Date().toISOString(),data:svData()}),nom='wfrp_sauvegarde_'+cnToday()+'.json',ok=()=>{try{localStorage.setItem('wfrp_svdate',Date.now());}catch(e){}svRender('Sauvegarde faite');};
+  if(!window.claude){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.href=u;a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);ok();return;}
+  if(dlCap){try{await dlCap.save({filename:nom,data:new Blob([txt],{type:'application/json'})});ok();return;}catch(e){}}
+  dlgOpen('Copie ce texte et garde-le dans un fichier. Pour le récupérer : Choisir une sauvegarde, puis colle-le.',[['Fermer'],['Copier',b=>{const x=cb$('dlg_x'),d=()=>{b.textContent='Copié';ok();};x.select();if(navigator.clipboard)navigator.clipboard.writeText(txt).then(d,()=>{if(document.execCommand('copy'))d();});return false;}]],txt);
+}
+function svPick(){
+  if(!window.claude){cb$('sv_file').click();return;}
+  dlgOpen('Choisis un fichier de sauvegarde, ou colle son texte ici.',[['Annuler'],['Choisir un fichier',()=>{cb$('sv_file').click();}],['Lire le texte',()=>{const t=cb$('dlg_x').value;setTimeout(()=>svRead(t));}]],'');
+}
+function svFile(i){const f=i.files[0];i.value='';if(!f)return;const r=new FileReader();r.onload=()=>svRead(r.result);r.onerror=()=>say("Ce fichier n'a pas pu être lu.");r.readAsText(f);}
+// Vérifie tout le contenu avant de toucher à quoi que ce soit
+function svCheck(t){
+  const x=JSON.parse(t);if(x.cc_i!==undefined)throw 'fiche';if(x.app!=='wfrp-mj'||!x.data)throw 0;
+  const R=JSON.parse(x.data.wfrp_roster),o={},id=/^wfrp_char\w*$/;
+  if(!Array.isArray(R.list)||!R.list.length)throw 0;
+  const seen=new Set(),list=R.list.filter(c=>c&&id.test(c.id)&&!seen.has(c.id)&&seen.add(c.id)).map(c=>({id:c.id,nom:String(c.nom||'')}));if(list.length!==R.list.length)throw 0;
+  o.wfrp_roster=JSON.stringify({active:list.some(c=>c.id===R.active)?R.active:list[0].id,list});
+  list.forEach(c=>{const v=x.data[c.id];if(v===undefined)return;const d=JSON.parse(v);if(!d||typeof d!=='object')throw 0;o[c.id]=v;});
+  if(x.data.wfrp_carnet)o.wfrp_carnet=JSON.stringify(cnClean(JSON.parse(x.data.wfrp_carnet)));
+  if(x.data.wfrp_ennemis)o.wfrp_ennemis=JSON.stringify(svEn(JSON.parse(x.data.wfrp_ennemis)));
+  if(x.data.wfrp_combat)o.wfrp_combat=JSON.stringify(svCb(JSON.parse(x.data.wfrp_combat)));
+  return {o,date:x.date};
+}
+const svN=v=>Number.isFinite(+v)?+v:0,svPa=p=>({t:svN((p||{}).t),b:svN((p||{}).b),c:svN((p||{}).c),j:svN((p||{}).j)}),svS=v=>v===undefined||v===null?'':String(v);
+function svEn(x){
+  const mine=(x.mine||[]).filter(e=>e&&/^m:\w+$/.test(e.id)).map(e=>{const n={id:e.id,g:'moi',nom:svS(e.nom)||'Ennemi',pa:svPa(e.pa),loc:CB_LOCS[e.loc]?e.loc:'',traits:svS(e.traits),opt:svS(e.opt),note:svS(e.note),mineur:!!e.mineur,armes:(e.armes||[]).map(a=>({nom:svS(a.nom),deg:svS(a.deg),dist:!!a.dist}))};EN_C.forEach(c=>{n[c[0]]=svN(e[c[0]]);});return n;});
+  const ren=(x.ren||[]).filter(e=>e&&/^\w+$/.test(e.id)&&Array.isArray(e.l)).map(e=>({id:e.id,nom:svS(e.nom),l:e.l.filter(y=>Array.isArray(y)).map(y=>[svS(y[0]),Math.min(30,Math.max(1,svN(y[1])))])}));
+  return {mine,ren};
+}
+function svCb(x){
+  const etats=Object.values(CB_ST),st=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,n])=>etats.includes(k)&&svN(n)>0).map(([k,n])=>[k,svN(n)]));
+  const list=(x.list||[]).filter(c=>c&&/^\w+$/.test(c.id)).map(c=>{
+    const n={id:c.id,src:c.src&&/^wfrp_char\w*$/.test(c.src)?c.src:null,nom:svS(c.nom),base:svS(c.base)||undefined,loc:CB_LOCS[c.loc]?c.loc:'',traits:svS(c.traits),magie:svS(c.magie),pa:svPa(c.pa),st:st(c.st),old:st(c.old),gain:!!c.gain,dead:!!c.dead,mineur:!!c.mineur,arme:(c.arme||[]).map(a=>({nom:svS(a.nom),deg:svS(a.deg),q:(a.q||[]).map(svS),dist:!!a.dist,g:svS(a.g),sk:svN(a.sk)}))};
+    ['n','av','crit','zero','ini','ag','cc','ct','esq','bf','be','wmax','w','poing','fm','int','lang','foc'].forEach(k=>{n[k]=svN(c[k]);});['num','size'].forEach(k=>{if(c[k]!==undefined)n[k]=svN(c[k]);});return n;});
+  return {round:Math.max(1,svN(x.round)),turn:list.some(c=>c.id===x.turn)?x.turn:null,n:Math.max(svN(x.n),1,...list.map(c=>c.n+1)),list};
+}
+function svRead(t){
+  let c;try{c=svCheck(t);}catch(e){say(e==='fiche'?"C'est la fiche d'un seul personnage. Importe-la dans l'onglet Personnages.":"Ce n'est pas une sauvegarde complète, ou le fichier est abîmé. Rien n'a été changé.");return;}
+  const d=c.date?new Date(c.date):null;
+  ask('Sauvegarde'+(d&&!isNaN(d)?' du '+d.toLocaleDateString('fr-BE'):'')+' : '+svSum(c.o).join(', ')+'. Remplacer tout ce qui est dans l\'outil ?','Tout remplacer',()=>{const av=svData();if(svWrite(c.o,av)){svAvant=av;svRender('Sauvegarde restaurée');}});
+}
+// Écrit tout, ou remet l'état d'avant si la place manque
+function svWrite(o,av){
+  const put=x=>{[...Object.keys(av),...Object.keys(o)].forEach(k=>localStorage.removeItem(k));Object.entries(x).forEach(([k,v])=>localStorage.setItem(k,v));};
+  try{put(o);}catch(e){put(av);say("Pas assez de place dans le navigateur. Rien n'a été changé.");return false;}
+  svMem();return true;
+}
+function svUndo(){const av=svData();if(svWrite(svAvant,av)){svAvant=null;svRender('Tout est revenu comme avant');}}
+function svMem(){
+  const g=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},E=g('wfrp_ennemis')||{},C=g('wfrp_combat');
+  clearTimeout(cnTimer);cnTimer=0;roster=g('wfrp_roster');loadChar(readChar(roster.active));renderCharBar();
+  CBT=C&&Array.isArray(C.list)?C:{round:1,turn:null,n:1,list:[]};cbUndo=[];cbEndOn=false;
+  enMine=E.mine||[];ENR=E.ren||[];renCur='';efClose();enBuild();CATS.ennemis.setGroup('');
+  CN=cnClean(g('wfrp_carnet'));cnSel=null;
+}
+
+// ── LANCER UN SORT (p. 234-238) ──
+const SP_MIN=[[5,'La prochaine créature vivante à naître dans un rayon de 1 kilomètre mute.'],[10,'Tout le lait tourne dans un rayon de 1d100 mètres.'],[15,'Autant de champs que le BFM pourrissent dans la nuit, à BFM kilomètres ou moins.'],[20,"Cire dans les oreilles : 1 État Assourdi, jusqu'à ce qu'on les nettoie avec un Test de Guérison réussi."],[25,"Il luit comme un grand bûcher, aux couleurs de son domaine, pendant 1d10 Rounds."],[30,'Murmures : Test de Force Mentale Accessible (+20) ou 1 Point de Corruption.'],[35,'Saignements du nez, des yeux et des oreilles : 1d10 États Hémorragique.'],[40,'Secousse : 1 État À Terre.'],[45,"Boucles et lacets se défont tous : ceinture, sacs, poches et armure peuvent tomber."],[50,'Ses vêtements le ligotent : 1 État Empêtré, de Force 1d10 × 5.'],[55,"Tout l'alcool dans un rayon de 1d100 mètres devient infect."],[60,'1 État Exténué, pour 1d10 heures.'],[65,"Engagé en combat : 1 État Surpris. Sinon, il perd le fil quelques instants."],[70,'Visions impies : 1 État Aveuglé, et un Test de Calme Intermédiaire (+0) ou 1 de plus.'],[75,'–10 à tous ses Tests de Langue, donc aussi pour incanter, pendant 1d10 Rounds.'],[80,'Horreur : Test de Calme Difficile (–20) ou 1 État Brisé.'],[85,'1 Point de Corruption.'],[90,"L'effet du sort se produit ailleurs, dans un rayon de 1d10 kilomètres. Au MJ d'en tirer les conséquences."],[95,'Deux nouveaux jets sur ce tableau, en relançant les résultats de 91 à 00.'],[100,'Un jet sur le tableau des Incantations Imparfaites Majeures.']];
+const SP_MAJ=[[5,'Voix du Chaos : à FM mètres ou moins, tous font un Test de Calme Accessible (+20) ou gagnent 1 Point de Corruption.'],[10,"Ses yeux changent de couleur pendant 1d10 heures, avec 1 État Aveuglé qu'on ne peut pas retirer."],[15,"1d10 Blessures sans Endurance ni PA, et Test de Résistance Accessible (+20) ou 1 État Sonné."],[20,'Les plantes meurent sur son passage pendant 1d10 heures.'],[25,"Il se souille : 1 État Exténué, jusqu'à ce qu'il se lave et se change."],[30,'Flammes impies : 1 État En flammes.'],[35,"Il parle un charabia pendant 1d10 Rounds : ni parole, ni sort. Il peut agir autrement."],[40,'Une Nuée (rats, araignées, serpents…) l\'Engage. Elle repart après 1d10 Rounds si elle n\'est pas détruite.'],[45,'Projeté à 1d10 mètres : 1d10 Blessures sans PA, et 1 État À Terre.'],[50,'Un membre au hasard gèle pendant 1d10 heures, aussi inutile que s\'il était amputé.'],[55,'Il perd Seconde vue pendant 1d10 heures, avec –20 en Focalisation.'],[60,"1d10 Points de Chance en bonus, perdus en fin de séance. Chacun dépensé coûte 1 Point de Corruption."],[65,'Il flotte à 1d10 mètres du sol pendant 1d10 minutes, puis tombe (règles de Chute, p. 166).'],[70,'Il vomit sans fin : État Sonné pendant 1d10 Rounds.'],[75,'À 1d100 mètres ou moins, tous font un Test d\'Athlétisme Accessible (+20) ou gagnent 1 État À Terre.'],[80,"Les Dieux Sombres le tentent : trahir vraiment un allié lui rend toute sa Chance. Lui faire perdre un Point de Destin en rapporte 1."],[85,'1 Point de Corruption, 1 État À Terre et 1 État Exténué.'],[90,'Il empeste : Trait Perturbant pendant 1d10 heures.'],[95,'Il ne peut plus lancer de sorts pendant 1d10 minutes.'],[100,"À BFM mètres ou moins, alliés et ennemis subissent 1d10 Blessures sans Endurance ni PA, et 1 État À Terre. S'il n'y a personne, sa tête explose : il meurt."]];
+// Sorts à Dégâts : Dégâts du sort, ignore l'Endurance, ignore les PA, États donnés
+const SP_D={"Drain":[0,0,1],"Fléchette":[0],"Attaques en chaîne":[4],"Carreau":[4],"Explosion":[3],"Souffle":['BE'],"La lance d'Ambre":[12,0,0,'Hémorragique 1'],"Arc de T'Essla":[10,0,0,'Aveuglé 1'],"Comète de Cassandora":[12,0,0,'En flammes 1|À Terre 1'],"Grands feux d'U'Zhul":[10,0,1,'En flammes 2|À Terre 1'],"Mur de feu":['BFM',0,0,'En flammes 1'],"Transmutation de Chamon":['BFM',1,0,'Aveuglé 1|Assourdi 1|Sonné 1'],"Caresse de Laniph":[6,1,1],"Vol de vie":[6,0,1,'Exténué 1'],"Vortex d'âmes":[10,1,1],"Crâne hurlant":['BFM'],"Flot de Corruption":['BE',0,1,'Empoisonné 1']};
+const SP_G=[['feu',/feu|aqshy/],['bete',/bete|ghur/],['cieux',/cieux|azyr/],['lumiere',/lumiere|hysh/],['metal',/metal|chamon/],['necro',/necromancie/],['mort',/\bmort\b|shyish/],['ombres',/ombre|ulgu/],['vie',/\bvie\b|ghyran/],['naturelle',/naturelle/],['sorcellerie',/sorcellerie/],['demono',/demonologie/],['nurgle',/nurgle/],['slaanesh',/slaanesh/],['tzeentch',/tzeentch/]];
+const SP_EF={feu:'En flammes',lumiere:'Aveuglé',mort:'Exténué',sorcellerie:'Hémorragique'};
+let SPK=null,spL=[];
+const sp$=k=>cb$('sp_'+k);
+// Lanceurs : combattants, puis fiches qui ne sont pas au combat
+function spCasters(){
+  const l=CBT.list.filter(c=>!c.dead).map(c=>({key:c.src||c.id,c,g:0}));
+  roster.list.forEach(x=>{if(l.some(y=>y.key===x.id))return;const d=cbSheetData(x.id);if(!d||!((d.f_nom||'').trim()||CF.slice(0,10).some(k=>parseInt(d[k]))))return;l.push({key:x.id,c:Object.assign({id:x.id,src:x.id,av:0,st:{},hors:true},cbFromSheet(d)),g:1});});
+  return l;
+}
+const spMage=c=>!!(c.magie&&/magi|focalis/.test(arsNorm(c.magie)))||!!cbT(c,'Lanceur de Sorts');
+function spGuess(c){const t=arsNorm((c.magie||'')+' '+(cbT(c,'Lanceur de Sorts')||''));const f=SP_G.find(x=>x[1].test(t));return f?f[0]:'arcane';}
+function spForm(){
+  const box=cb$('cb_sp');spL=spCasters();
+  if(!spL.length){box.innerHTML='';return;}
+  if(!sp$('c')){
+    const chk=(k,t)=>`<label class="cb-chk w"><input type="checkbox" id="sp_${k}"> ${t}</label>`,n=(k,l,v)=>`<div><label for="sp_${k}">${l}</label><input type="number" id="sp_${k}"${v===undefined?'':` value="${v}"`}></div>`;
+    box.innerHTML=`<details class="cb-det" id="sp_det"><summary>Lancer un sort</summary><div><div class="cb-two">
+      <div><div class="cb-f"><div class="w"><label for="sp_c">Lanceur</label><select id="sp_c"></select></div>
+        <div class="w"><label for="sp_g">Domaine</label><select id="sp_g">${DOMAINES.filter(d=>d.k!=='mineurs').map(d=>`<option value="${d.k}">${d.k==='arcane'?'Arcane seulement':d.nom}</option>`).join('')}</select></div><div class="w"><label for="sp_s">Sort</label><select id="sp_s"></select></div></div>
+        <div class="sp-ef" id="sp_ef"></div>
+        <div class="cb-f"><div class="w"><label for="sp_m">Action</label><select id="sp_m"><option value="i">Incanter</option><option value="f">Focaliser</option></select></div>${n('sk','Compétence')}${n('ar','Armure (–DR)',0)}
+        <div><label for="sp_x">Situation</label><select id="sp_x">${CB_DIFF.map(v=>`<option value="${v}"${v?'':' selected'}>${CB_DN[v]} (${cbSg(v)})</option>`).join('')}</select></div><div><label for="sp_v">Vents de Magie</label><select id="sp_v">${[[-30,'Presque nuls'],[-10,'Faibles'],[0,'Normaux'],[10,'Forts'],[30,'Déchaînés']].map(v=>`<option value="${v[0]}"${v[0]?'':' selected'}>${v[1]} (${cbSg(v[0])})</option>`).join('')}</select></div>
+        <div class="w" id="sp_opt">${chk('comp','Utilise un composant')}${chk('grim','Lit son grimoire (NI doublé)')}</div><div class="w">${chk('ten','Tenue inadaptée à son Vent (–1 DR)')}${chk('cor','Près d\'une source de Corruption')}${chk('mal','Utilise une malepierre (DR doublé)')}</div></div></div>
+      <div><div class="cb-f"><div class="w"><label for="sp_r">Jet du lanceur (1 à 100)</label><input type="number" class="roll" id="sp_r" min="1" max="100"></div></div><div class="cb-why" id="sp_w"></div>
+        <div id="sp_right"><div class="cb-f" style="margin-top:10px"><div class="w"><label for="sp_d">Cible</label><select id="sp_d"></select></div>${n('ds','Contre-sort : Langue (Magick)')}<div><label for="sp_dr">Jet du contre-sort</label><input type="number" id="sp_dr" min="1" max="100"></div></div><p class="cb-why">Laisse le contre-sort vide si personne ne tente de dissiper.</p>
+        <label class="cb-chk" id="sp_domw"><input type="checkbox" id="sp_dom" checked> <span id="sp_domt"></span></label></div></div></div>
+      <div class="cb-res" id="sp_res"></div><div id="sp_cr"></div><button class="btn main" style="margin-top:12px" id="sp_go" onclick="spApply()" disabled>Appliquer</button><span class="ars-ok" id="sp_ok" role="status"></span></div></details>`;
+    sp$('c').onchange=()=>spFill('c');sp$('g').onchange=()=>spFill('g');sp$('s').onchange=()=>spFill('s');sp$('m').onchange=()=>spFill('m');
+    ['sk','ar','x','v','comp','grim','ten','cor','mal','r','d','ds','dr','dom'].forEach(k=>{sp$(k).oninput=()=>{sp$('ok').textContent='';spCalc();};});
+  }
+  const old=sp$('c').value,og=(g,t)=>{const l=spL.filter(x=>x.g===g);return l.length?`<optgroup label="${t}">${l.map(x=>`<option value="${x.key}">${arsEsc(x.c.nom)}</option>`).join('')}</optgroup>`:'';};
+  sp$('c').innerHTML=og(0,'Au combat')+og(1,'Autres personnages');
+  const turn=cbGet(CBT.turn),keep=spL.some(x=>x.key===old),def=turn&&spMage(turn)?turn.src||turn.id:(spL.find(x=>spMage(x.c))||spL[0]).key;
+  sp$('c').value=keep?old:def;
+  const od=sp$('d').value;sp$('d').innerHTML='<option value="">Aucune, ou hors combat</option>'+CBT.list.filter(c=>!c.dead).map(c=>`<option value="${c.id}">${arsEsc(c.nom)}</option>`).join('');sp$('d').value=od;if(sp$('d').selectedIndex<0)sp$('d').selectedIndex=0;
+  if(!keep)spFill('c');else spCalc();
+}
+const spCur=()=>spL.find(x=>x.key===sp$('c').value),spSort=()=>SORTS[+sp$('s').value];
+const spFoc=()=>{const x=spCur(),f=x&&(CBT.foc||{})[x.key];return f&&f.s===spSort().nom?f:null;};
+function spFill(k){
+  const x=spCur();if(!x)return;const c=x.c;
+  if(k==='c')sp$('g').value=spGuess(c);
+  if(k==='c'||k==='g'){
+    const g=sp$('g').value,old=sp$('s').value,o=d=>`<optgroup label="${DOM_N[d].nom}">${SORTS.map((w,i)=>w.g===d?`<option value="${i}">${w.nom} (NI ${w.ni})</option>`:'').join('')}</optgroup>`;
+    sp$('s').innerHTML=(g==='arcane'?'':o(g))+o('arcane')+o('mineurs');if(old)sp$('s').value=old;if(sp$('s').selectedIndex<0)sp$('s').selectedIndex=0;
+  }
+  const w=spSort(),foc=sp$('m').value==='f';
+  if(k==='c'||k==='m'){sp$('sk').value=foc?c.foc||c.fm:c.lang||c.int;}
+  if(k==='c'){sp$('ar').value=Math.max(c.pa.t,c.pa.b,c.pa.c,c.pa.j);['comp','grim','ten','cor','mal'].forEach(z=>{sp$(z).checked=false;});}
+  sp$('ef').innerHTML=`<b>NI ${w.ni}</b>, portée ${w.por}, cible ${w.cib}, durée ${w.dur}. ${w.ef}`;lexify(sp$('ef'));
+  sp$('right').hidden=foc;sp$('opt').hidden=foc;
+  const e=SP_EF[sp$('g').value];sp$('domw').hidden=!e||w.g==='mineurs';sp$('domt').textContent=e?'Effet du domaine : 1 État '+e+' à la cible':'';
+  sp$('r').value='';sp$('dr').value='';sp$('ok').textContent='';spCalc();
+}
+function spCalc(){
+  const V=k=>sp$(k).value,N=k=>parseInt(V(k))||0,C=k=>sp$(k).checked,x=spCur();if(!x)return;
+  const c=x.c,w=spSort(),foc=V('m')==='f',g=V('g'),why=[],R=parseInt(V('r')),res=sp$('res'),cr=sp$('cr'),go=sp$('go'),F=spFoc(),good=v=>v>=1&&v<=100;
+  // Cible du Test
+  let t=N('sk');const m=(l,v)=>{if(v){t+=v;why.push(l+' '+cbSg(v));}};
+  m('situation',+V('x'));m('Vents',+V('v'));if(!foc&&c.av)m(c.av+' Avantage'+(c.av>1?'s':''),c.av*10);const sm=cbStMod(c,true);if(sm)m(sm[0],sm[1]);
+  const mal=C('mal'),cor=C('cor')||mal,pen=Math.max(0,N('ar'))+(C('ten')?1:0),nom=arsEsc(c.nom);
+  if(!(foc?c.foc:c.lang)&&!cbT(c,'Lanceur de Sorts'))why.push(`<b>sa fiche n'a pas ${foc?'Focalisation':'Langue (Magick)'}</b>`);
+  const ni=F&&F.ok?0:w.ni*(!foc&&C('grim')?2:1);
+  sp$('w').innerHTML=`<b>Il doit faire ${Math.max(5,Math.min(95,t))} ou moins</b>${why.length?' : '+N('sk')+', '+why.join(', '):''}.${foc?` Focalisation : ${F?F.dr:0} DR sur ${w.ni}${F&&F.ok?', sort prêt':''}.`:F&&F.ok?' Magie focalisée : le NI compte comme 0.':` Il lui faut ${ni} DR.`}`;
+  SPK=null;go.disabled=true;go.textContent=foc?'Enregistrer la Focalisation':'Appliquer';
+  if(!good(R)){res.innerHTML='<span class="cb-why">Entre le jet du lanceur pour avoir le résultat.</span>';cr.innerHTML='';cr.dataset.k='';return;}
+  const T=cbTest(R,t),out=[],notes=[],crit=T.ok&&T.dbl;let dr=T.dr-pen;if(mal&&dr>0)dr*=2;
+  const det=[pen?`–${pen} armure ou tenue`:'',mal&&dr>0?'doublé par la malepierre':''].filter(Boolean),drt=cbSg(dr)+' DR'+(det.length?' ('+det.join(', ')+')':'');
+  const tal=arsNorm(c.magie||'');let mis=0,mw='';const K={key:x.key,s:w.nom,foc};
+  let ok=false;
+  if(foc){
+    const fum=!T.ok&&(T.dbl||R%10===0),cur=F?F.dr:0;let tot=cur+dr;const neg=tot<0;if(neg)tot=0;
+    if(crit&&!/harmonisation/.test(tal)){mis=1;mw='Focalisation Critique';}if(fum){mis=2;mw='Maladresse';}
+    ok=crit||tot>=w.ni;Object.assign(K,{dr:tot,ok});
+    out.push(`${nom} : ${T.ok?'réussi':'raté'}, ${drt}.`);
+    out.push(`<span class="big">${ok?'Sort prêt : il peut le lancer au prochain Round':'Focalisation : '+tot+' DR sur '+w.ni}</span>`);
+    if(crit)out.push('Focalisation Critique : le sort est prêt, quel que soit le total.');if(neg)out.push('Le total est passé sous 0 : il recommence.');
+    notes.push("S'il est perturbé (bruit, Dégâts, lumière), Test de Calme Difficile (–20), ou il perd tous ses DR et subit une Incantation Imparfaite Mineure.");
+  }else{
+    const D=parseInt(V('dr')),ctr=good(D),T2=ctr?cbTest(D,N('ds')):null,ch=sp$('ch')?sp$('ch').value:'t';
+    if(crit&&!/diction/.test(tal)){mis=1;mw='Incantation Critique';}if(!T.ok&&T.dbl){mis=1;mw='Maladresse';}
+    out.push(`${nom} : ${T.ok?'réussi':'raté'}, ${drt}.${T2?` Contre-sort : ${cbSg(T2.dr)} DR.`:''}`);
+    ok=T.ok&&dr>=ni;let dis=false;
+    if(T2&&!(crit&&ch==='i'&&ok)){if(T2.dr>dr||T2.dr===dr&&N('ds')>N('sk')){dis=true;ok=false;}else{dr-=T2.dr;ok=dr>=ni;}}
+    if(crit&&ch==='t'&&!dis)ok=true;
+    if(F&&F.ok&&!ok&&!dis&&!mis){mis=1;mw='Magie focalisée perdue';}
+    out.push(`<span class="big">${ok?arsEsc(w.nom)+' est lancé':dis?'Sort dissipé':T.ok||T2?'Le sort échoue : '+Math.max(0,ni-dr)+' DR de trop peu':'Le sort échoue'}</span>`);
+    Object.assign(K,{cast:true,sort:ok});
+    if(ok){
+      const ex=Math.max(0,Math.floor((dr-ni)/2)),q=[/^(Contact|Toi)/.test(w.por)?'':'la Portée',/ZdE/.test(w.cib)?'la zone':'',/^\d/.test(w.cib)?'le nombre de cibles':'',/Instantané/.test(w.dur)?'':'la Durée'].filter(Boolean);
+      if(ex&&q.length)out.push(`Surincantation : ${ex} fois, il peut ajouter une valeur de départ à ${q.join(', ').replace(/, ([^,]*)$/,' ou $1')}.`);
+      const d=cbGet(V('d')),S=SP_D[w.nom],bfm=Math.floor(c.fm/10),D1=d?arsEsc(d.nom):'',mv=d&&!!cbT(d,'Mort-vivant'),eff=[];let lost=0;
+      if(w.por==='Contact'&&d&&d.id!==c.id)notes.push('Sort de contact : si la cible résiste, il faut aussi gagner un Test opposé de Corps à corps (Bagarre).'+(S?' Son jet, inversé, donne la localisation.':''));
+      if(S&&!d)out.push(`Dégâts : ${(S[0]==='BE'?c.be:S[0]==='BFM'?bfm:S[0])+bfm+dr}, moins l'Endurance et l'armure de la cible.`);
+      if(d){
+        const rt=cbT(d,'Résistance à la Magie'),rm=rt?parseInt(rt.match(/\d+/))||2:0,D2=Math.max(0,dr-rm);if(rm)notes.push(`Résistance à la Magie : ${rm} DR de moins contre ${D1}.`);
+        if(S&&!(w.nom==="Vortex d'âmes"&&!mv)&&!(w.nom==='Crâne hurlant'&&mv)){
+          const b=S[0]==='BE'?c.be:S[0]==='BFM'?bfm:S[0],inv=R===100?100:(R%10)*10+Math.floor(R/10)||100,loc=cbTab(cbLocT(d),inv),nopa=S[2]||g==='ombres'&&w.g!=='mineurs',pa=nopa?0:d.pa[CB_PAK[loc[2]]],be=S[1]?0:d.be,dmg=b+bfm+D2;
+          lost=Math.max(1,dmg-be-pa);out.push(`<span class="big">${D1}, ${loc[1].toLowerCase()} : ${lost} Blessure${lost>1?'s':''}</span>`);out.push(`${dmg} Dégâts (sort ${b}, Bonus de Force Mentale ${bfm}, DR ${cbSg(D2)})${be||pa?' moins '+[be?'Endurance '+be:'',pa?'armure '+pa:''].filter(Boolean).join(' et '):''}${S[1]||nopa?`. Ignore ${[S[1]?"l'Endurance":'',nopa?"l'armure":''].filter(Boolean).join(' et ')}`:''}.`);
+          if((g==='metal'||g==='cieux')&&w.g!=='mineurs'&&pa)notes.push(g==='metal'?'Domaine du Métal : une armure en métal ne protège pas, et ses PA s\'ajoutent aux Dégâts.':'Domaine des Cieux : une armure en métal ne protège pas.');
+          (S[3]||'').split('|').filter(Boolean).forEach(z=>{const y=z.match(/^(.*) (\d)$/);eff.push([y[1],+y[2]]);});K.loc=loc;
+        }
+        const bon=w.g==='mineurs'?0:g==='lumiere'&&(mv||cbT(d,'Démoniaque'))?Math.floor(c.int/10):g==='vie'&&mv?bfm:0;if(bon){lost+=bon;out.push(`Effet du domaine : ${bon} Blessure${bon>1?'s':''} de plus, sans Endurance ni armure.`);}
+        const e=SP_EF[g];if(e&&w.g!=='mineurs'&&C('dom')&&d.id!==c.id&&!(e==='Exténué'&&(mv||d.st[e]||eff.some(z=>z[0]===e)))){const z=eff.find(y=>y[0]===e);if(z)z[1]++;else eff.push([e,1]);}
+        const pr=cbT(d,'Démoniaque')||cbT(d,'Protection');if(pr&&lost)notes.push(`Avant d'appliquer, lance 1d10 pour ${D1} (${pr}). À ${parseInt(pr.match(/\d+/))||8} ou plus, le coup est ignoré : efface le jet.`);
+        if(lost>d.w&&d.mineur){K.mort=1;out.push(`<b>${D1} est hors combat</b> (Mort subite).`);}
+        if(eff.length&&!K.mort)out.push(`${D1} gagne ${eff.map(z=>z[1]+' État'+(z[1]>1?'s ':' ')+z[0]).join(' et ')}.`);
+        if(w.nom==='Drain'||w.nom==='Caresse de Laniph'||w.nom==='Vol de vie'){const h=w.nom==='Drain'?1:w.nom==='Vol de vie'?Math.ceil(lost/2):Math.floor(lost/2);if(h){K.heal=h;out.push(`${nom} récupère ${h} Blessure${h>1?'s':''}.`);}}
+        Object.assign(K,{d:d.id,lost,eff});K.over=!K.mort&&lost>d.w&&!!K.loc?lost-d.w:0;K.crit=crit&&ch==='c'&&!!S;
+      }
+      if(DOM_N[g]&&w.g!=='mineurs'&&g!=='arcane')notes.push('Domaine : '+DOM_N[g].reg);
+    }
+  }
+  // Un 8 sur les unités près d'une source de Corruption
+  if(cor&&R%10===8){if(mis){mis=2;mw+=', aggravée par la Corruption';}else{mis=1;mw='8 sur les unités, près de la Corruption';}}
+  if(!foc&&C('comp')&&mis){mis--;notes.push(mis?'Le composant ramène l\'Incantation Imparfaite Majeure à Mineure. Il est détruit.':'Le composant absorbe l\'Incantation Imparfaite. Il est détruit.');}else if(!foc&&C('comp'))notes.push('Le composant est consommé.');
+  if(g==='sorcellerie'&&mis)notes.push("Sorcellerie : ce jet d'Incantation Imparfaite coûte aussi 1 Point de Corruption.");
+  if(mal)notes.push('Malepierre : influence corruptrice, voir p. 182.');
+  const wantK=!!(K.crit||K.over),k=[mis,crit&&!foc,wantK].join();
+  if(cr.dataset.k!==k){
+    const ov=sp$('ch')?sp$('ch').value:'t',I=(id,l)=>`<div><label for="sp_${id}">${l}</label><input type="number" id="sp_${id}" min="1" max="100" oninput="spCalc()"></div>`,sv={};['m1','m2','k'].forEach(z=>{sv[z]=sp$(z)?sp$(z).value:'';});
+    cr.dataset.k=k;cr.innerHTML=(crit&&!foc?`<div class="cb-crit"><b>Incantation Critique : ${nom} choisit</b><div class="cb-f"><select id="sp_ch" aria-label="Effet de l'Incantation Critique" onchange="spCalc()"><option value="t">Puissance totale : lancé quel que soit le NI</option><option value="i">Force inéluctable : impossible à dissiper</option><option value="c">Incantation Critique : ajoute une Blessure Critique</option></select></div></div>`:'')+
+      (wantK?`<div class="cb-crit"><b>Blessure Critique</b><div class="cb-f">${I('k','Critique (1d100)')}</div><div id="sp_kt"></div></div>`:'')+
+      (mis?`<div class="cb-crit"><b>Incantation Imparfaite ${mis===2?'Majeure':'Mineure'}</b> <span id="sp_mw"></span><div class="cb-f">${mis===1?I('m1','Tableau mineur (1d100)'):''}<div id="sp_m2w"${mis===1?' hidden':''}>${I('m2','Tableau majeur (1d100)')}</div></div><div id="sp_mt"></div></div>`:'');
+    if(sp$('ch'))sp$('ch').value=ov;['m1','m2','k'].forEach(z=>{if(sp$(z))sp$(z).value=sv[z];});
+  }
+  if(mis){
+    sp$('mw').textContent='('+mw+')';const a=sp$('m1')?parseInt(sp$('m1').value):NaN,big=mis===2||a>=96&&a<=100,b=parseInt(sp$('m2').value);sp$('m2w').hidden=!big;
+    sp$('mt').innerHTML=(good(a)?`<div>${cbTab(SP_MIN,a)[1]}</div>`:'')+(big&&good(b)?`<div>${cbTab(SP_MAJ,b)[1]}</div>`:'');lexify(sp$('mt'));
+  }
+  if(wantK&&sp$('k')){const v=parseInt(sp$('k').value),d=cbGet(K.d),red=!K.crit&&K.over<d.be,z=good(v)?cbTab(CRIT[K.loc[2]],Math.max(1,v-(red?20:0))):null;if(red)notes.push(`Dépassement de ${K.over}, sous son Bonus d'Endurance : –20 au jet de Critique, déjà compté.`);
+    sp$('kt').innerHTML=z?`<b>${K.loc[1]} : ${z[1]}</b>. ${z[2]==='M'?'':z[2]+' Blessure'+(z[2]>1?'s':'')+'. '}${cbStates(z[3]).map(([y,n])=>n+' '+y).join(', ')}${z[3]?'. ':''}${z[4]}`:'';if(z)lexify(sp$('kt'));K.k=z;}
+  res.innerHTML=out.map(z=>`<div>${z}</div>`).join('')+(notes.length?'<ul>'+notes.map(z=>`<li>${z}</li>`).join('')+'</ul>':'');lexify(res);
+  SPK=K;go.disabled=false;
+}
+function spApply(){
+  const K=SPK;if(!K)return;let txt='';
+  cbDo(()=>{
+    CBT.foc=CBT.foc||{};
+    if(K.foc){CBT.foc[K.key]={s:K.s,dr:K.dr,ok:K.ok};txt=K.ok?'Sort prêt pour le prochain Round':'Focalisation : '+K.dr+' DR';return;}
+    delete CBT.foc[K.key];
+    const d=K.d&&cbGet(K.d),a=CBT.list.find(c=>(c.src||c.id)===K.key);txt=K.sort?'Sort lancé':'Sort perdu';
+    if(d){if(K.lost)cbHurt(d,K.lost);if(K.mort)d.dead=true;if(!d.dead)(K.eff||[]).forEach(([e,n])=>cbSt(d,e,n));if(K.k&&!d.dead)cbCritApply(d,K.k);txt+=', '+d.nom+' '+(d.dead?'hors combat':d.w+'/'+d.wmax);}
+    if(K.heal&&a)a.w=Math.min(a.wmax,a.w+K.heal);
+  });
+  if(K.foc&&K.ok)sp$('m').value='i';
+  spFill('m');sp$('ok').textContent=txt;
+}
+// Depuis la fiche d'un sort
+function spFrom(i){
+  const w=SORTS[i];showMain('combat');
+  if(!sp$('c')){say("Il faut d'abord un lanceur : remplis une fiche dans Personnages, ou ajoute un ennemi au combat.");return;}
+  sp$('det').open=true;if(w.g!=='arcane'&&w.g!=='mineurs')sp$('g').value=w.g;spFill('g');sp$('s').value=i;spFill('s');sp$('det').scrollIntoView({block:'start'});
+}
 
 loadAll();
 </script>
