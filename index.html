@@ -443,6 +443,52 @@ select{cursor:pointer}
   .section{border:1px solid var(--gold2);background:rgba(154,117,32,0.03)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
+/* ═══ COMBAT ═══ */
+.cb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.cb-bar h3{font-family:'Cinzel',serif;font-size:22px;color:var(--blood);margin-right:auto}
+#view-combat .btn{font-size:13px;padding:10px 14px}
+#view-combat .btn.main{background:var(--blood);color:var(--parch);border-color:var(--blood)}
+#view-combat .btn:disabled{opacity:.45;cursor:default}
+.cb-row{border:1px solid var(--gold2);background:rgba(255,248,220,0.6);padding:10px 12px;margin-bottom:6px;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px 16px;align-items:center;font-size:16px}
+.cb-row.now{border:3px solid var(--blood);background:rgba(255,248,220,0.95)}
+.cb-row.out{opacity:.5}
+.cb-name b{font-size:19px;color:var(--blood)}
+.cb-name span{display:block;font-size:14px;color:#5a3508}
+.cb-num{display:flex;align-items:center;gap:6px;font-size:14px;color:#5a3508}
+.cb-num strong{font-size:20px;color:var(--ink);min-width:48px;text-align:center}
+.cb-num strong.low{color:#a01000}
+.cb-pm{width:36px;height:36px;font-size:20px;line-height:1;font-weight:700;color:var(--blood);background:rgba(154,117,32,0.12);border:1px solid var(--gold2);cursor:pointer}
+.cb-pm:hover{background:rgba(154,117,32,0.3)}
+.cb-st{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cb-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--blood);background:rgba(107,28,0,0.08);padding:2px 4px 2px 10px;font-size:15px}
+.cb-chip .x{width:28px;height:28px;border:0;background:none;color:var(--blood);font-size:18px;cursor:pointer}
+.cb-st select{width:auto;font-size:15px;padding:6px 8px}
+.cb-st .btn{padding:7px 10px!important;font-size:12px!important}
+.cb-box{border:1px solid var(--gold);background:rgba(255,248,220,0.75);padding:14px;margin:14px 0}
+.cb-box h4{font-family:'Cinzel',serif;font-size:17px;color:var(--blood);margin-bottom:10px}
+.cb-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cb-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
+.cb-f label,.cb-two label{font-size:12px;letter-spacing:0;text-transform:none}
+.cb-f .w{grid-column:1/-1}
+#view-combat input[type=text],#view-combat input[type=number],.cb-f select{font-size:16px;padding:8px}
+#view-combat input.roll{font-size:24px;font-weight:700;border:2px solid var(--blood)}
+.cb-chk{display:flex!important;align-items:center;gap:8px;font-size:15px!important;font-weight:400;font-family:'IM Fell English',Georgia,serif}
+.cb-chk input{width:20px;height:20px}
+.cb-why{font-size:14px;color:#5a3508;line-height:1.45;margin-top:6px}
+.cb-res{font-size:16px;line-height:1.5;margin-top:14px;border-top:2px solid var(--gold);padding-top:12px}
+.cb-res .big{font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:var(--blood)}
+.cb-res li,.cb-end li{margin-left:22px;margin-top:4px}
+.cb-crit{border:2px solid var(--blood);padding:10px 12px;margin-top:10px}
+.cb-crit .cb-f{margin:8px 0}
+.cb-end{list-style:none;font-size:16px;line-height:1.45}
+.cb-end li{margin-left:0;padding:8px 0;border-top:1px solid rgba(196,162,68,.5)}
+.cb-end input{width:90px!important;display:inline-block}
+.cb-tab{font-size:15px;width:100%;border-collapse:collapse}
+.cb-tab td,.cb-tab th{border-top:1px solid rgba(196,162,68,.5);padding:6px 10px 6px 0;text-align:left;vertical-align:top}
+.cb-det{border:1px solid var(--gold2);margin-bottom:6px;background:rgba(255,248,220,.5)}
+.cb-det summary{padding:12px;font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--blood);cursor:pointer}
+.cb-det>div{padding:0 12px 12px}
+@media(max-width:700px){.cb-two{grid-template-columns:minmax(0,1fr)}.cb-row{grid-template-columns:minmax(0,1fr)}.cb-num>button:first-of-type{margin-left:auto}}
 /* ═══ MOTS-CLÉS ET LEXIQUE ═══ */
 .lx{display:inline;background:none;border:0;padding:3px 0;margin:-3px 0;font:inherit;color:var(--blood);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;text-align:left}
 .lx:hover{background:rgba(154,117,32,0.25)}
@@ -493,6 +539,7 @@ select{cursor:pointer}
   <nav class="main-nav no-print" aria-label="Onglets">
     <button type="button" class="main-tab go-home" data-view="home" aria-pressed="true" onclick="showMain('home')">Accueil</button>
     <button type="button" class="main-tab" data-view="perso" aria-pressed="false" onclick="showMain('perso')">Personnages</button>
+    <button type="button" class="main-tab" data-view="combat" aria-pressed="false" onclick="showMain('combat')">Combat</button>
     <button type="button" class="main-tab" data-view="armes" aria-pressed="false" onclick="showMain('armes')">Armes</button>
     <button type="button" class="main-tab" data-view="armures" aria-pressed="false" onclick="showMain('armures')">Armures</button>
     <button type="button" class="main-tab" data-view="equip" aria-pressed="false" onclick="showMain('equip')">Équipement</button>
@@ -978,6 +1025,19 @@ select{cursor:pointer}
         <div class="ars-side" id="sorts_side"></div>
       </div>
       <div id="sorts_foot"></div>
+    </div>
+  </div>
+
+  <!-- COMBAT -->
+  <div id="view-combat" class="main-view no-print">
+    <div class="section">
+      <div class="section-title">Combat</div>
+      <div id="cb_top"></div>
+      <div id="cb_add"></div>
+      <div id="cb_list"></div>
+      <div id="cb_end"></div>
+      <div id="cb_atk"></div>
+      <div id="cb_ref"></div>
     </div>
   </div>
 
@@ -1616,6 +1676,7 @@ function showMain(v){
   document.querySelectorAll('.main-tab').forEach(b=>{const on=b.dataset.view===v;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);});
   if(v==='armes')arsRefresh();
   if(CATS[v])CATS[v].show();
+  if(v==='combat')cbOpen();
 }
 function showTab(name,el){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
@@ -2209,7 +2270,7 @@ function arsAdd(i){
   const w=ARS_W[i],auto=(w.g==='pou'||w.g==='ing')?['Poudre noire','Dévastatrice']:[];
   weapons.push({name:w.nom,groupe:ARS_G[w.g][0],enc:w.enc,portee:/^\d+$/.test(w.port)?w.port+' m':w.port,atout:w.q.concat(auto).join(', ')||'—',degats:w.deg});
   renderWeapons();markUnsaved();
-  document.getElementById('ars_ok').textContent="Ajoutée dans son onglet Combat";
+  document.getElementById('ars_ok').textContent="Ajoutée à sa fiche";
 }
 (function(){
   const o=k=>`<option value="${k}">${ARS_G[k][0]}</option>`,ks=Object.keys(ARS_G);
@@ -2797,7 +2858,7 @@ function makeCat(id,o){
   CATS[id]=c;c.render();
 }
 function catAddBtn(fn,i){return `<button class="btn" onclick="${fn}(${i},this)">Ajouter à ${arsEsc(charNom())}</button><span class="ars-ok" role="status"></span>`;}
-function catAdded(btn){btn.nextElementSibling.textContent='Ajouté dans son onglet Combat';}
+function catAdded(btn){btn.nextElementSibling.textContent='Ajouté à sa fiche';}
 
 makeCat('armures',{
   items:ARMURES.map(a=>({g:a[0],nom:a[1],prix:a[2],enc:a[3],dispo:a[4],pen:a[5],loc:a[6],pa:a[7],q:a[8]?a[8].split(','):[]})),
@@ -3050,6 +3111,378 @@ if(window.claude&&window.claude.use){
   window.claude.use('downloads').then(d=>{dlCap=d;}).catch(()=>{});
   window.claude.use('sample').then(f=>{if(!f)return;RG.sample=f;document.getElementById('tab_regles_chat').hidden=false;rgRead();}).catch(()=>{});
 }
+
+// ── COMBAT ──
+// Tableaux des Critiques (p. 173-177) : [jusqu'à, nom, Blessures, États, effet résumé]. États : code + nombre.
+const CB_ST={H:'Hémorragique',V:'Aveuglé',A:'Assourdi',S:'Sonné',T:'À Terre',I:'Inconscient',X:'Exténué',E:'Empêtré',P:'Empoisonné',F:'En flammes',B:'Brisé',U:'Surpris'};
+const CB_UNIQ=['À Terre','Inconscient','Surpris'];
+const CRIT={
+tete:[[10,'Blessure spectaculaire',1,'H1','Cicatrice qui donne +1 DR à certains Tests sociaux une fois guérie.'],[20,'Coupure mineure',1,'H1',''],[25,"Coup à l'œil",1,'V1',''],[30,"Frappe à l'oreille",1,'A1',''],[35,'Coup percutant',2,'S1',''],[40,'Œil au beurre noir',2,'V2',''],[45,'Oreille tranchée',2,'A2 H1',''],[50,'En plein front',2,'H2 V1',"L'État Aveuglé reste tant qu'il y a des États Hémorragique."],[55,'Mâchoire fracturée',3,'S2','Fracture mineure.'],[60,"Blessure majeure à l'œil",3,'H1 V1',"L'État Aveuglé ne part qu'avec une Aide médicale."],[65,"Blessure majeure à l'oreille",3,'','–20 permanent aux Tests d\'audition. Une seconde fois : surdité totale. Seule la magie en guérit.'],[70,'Nez cassé',3,'H2','Résistance Intermédiaire (+0) ou 1 Sonné. Ensuite, +1 ou –1 DR aux Tests sociaux selon le contexte.'],[75,'Mâchoire cassée',4,'S3','Résistance Intermédiaire (+0) ou Inconscient. Fracture majeure.'],[80,'Commotion cérébrale',4,'A1 H2 X1','Ajoute 1d10 États Sonné. Exténué dure 1d10 jours ; un autre Critique à la tête pendant ce temps : Résistance Accessible (+20) ou Inconscient.'],[85,'Bouche explosée',4,'H2','1d10 dents perdues. Amputation (Facile).'],[90,'Oreille mutilée',4,'A3 H2','Oreille perdue. Amputation (Accessible).'],[93,'Œil crevé',5,'V3 H2 S1','Œil perdu. Amputation (Complexe).'],[96,'Coup défigurant',5,'H3 V3 S2','Œil et nez perdus. Amputation (Difficile).'],[99,'Mâchoire mutilée',5,'H4 S3','Résistance Très difficile (–30) ou Inconscient. Fracture majeure, langue et 1d10 dents perdues. Amputation (Difficile).'],[100,'Décapitation','M','','Mort immédiate.']],
+bras:[[10,'Choc au bras',1,'','Lâche ce que la main tenait.'],[20,'Coupure mineure',1,'H1',''],[25,'Torsion',1,'','Déchirure musculaire mineure.'],[30,'Choc violent au bras',2,'',"Lâche tout. Main inutilisable 1d10 Rounds, moins le Bonus d'Endurance (1 minimum)."],[35,'Déchirure musculaire',2,'H1','Déchirure musculaire mineure.'],[40,'Main ensanglantée',2,'H1',"Tant que ça saigne : Dextérité Accessible (+20) avant d'utiliser un objet de cette main, ou il tombe."],[45,'Clef de bras',2,'','Lâche tout. Bras inutilisable 1d10 Rounds.'],[50,'Blessure béante',3,'H2','Sans Chirurgie, tout nouveau Dégât à ce bras donne 1 Hémorragique.'],[55,'Cassure nette',3,'','Lâche tout. Fracture mineure. Résistance Complexe (–10) ou 1 Sonné.'],[60,'Ligament rompu',3,'','Lâche tout. Déchirure musculaire majeure.'],[65,'Coupure profonde',3,'H2 S1','Déchirure musculaire mineure. Résistance Difficile (–20) ou Inconscient.'],[70,'Artère endommagée',4,'H4','Sans Chirurgie, chaque Dégât à ce bras donne 2 Hémorragique.'],[75,'Coude fracassé',4,'','Lâche tout. Fracture majeure.'],[80,'Épaule luxée',4,'S1',"Lâche tout, bras inutilisable. Résistance Difficile (–20) ou Sonné et À Terre. Le Sonné reste jusqu'à une Aide médicale, puis Guérison étendue Accessible (+20), 6 DR."],[85,'Doigt sectionné',4,'H1','Amputation (Accessible).'],[90,'Main ouverte',5,'H2 S1','1 doigt perdu, puis 1 de plus par Round sans Aide médicale. Amputation (Complexe).'],[93,'Biceps déchiqueté',5,'H2 S1','Lâche tout. Déchirure musculaire majeure.'],[96,'Main mutilée',5,'H2','Main perdue. Amputation (Difficile). Résistance Difficile (–20) ou Sonné et À Terre.'],[99,'Tendons coupés',5,'H3 T1 S1','Bras inutilisable. Amputation (Très difficile). Résistance Difficile (–20) ou Inconscient.'],[100,'Démembrement brutal','M','','Mort immédiate.']],
+corps:[[10,"Rien qu'une égratignure !",1,'H1',''],[20,'Coup au ventre',1,'S1','Résistance Facile (+40) ou À Terre.'],[25,'Coup bas',1,'','Résistance Difficile (–20) ou 3 Sonné.'],[30,'Torsion du dos',1,'','Déchirure musculaire mineure.'],[35,'Souffle coupé',2,'S1','Résistance Accessible (+20) ou À Terre. Mouvement divisé par 2 pendant 1d10 Rounds.'],[40,'Bleus aux côtes',2,'',"–10 aux Tests d'Agilité pendant 1d10 jours."],[45,'Clavicule tordue',2,'','Un bras au hasard : lâche tout, inutilisable 1d10 Rounds.'],[50,'Chairs déchirées',2,'H2',''],[55,'Côtes fracturées',3,'S1','Fracture mineure.'],[60,'Blessure béante',3,'H3','Sans Chirurgie, chaque Blessure au corps donne 1 Hémorragique.'],[65,'Entaille douloureuse',3,'H2 S1','Résistance Difficile (–20) ou Inconscient. À moins de 4 DR, hurle de douleur.'],[70,'Dégâts artériels',3,'H4','Sans Chirurgie, chaque Blessure au corps donne 2 Hémorragique.'],[75,'Dos froissé',4,'','Déchirure musculaire majeure.'],[80,'Hanche fracturée',4,'S1','Résistance Intermédiaire (+0) ou À Terre. Fracture mineure.'],[85,'Blessure majeure au torse',4,'H4','Sans Chirurgie, chaque Blessure au corps donne 2 Hémorragique.'],[90,'Blessure au ventre',4,'H2','Blessure purulente.'],[93,'Cage thoracique perforée',5,'S1',"Le Sonné ne part qu'avec une Aide médicale. Fracture majeure."],[96,'Clavicule cassée',5,'I1',"Inconscient jusqu'à une Aide médicale. Fracture majeure."],[99,'Hémorragie interne',5,'H1',"L'Hémorragique ne part qu'avec une Chirurgie. Infection du sang."],[100,'Éventré','M','','Mort immédiate.']],
+jambe:[[10,'Orteil contusionné',1,'',"Résistance Accessible (+20) ou –10 en Agilité jusqu'à la fin du prochain tour."],[20,'Cheville tordue',1,'','–10 en Agilité pendant 1d10 Rounds.'],[25,'Coupure mineure',1,'H1',''],[30,"Perte d'équilibre",1,'','Résistance Intermédiaire (+0) ou À Terre.'],[35,'Coup à la cuisse',2,'H1','Résistance Accessible (+20) ou À Terre.'],[40,'Cheville foulée',2,'','Déchirure musculaire mineure.'],[45,'Genou tordu',2,'','–20 en Agilité pendant 1d10 Rounds.'],[50,"Coupure à l'orteil",2,'H1','Après le combat : Résistance Intermédiaire (+0) ou un orteil perdu. Amputation (Accessible).'],[55,'Mauvaise coupure',3,'H2','Résistance Intermédiaire (+0) ou À Terre.'],[60,'Genou méchamment tordu',3,'','Déchirure musculaire majeure.'],[65,'Jambe charcutée',3,'H2 T1','Fracture mineure. Résistance Difficile (–20) ou Sonné.'],[70,'Cuisse lacérée',3,'H3','Résistance Intermédiaire (+0) ou À Terre. Sans Chirurgie, chaque Dégât à cette jambe donne 1 Hémorragique.'],[75,'Tendon rompu',4,'T1 S1','Résistance Difficile (–20) ou Inconscient. Jambe inutilisable, déchirure musculaire majeure.'],[80,'Entaille au tibia',4,'S1 T1','Déchirure musculaire majeure et fracture majeure.'],[85,'Genou cassé',4,'S1 T1','Fracture majeure.'],[90,'Genou démis',4,'T1',"Résistance Difficile (–20) ou Sonné jusqu'à une Aide médicale. Ensuite Guérison étendue Accessible (+20), 6 DR. Mouvement divisé par 2."],[93,'Pied écrasé',5,'H2','Résistance Accessible (+20) ou À Terre et un orteil perdu, plus un par DR négatif. Sans Chirurgie sous 1d10 jours, pied perdu.'],[96,'Pied sectionné',5,'H3 S2 T1','Amputation (Difficile).'],[99,'Tendon coupé',5,'H2 S2 T1','Jambe perdue. Amputation (Très difficile).'],[100,'Bassin fracassé','M','','Mort immédiate.']]};
+const OUPS=[[20,'Il se blesse tout seul : 1 Blessure perdue, sans Endurance ni PA.'],[40,"Son arme prend 1 Dégât. Au prochain Round, il agit en dernier."],[60,'Mauvaise posture : –10 à son Action du prochain Round.'],[70,'Il trébuche : prochain Mouvement perdu.'],[80,'Il lâche son arme ou ses munitions : prochaine Action perdue.'],[90,'Cheville tordue : déchirure musculaire mineure, qui compte comme une Blessure Critique.'],[100,"Il touche un allié au hasard, avec le dé des unités comme DR. S'il n'y en a pas : il se frappe et gagne 1 État Sonné."]];
+const CB_LOC=[[9,'Tête','tete'],[24,'Bras gauche','bras'],[44,'Bras droit','bras'],[79,'Corps','corps'],[89,'Jambe gauche','jambe'],[100,'Jambe droite','jambe']];
+const CB_PAK={tete:'t',bras:'b',corps:'c',jambe:'j'};
+const cbTab=(t,n)=>t.find(x=>n<=x[0]);
+let CBT={round:1,turn:null,n:1,list:[]},cbUndo=[],cbEndOn=false;
+const cb$=id=>document.getElementById(id);
+const cbGet=id=>CBT.list.find(c=>c.id===id);
+const cbUp=c=>!c.dead&&!c.st['Inconscient'];
+function cbStore(){try{localStorage.setItem('wfrp_combat',JSON.stringify(CBT));}catch(e){}}
+function cbSnap(){cbUndo.push(JSON.stringify(CBT));if(cbUndo.length>40)cbUndo.shift();}
+function cbDo(fn){cbSnap();fn();cbSort();cbStore();cbSyncSheets();cbRender();}
+function cbBack(){if(!cbUndo.length)return;CBT=JSON.parse(cbUndo.pop());cbEndOn=false;cbStore();cbSyncSheets();cbRender();}
+function cbSort(){CBT.list.sort((a,b)=>b.ini-a.ini||b.ag-a.ag||a.n-b.n);}
+// Fiche d'un personnage → valeurs de combat
+function cbFromSheet(d){
+  const v=k=>(parseInt(d[k+'_i'])||0)+(parseInt(d[k+'_a'])||0),b=k=>Math.floor(v(k)/10),aug=i=>(d.bSA||[])[i]||0,pa={t:0,b:0,c:0,j:0};
+  (d.arm||[]).forEach(a=>{const l=arsNorm(a.loc||''),n=parseInt(a.pa)||0,all=/tous|tout|partout/.test(l);if(all||/tete/.test(l))pa.t+=n;if(all||/bras/.test(l))pa.b+=n;if(all||/corps|torse/.test(l))pa.c+=n;if(all||/jambe/.test(l))pa.j+=n;});
+  const wmax=(parseInt(d.bf)||0)+(parseInt(d.be)||0)+(parseInt(d.bfm)||0),hit=(d.wounds||[]).filter(Boolean).length;
+  const adv=(re,g)=>{const x=(d.advS||[]).find(s=>re.test(arsNorm(s.name||''))&&arsNorm(s.name).includes(arsNorm(g)));return x?x.aug||0:null;};
+  const arme=(d.wep||[]).filter(w=>w.name).map(w=>{
+    const a=ARS_W.find(x=>arsNorm(x.nom)===arsNorm(w.name)),dist=a?!arsMelee(a):/\d+ ?m\b/.test(w.portee||''),g=a?a.g:'base',lab=a?ARS_G[g][0]:(w.groupe||'Base');
+    const sk=dist?v('ct')+(adv(/projectile/,lab)||0):v('cc')+(adv(/corps a corps/,lab)??(arsNorm(lab)==='base'?aug(7):aug(8)));
+    return {nom:w.name,deg:w.degats||'BF+0',q:(w.atout||'').split(',').map(x=>x.trim()).filter(x=>x&&x!=='—'),dist,g,sk};
+  });
+  return {nom:(d.f_nom||'').trim()||'Personnage sans nom',ini:v('i'),ag:v('ag'),cc:v('cc')+aug(7),ct:v('ct'),esq:v('ag')+aug(13),bf:b('f'),be:b('e'),pa,wmax,w:Math.max(0,wmax-hit),arme,poing:v('cc')+(adv(/corps a corps/,'Bagarre')||0)};
+}
+function cbSheetData(id){return id===roster.active?gatherData():readChar(id);}
+function cbRefresh(){
+  CBT.list.forEach(c=>{if(!c.src)return;const d=roster.list.some(x=>x.id===c.src)&&cbSheetData(c.src);if(!d){c.src=null;return;}Object.assign(c,cbFromSheet(d));});
+}
+// Reporte les Blessures sur la fiche du personnage
+function cbSyncSheets(){
+  CBT.list.forEach(c=>{
+    if(!c.src)return;const d=cbSheetData(c.src);if(!d)return;
+    const hits=Math.max(0,c.wmax-c.w);if((d.wounds||[]).filter(Boolean).length===hits)return;
+    if(c.src===roster.active){[...document.querySelectorAll('#wounds .wound-box')].forEach((b,i)=>b.classList.toggle('hit',i<hits));saveAll();}
+    else{d.wounds=Array.from({length:c.wmax},(_,i)=>i<hits);try{localStorage.setItem(c.src,JSON.stringify(d));}catch(e){}}
+  });
+}
+function cbNew(o){return Object.assign({id:'c'+Date.now().toString(36)+CBT.n,n:CBT.n++,src:null,av:0,gain:false,st:{},old:{},crit:0,zero:0,dead:false,mineur:false},o);}
+function cbAddPJ(id){const d=cbSheetData(id);if(d)cbDo(()=>{CBT.list.push(cbNew(Object.assign({src:id},cbFromSheet(d))));});}
+function cbAddEn(){
+  const g=k=>cb$('en_'+k).value.trim(),n=k=>Math.max(0,parseInt(g(k))||0),nb=Math.min(20,Math.max(1,n('nb'))),nom=g('nom')||'Ennemi',a=ARS_W[+g('arme')];
+  const w={nom:a.nom,deg:g('deg')||a.deg,q:arsQ(a),dist:!arsMelee(a),g:a.g,sk:arsMelee(a)?n('cc'):n('ct')},deja=CBT.list.filter(c=>c.base===nom).length;
+  cbDo(()=>{for(let i=1;i<=nb;i++)CBT.list.push(cbNew({nom:nb>1||deja?nom+' '+(deja+i):nom,base:nom,ini:n('ini'),ag:n('ag'),cc:n('cc'),ct:n('ct'),esq:n('ag'),bf:n('bf'),be:n('be'),pa:{t:n('pa'),b:n('pa'),c:n('pa'),j:n('pa')},wmax:Math.max(1,n('bl')),w:Math.max(1,n('bl')),arme:[w],poing:n('cc'),mineur:cb$('en_mineur').checked}));});
+  cb$('cb_say').textContent=(nb>1?nb+' × ':'')+nom+' au combat';
+}
+function arsQ(a){return a.q.concat(a.g==='pou'||a.g==='ing'?['Poudre noire','Dévastatrice']:[]);}
+// ── Changements sur un combattant
+function cbSt(c,e,n){
+  const h=c.st[e]||0;
+  if(n>0){c.st[e]=CB_UNIQ.includes(e)?1:h+n;c.av=0;return;}
+  const l=Math.max(0,h+n);if(l){c.st[e]=l;return;}
+  delete c.st[e];
+  if(h&&['Empoisonné','Hémorragique','Brisé'].includes(e)||h&&e==='Sonné'&&!c.st['Exténué'])cbSt(c,'Exténué',1);
+  if(h&&e==='Inconscient'){cbSt(c,'À Terre',1);cbSt(c,'Exténué',1);}
+}
+function cbHurt(c,n){
+  if(n<=0)return;c.w=Math.max(0,c.w-n);c.av=0;
+  if(!c.w){if(!c.st['À Terre'])cbSt(c,'À Terre',1);if(c.st['Hémorragique']&&!c.st['Inconscient'])cbSt(c,'Inconscient',1);}
+}
+function cbStates(str){return str?str.split(' ').map(x=>[CB_ST[x[0]],+x.slice(1)]):[];}
+function cbCritApply(c,k){if(k[2]==='M'){c.w=0;c.dead=true;c.crit++;return;}cbHurt(c,k[2]);cbStates(k[3]).forEach(([e,n])=>cbSt(c,e,n));if(!c.w&&c.st['Hémorragique']&&!c.st['Inconscient'])cbSt(c,'Inconscient',1);c.crit++;}
+// ── Tour et Round
+function cbNext(){
+  const i=CBT.list.findIndex(c=>c.id===CBT.turn),nx=CBT.list.slice(i+1).find(cbUp);
+  if(nx)cbDo(()=>{CBT.turn=nx.id;});else{cbEndOn=true;cbRenderEnd();cbRenderTop();cb$('cb_end').scrollIntoView({block:'center'});}
+  if(nx){const s=cb$('at_a');if(s){s.value=nx.id;cbAtkForm(true);}}
+}
+function cbEndItems(){
+  const o=[];
+  CBT.list.filter(c=>!c.dead).forEach(c=>{
+    const S=c.st,h=S['Hémorragique']||0,p=S['Empoisonné']||0,f=S['En flammes']||0,add=(k,t,inp)=>o.push({c,k,t,inp,id:'fe_'+c.id+'_'+k});
+    if(h&&c.w)add('H',`Hémorragique : perd ${h} Blessure${h>1?'s':''}.`);
+    if(h&&!c.w)add('HM',`Hémorragique à 0 Blessure : lance 1d100. De 1 à ${h*10}, il meurt ; sur un double, il perd 1 État.`,'1d100');
+    if(p&&c.w)add('P',`Empoisonné : perd ${p} Blessure${p>1?'s':''}.`);
+    if(p)add('PT','Empoisonné : Test de Résistance. DR si réussi, sinon laisse vide.','DR');
+    if(f)add('F',`En flammes : lance 1d10${f>1?' (+'+(f-1)+' déjà compté)':''}. Bonus d'Endurance et PA déduits.`,'1d10');
+    if(S['Sonné'])add('S','Sonné : Test de Résistance Intermédiaire (+0). DR si réussi, sinon laisse vide.','DR');
+    if(S['Brisé'])add('B',"Brisé : Test de Calme s'il n'est pas Engagé. DR si réussi, sinon laisse vide.",'DR');
+    ['Aveuglé','Assourdi'].forEach(e=>{if(S[e]&&c.old[e])add(e,`${e} : perd 1 État.`);});
+    if(S['Surpris'])add('U',"N'est plus Surpris.");
+    if(!c.w&&!S['Inconscient'])add('Z',c.zero+1>=c.be?'À 0 Blessure depuis trop longtemps : devient Inconscient.':`À 0 Blessure : Inconscient dans ${c.be-c.zero-1} Round${c.be-c.zero-1>1?'s':''} sans soin.`);
+    if(!c.w&&S['Inconscient']&&c.crit>c.be)add('M',`${c.crit} Blessures Critiques pour un Bonus d'Endurance de ${c.be} : il meurt.`);
+    if(c.av&&!c.gain)add('AV','Pas gagné d\'Avantage ce Round : en perd 1.');
+  });
+  return o;
+}
+function cbEndApply(){
+  const items=cbEndItems().map(x=>Object.assign(x,{v:x.inp?parseInt(cb$(x.id).value):null}));
+  cbDo(()=>{
+    items.forEach(({c,k,v})=>{
+      if(c.dead)return;const S=c.st,ok=!isNaN(v)&&v!==null;
+      if(k==='H')cbHurt(c,S['Hémorragique']);
+      if(k==='HM'&&ok){if(v>=1&&v<=S['Hémorragique']*10)c.dead=true;else if(v%11===0||v===100)cbSt(c,'Hémorragique',-1);}
+      if(k==='P')cbHurt(c,S['Empoisonné']);
+      if(k==='PT'&&ok)cbSt(c,'Empoisonné',-1-Math.max(0,v));
+      if(k==='F'&&ok)cbHurt(c,Math.max(1,v+S['En flammes']-1-c.be-Math.min(c.pa.t,c.pa.b,c.pa.c,c.pa.j)));
+      if(k==='S'&&ok)cbSt(c,'Sonné',-1-Math.max(0,v));
+      if(k==='B'&&ok)cbSt(c,'Brisé',-1-Math.max(0,v));
+      if(k==='Aveuglé'||k==='Assourdi')cbSt(c,k,-1);
+      if(k==='U')cbSt(c,'Surpris',-1);
+      if(k==='Z'){c.zero++;if(c.zero>=c.be)cbSt(c,'Inconscient',1);}
+      if(k==='M')c.dead=true;
+      if(k==='AV'&&c.av)c.av--;
+    });
+    CBT.list.forEach(c=>{if(c.w)c.zero=0;c.gain=false;c.old=Object.assign({},c.st);});
+    CBT.round++;const f=CBT.list.find(cbUp);CBT.turn=f?f.id:null;cbEndOn=false;
+  });
+  const s=cb$('at_a');if(s&&CBT.turn){s.value=CBT.turn;cbAtkForm(true);}
+  cb$('cb_top').scrollIntoView({block:'start'});
+}
+// ── Affichage
+function cbRenderTop(){
+  const on=CBT.list.length,t=cbGet(CBT.turn);
+  cb$('cb_top').innerHTML=`<div class="cb-bar"><h3>Round ${CBT.round}</h3>
+    ${on?`<button class="btn main" onclick="${t?'cbNext()':'cbStart()'}" ${cbEndOn?'disabled':''}>${t?'Au suivant':'Commencer'}</button>`:''}
+    <button class="btn" onclick="cbBack()" ${cbUndo.length?'':'disabled'}>Annuler</button>
+    ${on?'<button class="btn btn-danger" onclick="cbReset()">Nouveau combat</button>':''}</div>`;
+}
+function cbStart(){const f=CBT.list.find(cbUp);if(f){cbDo(()=>{CBT.turn=f.id;CBT.list.forEach(c=>{c.old=Object.assign({},c.st);});});cb$('at_a').value=f.id;cbAtkForm(true);}}
+function cbReset(){ask('Vider le combat ? Les Blessures restent notées sur les fiches des personnages.','Nouveau combat',()=>{cbDo(()=>{CBT={round:1,turn:null,n:1,list:[]};});cbEndOn=false;cbRender();});}
+function cbRenderAdd(){
+  const libres=roster.list.filter(x=>!CBT.list.some(c=>c.src===x.id)),box=cb$('cb_add'),open=box.querySelector('details')?box.querySelector('details').open:!CBT.list.length;
+  if(!cb$('en_nom')){
+    const f=(k,l,v)=>`<div><label for="en_${k}">${l}</label><input type="number" id="en_${k}" value="${v}"></div>`;
+    box.innerHTML=`<details class="cb-det"><summary>Ajouter des combattants</summary><div>
+      <div class="ars-q"><b>Personnages</b></div><div class="lex-w" id="cb_pj"></div>
+      <div class="ars-q" style="margin-top:14px"><b>Ennemis et PNJ</b> : les valeurs de départ sont celles d'un humain moyen.</div>
+      <div class="cb-f"><div class="w"><label for="en_nom">Nom</label><input type="text" id="en_nom" placeholder="Gobelin"></div>
+      ${f('nb','Combien',1)}${f('ini','Initiative',30)}${f('ag','Agilité / Esquive',30)}${f('cc','Corps à corps',30)}${f('ct','Projectiles',30)}${f('bf','Bonus de Force',3)}${f('be',"Bonus d'Endurance",3)}${f('bl','Blessures',12)}${f('pa','PA partout',0)}
+      <div><label for="en_arme">Arme</label><select id="en_arme">${ARS_W.map((w,i)=>`<option value="${i}">${w.nom} (${w.deg})</option>`).join('')}</select></div>
+      <div><label for="en_deg">Dégâts différents</label><input type="text" id="en_deg" placeholder="BF+4"></div>
+      <label class="cb-chk w"><input type="checkbox" id="en_mineur" checked> Ennemi mineur : hors combat dès que les Dégâts dépassent ses Blessures (option Mort subite, p. 173)</label></div>
+      <button class="btn" style="margin-top:10px" onclick="cbAddEn()">Ajouter au combat</button><span class="ars-ok" id="cb_say" role="status"></span></div></details>`;
+    box.querySelector('details').open=open;
+  }
+  const p=cb$('cb_pj');p.textContent='';
+  libres.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=(x.id===roster.active?charNom():x.nom||'Personnage sans nom');b.onclick=()=>cbAddPJ(x.id);p.append(b);});
+  if(!libres.length)p.textContent='Tous les personnages sont déjà au combat.';
+}
+function cbRenderList(){
+  const l=cb$('cb_list');
+  l.innerHTML=CBT.list.length?CBT.list.map(c=>{
+    const e=arsEsc,out=!cbUp(c),I=`'${c.id}'`;
+    return `<div class="cb-row${c.id===CBT.turn?' now':''}${out?' out':''}">
+      <div class="cb-name"><b>${e(c.nom)}</b><span>${c.dead?'Mort ou hors combat':c.id===CBT.turn?'À lui de jouer. ':''}${c.dead?'':`Initiative ${c.ini}, BE ${c.be}, PA tête ${c.pa.t}, bras ${c.pa.b}, corps ${c.pa.c}, jambes ${c.pa.j}`}${c.crit?`, ${c.crit} Blessure${c.crit>1?'s':''} Critique${c.crit>1?'s':''}`:''}</span></div>
+      <div class="cb-num">Blessures <button class="cb-pm" aria-label="Retirer 1 Blessure à ${e(c.nom)}" onclick="cbW(${I},-1)">−</button><strong class="${c.w<=c.wmax/3?'low':''}">${c.w}/${c.wmax}</strong><button class="cb-pm" aria-label="Rendre 1 Blessure à ${e(c.nom)}" onclick="cbW(${I},1)">+</button></div>
+      <div class="cb-num">Avantage <button class="cb-pm" aria-label="Retirer 1 Avantage à ${e(c.nom)}" onclick="cbA(${I},-1)">−</button><strong style="min-width:24px">${c.av}</strong><button class="cb-pm" aria-label="Donner 1 Avantage à ${e(c.nom)}" onclick="cbA(${I},1)">+</button></div>
+      <div class="cb-st">${Object.entries(c.st).map(([k,n])=>`<span class="cb-chip"><button type="button" class="lx" data-lx="${k}">${k}${n>1?' '+n:''}</button><button class="x" aria-label="Retirer 1 ${k}" onclick="cbS(${I},'${k}',-1)">×</button></span>`).join('')}
+        <select aria-label="Ajouter un État à ${e(c.nom)}" onchange="if(this.value)cbS(${I},this.value,1)"><option value="">+ État</option>${Object.values(CB_ST).sort((a,b)=>a.localeCompare(b,'fr')).map(x=>`<option>${x}</option>`).join('')}</select>
+        <button class="btn" onclick="cbDead(${I})">${c.dead?'Remettre au combat':'Hors combat'}</button><button class="btn" onclick="cbDel(${I})">Retirer</button></div></div>`;
+  }).join(''):'<div class="ars-empty">Personne au combat. Ajoute des personnages et des ennemis pour commencer.</div>';
+}
+const cbW=(i,n)=>cbDo(()=>{const c=cbGet(i);if(n<0)cbHurt(c,-n);else{c.w=Math.min(c.wmax,c.w+n);c.zero=0;}});
+const cbA=(i,n)=>cbDo(()=>{const c=cbGet(i);c.av=Math.max(0,c.av+n);if(n>0)c.gain=true;});
+const cbS=(i,e,n)=>cbDo(()=>cbSt(cbGet(i),e,n));
+const cbDead=i=>cbDo(()=>{const c=cbGet(i);c.dead=!c.dead;});
+const cbDel=i=>cbDo(()=>{CBT.list=CBT.list.filter(c=>c.id!==i);if(CBT.turn===i)CBT.turn=null;});
+function cbRenderEnd(){
+  const b=cb$('cb_end');if(!cbEndOn){b.innerHTML='';return;}
+  const it=cbEndItems();
+  b.innerHTML=`<div class="cb-box"><h4>Fin du Round ${CBT.round}</h4>${it.length?'<ul class="cb-end">'+it.map(x=>`<li><b>${arsEsc(x.c.nom)}</b> · ${x.t}${x.inp?` <input type="number" id="${x.id}" placeholder="${x.inp}" aria-label="${x.inp} pour ${arsEsc(x.c.nom)}">`:''}</li>`).join('')+'</ul>':'<p>Rien à appliquer.</p>'}
+    <p class="cb-why">En infériorité numérique, un combattant perd aussi 1 Avantage : à retirer à la main.</p>
+    <button class="btn main" style="margin-top:10px" onclick="cbEndApply()">Appliquer et passer au Round ${CBT.round+1}</button> <button class="btn" onclick="cbEndOn=false;cbRender()">Revenir au Round</button></div>`;
+  lexify(b);
+}
+function cbRender(){cbRenderTop();cbRenderAdd();cbRenderList();cbRenderEnd();cbAtkForm();}
+function cbOpen(){
+  saveAll();cbRefresh();cbSort();cbStore();cbRender();
+  if(!cb$('cb_ref').innerHTML)cbRenderRef();
+}
+// ── Attaque
+const CB_DIFF=[60,40,20,0,-10,-20,-30],CB_DN={60:'Très facile',40:'Facile',20:'Accessible',0:'Intermédiaire','-10':'Complexe','-20':'Difficile','-30':'Très difficile'};
+const cbSg=n=>(n>0?'+':n<0?'–':'+')+Math.abs(n);
+const cbArmes=c=>[...c.arme,{nom:'Mains nues',deg:'BF+0',q:['Inoffensive'],dist:false,g:'bag',sk:c.poing}];
+function cbAtkForm(newA){
+  const box=cb$('cb_atk'),L=CBT.list.filter(c=>!c.dead);
+  if(L.length<2){box.innerHTML='';return;}
+  if(!cb$('at_a')){
+    box.innerHTML=`<div class="cb-box"><h4>Résoudre une attaque</h4><div class="cb-two">
+      <div><div class="cb-f"><div class="w"><label for="at_a">Attaquant</label><select id="at_a"></select></div><div class="w"><label for="at_w">Arme</label><select id="at_w"></select></div>
+        <div class="w" id="at_mw"><label for="at_m">Munition</label><select id="at_m"></select></div><div class="w" id="at_pw"><label for="at_p">Portée</label><select id="at_p"><option value="40">Bout portant (+40)</option><option value="20">Courte (+20)</option><option value="0" selected>Normale (+0)</option><option value="-10">Longue (–10)</option><option value="-30">Extrême (–30)</option></select></div>
+        <div class="w"><label for="at_s">Compétence</label><input type="number" id="at_s"></div><div class="w"><label for="at_x">Situation</label><select id="at_x">${CB_DIFF.map(n=>`<option value="${n}"${n?'':' selected'}>${CB_DN[n]} (${cbSg(n)})</option>`).join('')}</select></div>
+        <label class="cb-chk w" id="at_cw"><input type="checkbox" id="at_c"> Il vient de charger (+1 Avantage)</label>
+        <div class="w"><label for="at_r">Jet de l'attaquant (1 à 100)</label><input type="number" class="roll" id="at_r" min="1" max="100"></div></div><div class="cb-why" id="at_wa"></div></div>
+      <div><div class="cb-f"><div class="w"><label for="at_d">Défenseur</label><select id="at_d"></select></div><div class="w"><label for="at_t">Il se défend avec</label><select id="at_t"></select></div>
+        <div><label for="at_ds">Compétence</label><input type="number" id="at_ds"></div><div><label for="at_dx">Bonus ou malus</label><input type="number" id="at_dx" value="0" step="10"></div>
+        <div class="w"><label for="at_dr">Jet du défenseur (1 à 100)</label><input type="number" class="roll" id="at_dr" min="1" max="100"></div></div><div class="cb-why" id="at_wd"></div></div></div>
+      <div class="cb-res" id="at_res"></div><div id="at_cr"></div><button class="btn main" style="margin-top:12px" id="at_go" onclick="cbAtkApply()" disabled>Appliquer</button><span class="ars-ok" id="at_ok" role="status"></span></div>`;
+    ['a','w','d','t'].forEach(k=>{cb$('at_'+k).onchange=()=>cbAtkFill(k);});
+    ['m','p','s','x','c','r','ds','dx','dr'].forEach(k=>{cb$('at_'+k).oninput=()=>cbAtkCalc();});
+  }
+  const fill=(id,cur)=>{const s=cb$(id),v=cur||s.value;s.innerHTML=L.map(c=>`<option value="${c.id}">${arsEsc(c.nom)}</option>`).join('');s.value=v;if(!s.value||s.selectedIndex<0)s.selectedIndex=0;};
+  const a0=cb$('at_a').value,d0=cb$('at_d').value,aSel=L.some(c=>c.id===a0)?a0:(L.some(c=>c.id===CBT.turn)?CBT.turn:L[0].id);
+  fill('at_a',aSel);const a=cbGet(cb$('at_a').value);
+  let d=L.some(c=>c.id===d0)&&d0!==a.id?d0:'';
+  if(!d||newA)d=(L.find(c=>!!c.src!==!!a.src&&cbUp(c)&&c.id===d)||L.find(c=>!!c.src!==!!a.src&&cbUp(c))||L.find(c=>c.id!==a.id)).id;
+  fill('at_d',d);
+  if(newA||a0!==a.id||d0!==d)cbAtkFill('a',true);else cbAtkCalc();
+}
+let atkKeep=false;
+function cbAtkFill(k,quiet){
+  const a=cbGet(cb$('at_a').value);
+  if(k==='a'&&!quiet&&cb$('at_d').value===a.id)return cbAtkForm(true);
+  if(k==='a')cb$('at_w').innerHTML=cbArmes(a).map((w,i)=>`<option value="${i}">${arsEsc(w.nom)} (${arsEsc(w.deg)})</option>`).join('');
+  const d=cbGet(cb$('at_d').value),w=cbArmes(a)[+cb$('at_w').value];
+  if(k==='a'||k==='w'){
+    cb$('at_s').value=w.sk||(w.dist?a.ct:a.cc);
+    const am=cbAmmo(w);cb$('at_mw').hidden=!am.length;cb$('at_m').innerHTML=am.map((m,i)=>`<option value="${i}">${m[0]} (${m[3]})</option>`).join('');
+    cb$('at_pw').hidden=!w.dist;cb$('at_cw').hidden=w.dist;cb$('at_c').checked=false;
+    ['r','dr'].forEach(x=>{cb$('at_'+x).value='';});cb$('at_x').value='0';cb$('at_p').value='0';cb$('at_dx').value='0';
+  }
+  if(k!=='t'){
+    const no=d.st['Inconscient']||d.st['Surpris'],opt=cbArmes(d).map((x,i)=>x.dist?'':`<option value="p${i}">Parade : ${arsEsc(x.nom)}</option>`).join('')+'<option value="e">Esquive</option><option value="n">Rien (non opposé)</option>',t=cb$('at_t');
+    t.innerHTML=opt;t.value=no||w.dist?'n':(t.querySelector('option').value);
+  }
+  const t=cb$('at_t').value;cb$('at_ds').value=t==='e'?d.esq:t==='n'?'':cbArmes(d)[+t.slice(1)].sk||d.cc;
+  cb$('at_ds').disabled=cb$('at_dr').disabled=t==='n';if(t==='n')cb$('at_dr').value='';
+  if(k!=='r')cb$('at_ok').textContent='';
+  cbAtkCalc();
+}
+function cbAmmo(w){const x=ARS_W.find(a=>arsNorm(a.nom)===arsNorm(w.nom));return x&&!arsMelee(x)?ARS_AMMO[x.vo==='Blunderbuss'?'tromblon':x.g]||[]:[];}
+// La pire pénalité d'États seulement (p. 167)
+function cbStMod(c,vis){
+  const S=c.st,l=[['Exténué',10],['Empoisonné',10],['Sonné',10],['Brisé',10],['Empêtré',10]].concat(vis?[['Aveuglé',10]]:[]).filter(x=>S[x[0]]).map(([e,n])=>[e,-n*S[e]]);
+  return l.sort((a,b)=>a[1]-b[1])[0]||null;
+}
+function cbTest(roll,cible){
+  const t=roll===100?10:Math.floor(roll/10);let dr=Math.trunc(Math.floor(cible/10))-t,ok=roll<=cible;
+  if(roll<=5){ok=true;dr=Math.max(1,dr);}else if(roll>=96){ok=false;dr=Math.min(-1,dr);}
+  return {ok,dr,dbl:roll===100||roll%11===0,u:roll%10||10};
+}
+const cbHas=(q,n)=>q.some(x=>x.replace(/ \d+$/,'')===n),cbIdx=(q,n)=>{const x=q.find(y=>y.replace(/ \d+$/,'')===n);return x?parseInt(x.match(/\d+$/))||0:0;};
+let ATK=null;
+function cbAtkCalc(){
+  const V=k=>cb$('at_'+k).value,N=k=>parseInt(V(k)),a=cbGet(V('a')),d=cbGet(V('d')),w=cbArmes(a)[+V('w')],am=cbAmmo(w)[+V('m')],t=V('t');
+  if(!a||!d||!w)return;
+  const q=[...w.q,...(am?am[3].split(', '):[])],dw=t[0]==='p'?cbArmes(d)[+t.slice(1)]:null,charge=!w.dist&&cb$('at_c').checked,why=[],dwhy=[],notes=[];
+  // Cible de l'attaquant
+  let dif=0;const m=(l,n)=>{dif+=n;why.push(l+' '+cbSg(n));};
+  if(+V('x'))m('situation',+V('x'));if(w.dist&&+V('p'))m('portée',+V('p'));
+  if(!w.dist&&d.st['À Terre'])m('cible À Terre',20);if(!w.dist&&d.st['Surpris'])m('cible Surpris',20);if(!w.dist&&d.st['Aveuglé'])m('cible Aveuglé',10);if(a.st['À Terre'])m('attaquant À Terre',-10);
+  if(cbHas(q,'Précise'))m('Précise',10);
+  const cap=Math.max(-30,Math.min(60,dif));if(cap!==dif)why.push('plafonné à '+cbSg(cap));
+  const av=a.av+(charge?1:0)+(!w.dist&&d.st['Sonné']?1:0);if(av)why.push(`${av} Avantage${av>1?'s':''} +${av*10}`);
+  if(!w.dist&&d.st['Sonné'])notes.push('Cible Sonné : +1 Avantage déjà compté.');
+  const sa=cbStMod(a,true);if(sa)why.push(sa[0]+' '+cbSg(sa[1]));
+  const cible=(N('s')||0)+cap+av*10+(sa?sa[1]:0);
+  cb$('at_wa').innerHTML=`<b>Il doit faire ${Math.max(5,Math.min(95,cible))} ou moins</b>${why.length?' : '+(N('s')||0)+', '+why.join(', '):''}`;
+  // Cible du défenseur
+  let dc=0;
+  if(t!=='n'){
+    dc=(N('ds')||0)+(N('dx')||0);if(N('dx'))dwhy.push('modificateur '+cbSg(N('dx')));
+    if(d.av){dc+=d.av*10;dwhy.push(`${d.av} Avantage${d.av>1?'s':''} +${d.av*10}`);}
+    const x=cbStMod(d,true);let sd=x?x[1]:0,sl=x?x[0]:'';if(d.st['À Terre']&&t==='e'&&sd>-20){sd=-20;sl='À Terre';}
+    if(sd){dc+=sd;dwhy.push(sl+' '+cbSg(sd));}
+    if(cbHas(q,'Rapide')&&!w.dist&&dw&&!cbHas(dw.q,'Rapide')){dc-=10;dwhy.push('arme Rapide en face –10');}
+    cb$('at_wd').innerHTML=`<b>Il doit faire ${Math.max(5,Math.min(95,dc))} ou moins</b>${dwhy.length?' : '+(N('ds')||0)+', '+dwhy.join(', '):''}`;
+  }else cb$('at_wd').textContent=d.st['Inconscient']?"Inconscient : l'attaque touche d'office. Entre quand même le jet.":d.st['Surpris']?'Surpris : ne peut pas se défendre.':"L'attaquant doit seulement réussir son Test.";
+  const R=N('r'),D=N('dr'),go=cb$('at_go'),res=cb$('at_res'),cr=cb$('at_cr');
+  const good=x=>x>=1&&x<=100;ATK=null;go.disabled=true;
+  if(!good(R)||(t!=='n'&&!good(D))){res.innerHTML='<span class="cb-why">Entre '+(t==='n'?'le jet':'les deux jets')+' pour avoir le résultat.</span>';cr.innerHTML='';cr.dataset.k='';return;}
+  const A=cbTest(R,cible),B=t==='n'?null:cbTest(D,dc),out=[];
+  if(!B&&d.st['Inconscient']&&!A.ok){A.ok=true;A.dr=Math.max(0,A.dr);}
+  let ad=A.dr,bd=B?B.dr:0;const ab=[],bb=[];
+  if(cbHas(q,'Pointue')&&A.ok){ad++;ab.push('Pointue +1');}if(cbHas(q,'Imprécise')){ad--;ab.push('Imprécise –1');}
+  if(B){if(dw&&cbHas(dw.q,'Défensive')){bd++;bb.push('Défensive +1');}if(dw&&cbHas(q,'À Enroulement')){bd--;bb.push('À Enroulement –1');}if(cbHas(q,'Lente')){bd++;bb.push('arme Lente +1');}}
+  const s1=N('s')||0,s2=N('ds')||0;let win;
+  if(B)win=ad>bd||(ad===bd&&s1>s2)?1:ad===bd&&s1===s2?0:-1;else win=A.ok?1:-1;
+  const net=B?ad-bd:ad;
+  // Critique : double réussi, ou multiple de 10 avec Empaleuse. Maladresse : double raté, ou un 9 avec Dangereuse
+  const crit=(T,r,qq)=>T.ok&&(T.dbl||cbHas(qq,'Empaleuse')&&r%10===0),fum=(T,r,qq)=>!T.ok&&(T.dbl||cbHas(qq,'Dangereuse')&&String(r).includes('9'));
+  const aC=crit(A,R,q),aF=fum(A,R,q),bC=!!B&&t!=='e'&&crit(B,D,dw?dw.q:[]),bF=!!B&&fum(B,D,dw?dw.q:[]);
+  const dtxt=(n,l)=>cbSg(n)+' DR'+(l.length?' ('+l.join(', ')+')':'');
+  out.push(`${arsEsc(a.nom)} : ${A.ok?'réussi':'raté'}, ${dtxt(ad,ab)}.${B?` ${arsEsc(d.nom)} : ${B.ok?'réussi':'raté'}, ${dtxt(bd,bb)}.`:''}`);
+  // Entrées Critiques : on garde les valeurs tapées
+  const key=[aC,bC,aF,bF].join();
+  if(cr.dataset.k!==key){
+    cr.dataset.k=key;const I=(id,l)=>`<div><label for="${id}">${l}</label><input type="number" id="${id}" min="1" max="100" oninput="cbAtkCalc()"></div>`;
+    cr.innerHTML=(aC?`<div class="cb-crit"><b>Coup Critique de ${arsEsc(a.nom)}</b><div class="cb-f">${I('k_l','Localisation (1d100)')}${I('k_c','Critique (1d100)')}</div><div id="k_t"></div></div>`:'')+
+      (bC?`<div class="cb-crit"><b>Coup Critique de ${arsEsc(d.nom)} en défense</b><div class="cb-f">${I('j_l','Localisation (1d100)')}${I('j_c','Critique (1d100)')}</div><div id="j_t"></div></div>`:'')+
+      (aF?`<div class="cb-crit"><b>Maladresse de ${arsEsc(a.nom)}</b><div class="cb-f">${I('o_a','Tableau des Oups ! (1d100)')}</div><div id="o_at"></div></div>`:'')+
+      (bF?`<div class="cb-crit"><b>Maladresse de ${arsEsc(d.nom)}</b><div class="cb-f">${I('o_b','Tableau des Oups ! (1d100)')}</div><div id="o_bt"></div></div>`:'')+
+      `<div class="cb-crit" id="v_box" hidden><b>Dégâts au-delà de ses Blessures : Blessure Critique</b><div class="cb-f">${I('v_c','Critique (1d100)')}</div><div id="v_t"></div></div>`;
+  }
+  const G=id=>{const e=cb$(id),v=e?parseInt(e.value):NaN;return good(v)?v:null;};
+  const show=(id,loc,c)=>{const e=cb$(id);if(!e)return null;const k=loc&&c?cbTab(CRIT[loc[2]],c):null;e.innerHTML=k?`<b>${loc[1]} : ${k[1]}</b>. ${k[2]==='M'?'':`${k[2]} Blessure${k[2]>1?'s':''}, sans Endurance ni PA. `}${cbStates(k[3]).map(([s,n])=>n+' '+s).join(', ')}${k[3]?'. ':''}${k[4]}`:'';if(k)lexify(e);return k;};
+  // Localisation : jet inversé, ou tirée au dé sur un Critique
+  const inv=R===100?100:(R%10)*10+Math.floor(R/10)||100;let loc=cbTab(CB_LOC,inv);
+  const kl=G('k_l');if(aC&&kl)loc=cbTab(CB_LOC,kl);
+  const kk=show('k_t',kl?cbTab(CB_LOC,kl):null,G('k_c')),jk=show('j_t',G('j_l')?cbTab(CB_LOC,G('j_l')):null,G('j_c'));
+  ['a','b'].forEach(x=>{const e=cb$('o_'+x+'t'),v=G('o_'+x);if(e){e.textContent=v?cbTab(OUPS,v)[1]:'';lexify(e);}});
+  if(aF&&['pou','ing','exp'].includes(w.g)&&R%2===0)notes.push(`Incident de tir : l'arme explose. ${arsEsc(a.nom)} subit tous ses Dégâts au bras principal, avec ${A.u} comme DR, et l'arme est détruite.`);
+  let lost=0,over=null;
+  if(win===1){
+    const mm=w.deg.replace(/\s/g,'').replace('–','-').match(/^(BF)?([+-]?\d+)?$/i),base=mm?(mm[1]?a.bf:0)+(parseInt(mm[2])||0):null;
+    if(base===null||w.deg==='—'){out.push('<b>Touché.</b> Cette arme n\'a pas de Dégâts chiffrés : applique son effet à la main.');}
+    else{
+      const fat=cbHas(q,'Épuisante')&&!charge,ino=cbHas(q,'Inoffensive'),dev=cbHas(q,'Dévastatrice')&&!fat&&!ino,per=cbHas(q,'Percutante')&&!fat&&!ino,l=[];
+      let dr=net;if(dev&&A.u>net){dr=A.u;l.push(`Dévastatrice : dé des unités ${A.u} au lieu du DR`);}
+      const mu=am&&am[3].match(/Dégâts \+(\d+)/),plus=mu?+mu[1]:0;
+      const dmg=base+dr+(per?A.u:0)+plus;
+      let pa=d.pa[CB_PAK[loc[2]]];const sh=dw?cbIdx(dw.q,'Protectrice'):0;
+      if(cbHas(q,'Perforante')&&pa){pa--;notes.push('Perforante : 1 PA ignoré. Si l\'armure n\'est pas en métal, aucun PA ne compte.');}
+      pa+=sh;if(ino)pa*=2;
+      lost=Math.max(ino?0:1,dmg-d.be-pa);
+      out.push(`<span class="big">${loc[1]} : ${lost} Blessure${lost>1?'s':''}</span>`);
+      out.push(`${dmg} Dégâts (arme ${base}, DR ${cbSg(dr)}${per?', Percutante +'+A.u:''}${plus?', munition +'+plus:''}) moins Endurance ${d.be}${pa?` et armure ${pa}${sh?' (bouclier compris)':''}${ino?' (doublée)':''}`:''}.${l.length?' '+l.join('. ')+'.':''}`);
+      if(lost>d.w){
+        if(d.mineur){out.push(`<b>${arsEsc(d.nom)} est hors combat</b> (Mort subite).`);over={mort:1};}
+        else if(!aC){const x=lost-d.w,red=x<d.be;over={red};cb$('v_box').hidden=false;const v=G('v_c'),k=show('v_t',loc,v?Math.max(1,v-(red?20:0)):null);over.k=k;if(red)notes.push(`Dépassement de ${x}, sous son Bonus d'Endurance : –20 au jet de Critique, déjà compté.`);}
+      }
+      if(cbHas(q,'Assommante')&&loc[2]==='tete')notes.push('Assommante : Test opposé de Force contre Résistance, ou la cible gagne 1 État Sonné.');
+      if(cbHas(q,'Taille'))notes.push(`Taille : l'armure touchée perd 1 PA.`);
+    }
+    if(cbHas(q,'Immobilisante'))notes.push(`Immobilisante : ${arsEsc(d.nom)} gagne 1 État Empêtré.`);
+    if(cbHas(q,'Perturbante'))notes.push(`Perturbante : au choix, recul de ${Math.max(0,net)} mètre${net>1?'s':''} au lieu des Blessures.`);
+    if(cbHas(q,'Explosion'))notes.push(`Explosion : mêmes Dégâts à moins de ${cbIdx(q,'Explosion')} mètres.`);
+  }else out.push(`<span class="big">${win?(B?arsEsc(d.nom)+' se défend':'Manqué'):'Égalité : rien ne se passe'}</span>`);
+  if(!over||!('red' in over))cb$('v_box').hidden=true;
+  if(cbHas(q,'Poudre noire'))notes.push(`Poudre noire : ${arsEsc(d.nom)} fait un Test de Calme Accessible (+20) ou gagne 1 État Brisé.`);
+  if(B||win===1)out.push(win===1?`${arsEsc(a.nom)} gagne 1 Avantage${B?`, ${arsEsc(d.nom)} perd les siens`:lost?`, ${arsEsc(d.nom)} perd les siens`:''}.`:win===-1&&B?`${w.dist?'':arsEsc(d.nom)+' gagne 1 Avantage, '}${arsEsc(a.nom)} perd les siens.`:'');
+  res.innerHTML=out.filter(Boolean).map(x=>`<div>${x}</div>`).join('')+(notes.length?'<ul>'+notes.map(x=>`<li>${x}</li>`).join('')+'</ul>':'');
+  lexify(res);
+  ATK={a:a.id,d:d.id,win,B:!!B,lost,over,kk,jk,charge,dist:w.dist,imm:win===1&&cbHas(q,'Immobilisante'),oa:G('o_a'),ob:G('o_b')};
+  go.disabled=false;
+}
+function cbAtkApply(){
+  const K=ATK;if(!K)return;let txt='';
+  cbDo(()=>{
+    const a=cbGet(K.a),d=cbGet(K.d);
+    if(K.lost)cbHurt(d,K.lost);
+    if(K.over&&K.over.mort)d.dead=true;
+    if(K.over&&K.over.k)cbCritApply(d,K.over.k);
+    if(K.kk)cbCritApply(d,K.kk);if(K.jk)cbCritApply(a,K.jk);
+    if(K.imm)cbSt(d,'Empêtré',1);
+    [[a,K.oa],[d,K.ob]].forEach(([c,v])=>{if(v&&v<=20)cbHurt(c,1);});
+    const aTouche=K.jk||K.oa&&K.oa<=20;
+    if(K.win===1){if(!aTouche){a.av+=1+(K.charge?1:0);a.gain=true;}if(K.B)d.av=0;}
+    if(K.win===-1&&K.B){a.av=0;if(!K.dist&&!K.kk&&!(K.ob&&K.ob<=20)){d.av++;d.gain=true;}}
+    if(K.win===0&&K.charge&&!aTouche){a.av++;a.gain=true;}
+    txt=`Appliqué : ${d.nom} ${d.dead?'hors combat':d.w+'/'+d.wmax}${K.jk?`, ${a.nom} ${a.w}/${a.wmax}`:''}`;
+  });
+  ['r','dr'].forEach(x=>{const e=cb$('at_'+x);if(e)e.value='';});
+  if(cb$('at_a')){cb$('at_c').checked=false;cbAtkCalc();cb$('at_ok').textContent=txt;}
+}
+// ── Écran du MJ
+function cbRenderRef(){
+  const T=(h,rows)=>`<table class="cb-tab">${h?`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead>`:''}<tbody>${rows.map(x=>`<tr>${x.map((y,i)=>i?`<td>${y}</td>`:`<th>${y}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const rg=(t,i)=>{const a=i?t[i-1][0]+1:1,b=t[i][0];return b===100&&a===100?'00':String(a).padStart(2,'0')+'–'+(b===100?'00':b);};
+  const D=(t,h)=>`<details class="cb-det"><summary>${t}</summary><div>${h}</div></details>`;
+  cb$('cb_ref').innerHTML='<div class="ars-group">Écran du MJ</div>'+
+    D('Difficultés de combat (p. 160)',T(['Test','Exemples'],[['Très facile +60','Tirer sur une cible monstrueuse ou dans une foule de 13 et plus.'],['Facile +40','Tir à bout portant. Attaque à 3 contre 1. Cible énorme. Groupe de 7 à 12.'],['Accessible +20','Tir à courte portée, ou après avoir visé. Attaque à 2 contre 1, de flanc ou de dos. Cible grande ou À Terre. Groupe de 3 à 6.'],['Intermédiaire +0','Attaque standard.'],['Complexe –10','Attaquer À Terre, dans la boue ou sous la pluie. Tir à longue portée ou en bougeant. Petite cible, couverture imparfaite.'],['Difficile –20','Viser une localisation. Main secondaire. Brouillard ou obscurité. Combat dans le noir. Couverture moyenne. Esquiver À Terre ou à cheval. Tir dans une mêlée.'],['Très difficile –30','Tir à portée extrême ou dans le noir. Neige haute, eau. Cible minuscule, couverture totale.']])+'<p class="cb-why">Additionne les modificateurs, sans dépasser –30 ou +60.</p>')+
+    D('Localisation (p. 158)',T(['Jet inversé','Zone'],CB_LOC.map((x,i)=>[rg(CB_LOC,i),x[1]])))+
+    D('Tableau des Oups ! (p. 160)',T(['1d100','Effet'],OUPS.map((x,i)=>[rg(OUPS,i),x[1]])))+
+    [['tete','Critiques à la tête (p. 173)'],['bras','Critiques au bras (p. 174)'],['corps','Critiques au corps (p. 175)'],['jambe','Critiques à la jambe (p. 176)']].map(([k,t])=>D(t,T(['1d100','Effet'],CRIT[k].map((x,i)=>[rg(CRIT[k],i),`<b>${x[1]}</b>. ${x[2]==='M'?'':`${x[2]} Blessure${x[2]>1?'s':''}. `}${cbStates(x[3]).map(([s,n])=>n+' '+s).join(', ')}${x[3]?'. ':''}${x[4]}`])))).join('')+
+    D('Mouvement (p. 164)',T(['Mouvement','Marche','Course'],[3,4,5,6,7,8].map(n=>[n,n*2+' m',n*4+' m']))+'<p class="cb-why">Courir : Action et Test d\'Athlétisme Accessible (+20), pour la Course plus le DR en mètres. Chute : 1d10, plus 3 Dégâts par mètre, réduits par l\'Endurance mais pas par l\'armure.</p>')+
+    D('Quitter un combat (p. 165)','<div class="ars-q">Avec plus d\'Avantages que l\'adversaire : les perdre tous et partir librement.</div><div class="ars-q">Sinon : Action, Test opposé d\'Esquive contre Corps à corps. Réussi : +1 Avantage et Mouvement libre. Raté : l\'adversaire gagne 1 Avantage.</div><div class="ars-q">Fuir : l\'adversaire gagne 1 Avantage et une attaque gratuite non opposée à +20.</div>');
+  cb$('cb_ref').querySelectorAll('details>div').forEach(x=>lexify(x));
+}
+try{const x=JSON.parse(localStorage.getItem('wfrp_combat'));if(x&&Array.isArray(x.list))CBT=x;}catch(e){}
 
 loadAll();
 </script>
