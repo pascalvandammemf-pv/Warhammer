@@ -493,8 +493,26 @@ select{cursor:pointer}
 #pjd h3{font-family:'Cinzel',serif;font-size:22px;color:var(--blood)}
 #pjd label{font-size:15px;letter-spacing:0;text-transform:none;margin:14px 0 4px}
 #pjd select{font-size:18px;min-height:52px;padding:8px}
+#pjd h3{flex:1;min-width:0}
+.pjd-h{display:flex;align-items:center;gap:12px}
+.pjd-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pjd-m{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pjd-m strong{font-size:22px}
+.pjd-m .pj-pm{width:52px;height:52px}
+.pjd-n{font-size:15px;color:#5a3508;margin-top:4px}
+.pjd-c{font-size:20px;margin:14px 0 10px;text-align:center}
+.pjd-c b{font-size:30px;color:var(--blood)}
+#pjd .pjd-go{width:100%;min-height:68px;font-size:22px;background:var(--blood);color:var(--parch);border-color:var(--blood)}
+#pjd .pjd-go:disabled{opacity:.6}
+.pjd-d{display:block;font-size:64px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.pjd-b{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+#pjd details{margin:6px 0 14px;border-top:1px solid var(--gold2)}
+#pjd summary{padding:14px 0;font-size:17px;cursor:pointer;color:var(--blood)}
+.pj-des{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.pj-des span{font-family:'Cinzel',serif;font-size:30px;font-weight:700;min-width:60px;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.pjd-2{grid-template-columns:minmax(0,1fr);gap:0}}
 #pjd input{font-size:30px;font-weight:700;min-height:64px;border:2px solid var(--blood)}
-#pjd .big{font-family:'Cinzel',serif;font-size:24px;font-weight:700;margin:14px 0;min-height:64px;line-height:1.3}
+#pjd .big{font-family:'Cinzel',serif;font-size:24px;font-weight:700;margin:12px 0;min-height:150px;line-height:1.3;text-align:center}
 #pjd .big small{display:block;font-family:'IM Fell English',Georgia,serif;font-size:17px;font-weight:400;color:#5a3508}
 /* l'éditeur complet, agrandi pour le doigt */
 @media screen{
@@ -1224,10 +1242,10 @@ select{cursor:pointer}
   <!-- LEXIQUE -->
   <div id="view-lexique" class="main-view no-print">
     <div class="section">
-      <div class="section-title">Lexique des mots-clés</div>
+      <div class="section-title" id="lexique_titre">Lexique et règles</div>
       <div class="ars-tools">
-        <input type="text" id="lexique_search" placeholder="Chercher un mot-clé" aria-label="Chercher un mot-clé">
-        <select id="lexique_group" aria-label="Type de mot-clé"></select>
+        <input type="text" id="lexique_search" placeholder="Chercher une règle, un talent, un État…" aria-label="Chercher une règle, un talent, un État">
+        <select id="lexique_group" aria-label="Thème"></select>
       </div>
       <div id="lexique_head"></div>
       <div class="ars-layout">
@@ -2882,7 +2900,241 @@ function catPrix(p){
 function catRow(l,v){return v===''||v==null?'':`<tr><th>${l}</th><td>${v}</td></tr>`;}
 
 // ── LEXIQUE ──
-const LEX_G=[['atout',"Atouts d'arme"],['defaut',"Défauts d'arme"],['armure',"Atouts et défauts d'armure"],['etat','États'],['regle','Règles de base'],['psy','Psychologie'],['talent','Talents'],['trait','Traits de créature']];
+const LEX_G=[['guide','Comment ça marche ?'],['comp','Compétences'],['atout',"Atouts d'arme"],['defaut',"Défauts d'arme"],['armure',"Atouts et défauts d'armure"],['etat','États'],['regle','Règles de base'],['psy','Psychologie'],['talent','Talents'],['trait','Traits de créature']];
+// Aide-mémoire : [groupe, nom, résumé, page, alias, mots de recherche]
+const REGLES=[["guide", "Faire un Test", "Lance 1d100. Si tu fais ta valeur ou moins, c'est réussi. De 01 à 05, c'est toujours réussi ; de 96 à 00, toujours raté.<br>Une Compétence de base se tente même sans l'avoir améliorée. Une Compétence avancée demande au moins une Augmentation.<br>Si aucune Compétence ne convient, le MJ demande un Test de Caractéristique.", "118, 149", [], "jet dé lancer réussir rater"],
+["guide", "Calculer les DR", "Dizaine de ta valeur, bonus et malus compris, moins dizaine du dé. Avec 47 et un jet de 21 : 4 – 2 = +2 DR. Avec 47 et un jet de 82 : 4 – 8 = –4 DR.<br>+6 ou plus : Succès stupéfiant. +4 ou +5 : Succès impressionnant. +2 ou +3 : Succès. 0 ou +1 : Succès minime.<br>0 ou –1 : Échec minime. –2 ou –3 : Échec. –4 ou –5 : Échec impressionnant. –6 ou moins : Échec stupéfiant.", "151-152", [], "degrés de réussite résultat"],
+["guide", "Difficulté d'un Test", "Le MJ la choisit, et elle s'ajoute à ta valeur avant le jet.<br>Très facile +60<br>Facile +40<br>Accessible +20<br>Intermédiaire +0<br>Complexe –10<br>Difficile –20<br>Très difficile –30", "153", [], "bonus malus modificateur accessible"],
+["guide", "S'opposer à quelqu'un", "Chacun fait son Test, et le plus haut DR gagne. À égalité, c'est la plus haute valeur. L'écart entre les deux DR mesure la victoire.", "153", [], "opposé duel"],
+["guide", "Aider un allié", "Celui qui a la meilleure valeur lance, avec +10 par personne qui l'aide. Il faut au moins une Augmentation dans la Compétence, être à côté, et ne pas dépasser autant d'aides que son Bonus de Caractéristique. Impossible contre la peur, le poison ou la maladie.", "154", [], "soutien aide coopérer"],
+["guide", "Dépenser la Chance", "Un point permet, au choix : relancer un Test raté, ajouter +1 DR à un Test déjà lancé, ou choisir au début du Round quand tu agis. Un même Test ne se relance qu'une fois avec la Chance.<br>Toute ta Chance revient au début de chaque séance, jusqu'à ton Destin.", "149, 170", [], "relancer point"],
+["guide", "Dépenser le Destin", "Le point est perdu pour de bon. Soit tu survis mais tu sors de la scène, soit tu évites complètement les Dégâts et tu continues, avec le danger qui reste là.", "170", [], ""],
+["guide", "Détermination et Résilience", "Un Point de Détermination : ignorer la Psychologie jusqu'à la fin du prochain Round, ignorer les malus d'une Blessure Critique jusqu'au début du prochain Round, ou retirer un État. Elle revient quand tu agis selon ta Motivation.<br>Un Point de Résilience, perdu pour de bon : refuser une mutation, ou choisir le résultat d'un Test au lieu de le lancer, même après l'avoir raté.", "171", [], ""],
+["guide", "Sombre Pacte", "Tu prends volontairement 1 Point de Corruption pour relancer un Test, même s'il a déjà été relancé. C'est toujours ton choix, jamais celui du MJ.", "181", [], ""],
+["guide", "Déroulement d'un combat", "1. Le MJ dit qui est surpris.<br>2. Chacun joue dans l'ordre d'Initiative, du plus haut au plus bas.<br>3. À ton tour : un Mouvement et une Action, dans l'ordre que tu veux.<br>4. À la fin du Round, on applique les États, puis on recommence.", "155-157", [], "tour round action initiative"],
+["guide", "Attaquer au corps à corps", "Tu fais un Test de Corps à corps, et l'adversaire s'oppose avec Corps à corps ou Esquive. Le plus haut DR gagne. Si c'est toi, tu touches et tu gagnes 1 Avantage. Sinon, c'est lui qui le gagne.", "158", [], "toucher frapper parer défendre"],
+["guide", "Tirer à distance", "Un Test de Projectiles suffit, la cible ne s'oppose pas, sauf à bout portant ou avec un grand bouclier. Le MJ applique la portée, la taille de la cible et le couvert.<br>Bout portant +40, courte +20, longue –10, extrême –30.", "158-160", [], "arc pistolet portée projectile"],
+["guide", "Calculer les Dégâts", "Dégâts de l'arme + DR (l'écart de DR si l'attaque était opposée). On retire le Bonus d'Endurance et les PA de l'endroit touché. Le reste est perdu en Blessures, 1 minimum.", "159", [], "blessure armure pa"],
+["guide", "Où le coup touche", "Inverse les chiffres du jet d'attaque : 23 devient 32.<br>01-09 tête<br>10-24 bras gauche<br>25-44 bras droit<br>45-79 corps<br>80-89 jambe gauche<br>90-00 jambe droite", "159", [], "localisation tête bras corps jambe"],
+["guide", "Faire un double en combat", "Double réussi (11, 22, 33…) : Coup Critique, l'adversaire subit une Blessure Critique, même si tu te défendais. Double raté : Maladresse, et un jet sur le Tableau des Oups !", "159-160", [], "critique maladresse"],
+["guide", "Gagner et perdre des Avantages", "Chacun donne +10 aux Tests de combat.<br>Tu en gagnes en chargeant, en gagnant un Test opposé, en touchant, ou en observant la situation.<br>Tu les perds tous si tu perds un Test opposé, si tu perds une Blessure ou si tu gagnes un État. Tu en perds 1 à la fin d'un Round sans en gagner, ou en infériorité numérique.", "163-164", [], ""],
+["guide", "Se déplacer et charger", "Par tour, tu marches de deux fois ton Mouvement en mètres.<br>Courir prend ton Action : Test d'Athlétisme Accessible (+20), pour ta distance de Course (quatre fois ton Mouvement) + DR mètres de plus.<br>Charger, si tu n'es pas Engagé : ton Action doit être une attaque au corps à corps. +1 Avantage si la cible est à au moins ton Mouvement en mètres et à portée de Course.", "164-165", [], "mouvement courir course marche"],
+["guide", "Quitter un combat", "Avec plus d'Avantages que l'adversaire : tu les perds tous et tu pars librement.<br>Sinon : ton Action pour un Test opposé d'Esquive contre Corps à corps. Réussi, +1 Avantage et tu peux partir.<br>Fuir : l'adversaire gagne 1 Avantage et une attaque gratuite à +20. S'il te touche, Test de Calme ou tu gagnes l'État Brisé.", "165", [], "fuir fuite désengager"],
+["guide", "Escalader, sauter, tomber", "Échelle : la moitié du Mouvement, sans Test. Surface difficile : ton Action et un Test d'Escalade, pour la moitié du Mouvement + DR mètres.<br>Sauter : un tiers du Mouvement en mètres sans Test. Plus loin : Test d'Athlétisme, +30 cm par DR.<br>Tomber : 3 Dégâts par mètre + 1d10, réduits par l'Endurance mais pas par l'armure.", "165", [], "chute grimper saut"],
+["guide", "Poursuite", "Le MJ fixe une Distance de départ. À chaque Round, tous font un Test, et l'écart de DR la fait monter ou baisser. À 0, rattrapés ; à 10, semés. Chaque point de Mouvement de plus que l'autre vaut +1 DR.", "165-166", [], ""],
+["guide", "Être à 0 Blessure", "Tu es À Terre et tu ne peux plus te relever tant que tu n'as pas regagné 1 Blessure. Sans soin, tu deviens Inconscient après autant de Rounds que ton Bonus d'Endurance. Tu meurs si tu es Inconscient, à 0, avec plus de Blessures Critiques que ton Bonus d'Endurance.", "172", [], "mort mourir inconscient"],
+["guide", "Se soigner", "Après une bonne nuit, une fois par jour : Test de Résistance Accessible (+20), tu regagnes DR + Bonus d'Endurance Blessures. Une journée de repos rend en plus ton Bonus d'Endurance.<br>Quelqu'un avec Guérison rend son Bonus d'Intelligence + DR, une seule fois après chaque rencontre.<br>Perdre des Blessures ne donne aucun malus : seuls les États et les Blessures Critiques gênent.", "122, 180", [], "guérir guérison repos soin"],
+["guide", "Résister à la Corruption", "Test de Résistance ou de Calme, au choix du MJ. Plus la source est forte, plus il faut de DR : raté, tu gagnes 1, 2 ou 3 Points.<br>Au-delà de ton Bonus de Force Mentale + ton Bonus d'Endurance, Test de Résistance Intermédiaire (+0) à chaque nouveau gain. Raté, tu mutes.", "182-183", [], "mutation chaos"],
+["guide", "Lancer un sort", "Test de Langue (Magick). Il faut au moins autant de DR que le NI du sort. Double réussi : effet plus fort, mais risque d'Incantation Imparfaite. Double raté : Incantation Imparfaite.<br>Chaque +2 DR au-delà du NI étend la portée, la zone, la durée ou les cibles.", "234-238", [], "magie incantation"],
+["guide", "Focaliser la magie", "Test étendu de Focalisation : une fois le NI atteint, tu lances le sort au Round suivant avec un NI de 0. Si ce lancer rate, tu perds tout et tu subis une Incantation Imparfaite Mineure.", "237", [], "focalisation sort"],
+["guide", "Monnaie", "1 couronne d'or = 20 pistoles d'argent = 240 sous de cuivre. 1 pistole = 12 sous.", "", [], "argent prix pièces couronne pistole sou"],
+["guide", "Froid, chaleur, faim et soif", "Froid ou chaleur : Test de Résistance toutes les 4 heures, 2 en conditions extrêmes. Soif : un Test par jour. Faim : un tous les 2 jours, de plus en plus dur. Les échecs baissent tes Caractéristiques, puis te blessent.", "180", [], "exposition"],
+["guide", "Boire de l'alcool", "Test de Résistance à l'alcool après chaque verre. Chaque échec : –10 en CC, CT, Ag, Dex et Int, jusqu'à –30. Après autant d'échecs que ton Bonus d'Endurance, tu es ivre, et le MJ tire l'effet sur 1d10.", "128-129", [], "ivre alcool bière"],
+["comp", "Art", "<i>Compétence de base, Dextérité (Dex)</i><br>Créer une œuvre. Le DR donne sa qualité. Sans les bons outils, tu as un malus.", "118", [], ""],
+["comp", "Athlétisme", "<i>Compétence de base, Agilité (Ag)</i><br>Courir, sauter, te déplacer avec agilité, et tout effort physique général.", "118", [], ""],
+["comp", "Calme", "<i>Compétence de base, Force Mentale (FM)</i><br>Garder ton sang-froid et résister à ce qui te pousse à agir contre ta volonté : peur, intimidation, charme.", "118", [], ""],
+["comp", "Charme", "<i>Compétence de base, Sociabilité (Soc)</i><br>Donner une bonne opinion de toi ou de tes idées. Opposé au Calme. Tu influences jusqu'à ton Bonus de Sociabilité + DR personnes. En combat, si le MJ accepte, une cible charmée ne t'attaque pas ce Round.", "118-119", [], ""],
+["comp", "Chevaucher", "<i>Compétence de base, Agilité (Ag)</i><br>Monter un type d'animal. Un Test seulement pour l'inhabituel : course, terrain dangereux, charge.", "119", [], ""],
+["comp", "Commandement", "<i>Compétence de base, Sociabilité (Soc)</i><br>Donner des ordres à ton Bonus de Sociabilité + DR personnes. Opposé au Calme si tu n'es pas leur chef. En combat : +10 aux Tests de Psychologie de tes subalternes, ou transférer des Avantages à des alliés.", "119", [], ""],
+["comp", "Conduite d'attelage", "<i>Compétence de base, Agilité (Ag)</i><br>Conduire chariots et diligences. Un Test seulement si la route ou le temps est mauvais.", "120", [], ""],
+["comp", "Corps à corps", "<i>Compétence de base, Capacité de Combat (CC)</i><br>Frapper et parer. Chaque groupe d'armes est une Compétence à part : Base, Bagarre, Escrime, Deux mains, Hast…", "120", [], ""],
+["comp", "Crochetage", "<i>Compétence avancée, Dextérité (Dex)</i><br>Ouvrir une serrure, un Round par Test. Loquet : Accessible (+20). Porte : Intermédiaire (+0), 2 DR. Coffre : Difficile (–20), 5 DR. Porte blindée : Très difficile (–30), 10 DR. Outils de fortune : –10.", "120", [], ""],
+["comp", "Discrétion", "<i>Compétence de base, Agilité (Ag)</i><br>Te cacher et te déplacer sans être vu. Opposé à la Perception. Spécialités : rurale, souterrains, urbaine.", "121", [], ""],
+["comp", "Divertissement", "<i>Compétence de base, Sociabilité (Soc)</i><br>Chanter, jouer la comédie, raconter. Le DR dit à quel point le public accroche.", "121", [], ""],
+["comp", "Dressage", "<i>Compétence avancée, Intelligence (Int)</i><br>Entraîner un type d'animal et connaître ses capacités. En combat, opposé à la Force Mentale pour effrayer un animal de ce type.", "121", [], ""],
+["comp", "Emprise sur les animaux", "<i>Compétence de base, Force Mentale (FM)</i><br>Calmer ou influencer jusqu'à ton Bonus de Force Mentale + DR animaux. En combat, ils ne t'attaquent pas ce Round et tu gagnes 1 Avantage.", "121", [], ""],
+["comp", "Escalade", "<i>Compétence de base, Force (F)</i><br>Grimper. Pas de Test si c'est facile et que tu as le temps.", "122", [], ""],
+["comp", "Escamotage", "<i>Compétence avancée, Dextérité (Dex)</i><br>Faire les poches, cacher un objet, tricher. Opposé à la Perception.", "122", [], ""],
+["comp", "Esquive", "<i>Compétence de base, Agilité (Ag)</i><br>Éviter un coup, un piège, une chute de pierres. En combat, s'oppose à l'attaque au corps à corps.", "122", [], ""],
+["comp", "Évaluation", "<i>Compétence avancée, Intelligence (Int)</i><br>Estimer un objet rare et repérer un faux, opposé au travail du faussaire.", "122", [], ""],
+["comp", "Focalisation", "<i>Compétence avancée, Force Mentale (FM)</i><br>Attirer un Vent de Magie pour préparer un sort puissant. Chaque Vent est une spécialité.", "122", [], ""],
+["comp", "Guérison", "<i>Compétence avancée, Intelligence (Int)</i><br>Diagnostiquer, soigner ton Bonus d'Intelligence + DR Blessures (une fois par rencontre), ou retirer 1 État Hémorragique, plus 1 par DR. Un gros échec peut blesser le patient.", "122", [], ""],
+["comp", "Intimidation", "<i>Compétence de base, Force (F)</i><br>Faire céder par la menace jusqu'à ton Bonus de Force + DR personnes. Opposé au Calme. En combat, elles ont Peur de toi. Le MJ peut accepter une autre Caractéristique que la Force.", "122-123", [], ""],
+["comp", "Intuition", "<i>Compétence de base, Initiative (I)</i><br>Sentir que quelque chose cloche ou que quelqu'un ment. Opposé au Calme ou à Divertissement (Interprétation). En combat, observer donne +1 Avantage par Round, jusqu'à ton Bonus d'Intelligence.", "123", [], ""],
+["comp", "Langue", "<i>Compétence avancée, Intelligence (Int)</i><br>Parler une langue. Un Test seulement pour une idée difficile ou un dialecte. Langue (Magick) sert à lancer les sorts, Langue (Bataille) à se coordonner en plein combat.", "123-124", [], ""],
+["comp", "Marchandage", "<i>Compétence de base, Sociabilité (Soc)</i><br>Obtenir un meilleur prix, en Test opposé de Marchandage.", "125", [], ""],
+["comp", "Métier", "<i>Compétence avancée, Dextérité (Dex)</i><br>Exercer un métier. Automatique avec outils et matériel ; un Test pour aller vite, inventer ou viser la grande qualité.", "125-126", [], ""],
+["comp", "Musicien", "<i>Compétence avancée, Dextérité (Dex)</i><br>Jouer d'un instrument. Le DR donne la qualité du morceau.", "126", [], ""],
+["comp", "Natation", "<i>Compétence avancée, Force (F)</i><br>Nager. Un Test seulement si ça se complique : courant, poursuite, armure. Tu avances à la moitié de ton Mouvement.", "126", [], ""],
+["comp", "Orientation", "<i>Compétence de base, Initiative (I)</i><br>Trouver ton chemin dans la nature. Un Test si tu es perdu ou loin des routes.", "126", [], ""],
+["comp", "Pari", "<i>Compétence de base, Intelligence (Int)</i><br>Jouer et miser. Tous les joueurs font un Test, le plus haut DR gagne.", "126", [], ""],
+["comp", "Perception", "<i>Compétence de base, Initiative (I)</i><br>Remarquer avec tes sens un piège, un bruit, quelqu'un qui te suit. S'oppose à Discrétion et Escamotage.", "126", [], ""],
+["comp", "Piégeage", "<i>Compétence avancée, Dextérité (Dex)</i><br>Poser et désarmer des pièges. Le plus souvent, Test Accessible (+20) ; Test étendu pour un mécanisme complexe.", "127", [], ""],
+["comp", "Pistage", "<i>Compétence avancée, Initiative (I)</i><br>Suivre des traces difficiles, souvent en Test étendu. Sert aussi à cacher les tiennes.", "127", [], ""],
+["comp", "Prière", "<i>Compétence avancée, Sociabilité (Soc)</i><br>Invoquer ta divinité. En combat, prier donne +1 Avantage par Round réussi, jusqu'à ton Bonus de Sociabilité.", "127", [], ""],
+["comp", "Projectiles", "<i>Compétence avancée, Capacité de Tir (CT)</i><br>Tirer ou lancer. Chaque groupe d'armes est une Compétence à part : Arc, Arbalète, Poudre noire, Lancer…", "127", [], ""],
+["comp", "Ragot", "<i>Compétence de base, Sociabilité (Soc)</i><br>Glaner une information locale, plus une par DR, ou répandre une rumeur.", "127", [], ""],
+["comp", "Ramer", "<i>Compétence de base, Force (F)</i><br>Diriger une barque. Un Test en rapides ou en poursuite.", "127-128", [], ""],
+["comp", "Recherche", "<i>Compétence avancée, Intelligence (Int)</i><br>Trouver une information dans une bibliothèque, souvent en Test étendu. Demande le Talent Lire/Écrire.", "128", [], ""],
+["comp", "Représentation", "<i>Compétence avancée, Agilité (Ag)</i><br>Un art physique : acrobaties, danse, jonglage… Les acrobaties peuvent remplacer Esquive si le MJ accepte.", "128", [], ""],
+["comp", "Résistance", "<i>Compétence de base, Endurance (E)</i><br>Tenir le coup : États, poison, maladie, fatigue, conditions difficiles. Sert aussi à récupérer des Blessures.", "128", [], ""],
+["comp", "Résistance à l'alcool", "<i>Compétence de base, Endurance (E)</i><br>Boire sans perdre la tête. Un Test après chaque verre.", "128-129", [], ""],
+["comp", "Savoir", "<i>Compétence avancée, Intelligence (Int)</i><br>Connaître un domaine à fond. L'essentiel est acquis sans Test ; un Test pour un détail obscur. Peut donner 1 Avantage en combat si le MJ accepte.", "129", [], ""],
+["comp", "Signes secrets", "<i>Compétence avancée, Intelligence (Int)</i><br>Lire et laisser les marques d'un groupe : voleurs, guildes, vagabonds…", "129", [], ""],
+["comp", "Soin aux animaux", "<i>Compétence avancée, Intelligence (Int)</i><br>Soigner un animal : ton Bonus d'Intelligence + DR Blessures. En combat, repérer sa faiblesse donne +10 pour le toucher jusqu'à la fin de ton prochain tour.", "130", [], ""],
+["comp", "Subornation", "<i>Compétence de base, Sociabilité (Soc)</i><br>Savoir si quelqu'un est corruptible, et deviner son prix. Un essai de plus par DR.", "130", [], ""],
+["comp", "Survie en extérieur", "<i>Compétence de base, Intelligence (Int)</i><br>Camper, chasser, faire un feu. Réussi : nourriture et abri pour toi, plus une personne par DR. Raté : Test de Résistance ou 1 État Exténué.", "130-131", [], ""],
+["comp", "Voile", "<i>Compétence avancée, Agilité (Ag)</i><br>Manœuvrer un voilier dans des conditions difficiles, et faire de bons nœuds.", "131", [], ""],
+["talent", "Acrobaties équestres", "À cheval, tu gardes toute ton Esquive et tes Compétences de Représentation. En selle, tu peux faire ton Mouvement au début du Round.<br>+1 DR par niveau à un Test réussi : Esquive à cheval, Chevaucher (Cheval).<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "131", [], ""],
+["talent", "Affable", "+5 en Sociabilité de départ.<br><i>Un seul niveau.</i>", "131", [], ""],
+["talent", "Affinité avec les animaux", "Les animaux non dressés à attaquer restent calmes près de toi, sauf douleur, attaque ou petit à protéger.<br>+1 DR par niveau à un Test réussi : Emprise sur les animaux.<br><i>Niveaux : jusqu'à ton Bonus de Force Mentale.</i>", "132", [], ""],
+["talent", "Ambidextre", "Main secondaire : –10 au lieu de –20. Au niveau 2, aucun malus.<br><i>Jusqu'à 2 niveaux.</i>", "132", [], ""],
+["talent", "Âme pure", "Tu supportes 1 Point de Corruption de plus par niveau avant de risquer une mutation.<br><i>Niveaux : jusqu'à ton Bonus de Force Mentale.</i>", "132", [], ""],
+["talent", "Artilleur", "+1 DR par niveau pour recharger une arme à Poudre noire.<br><i>Niveaux : jusqu'à ton Bonus de Dextérité.</i>", "132", [], ""],
+["talent", "Artiste", "Tu dessines vite et bien. Art s'ajoute à toutes tes Carrières, ou coûte 5 PX de moins.<br>+1 DR par niveau à un Test réussi : Art (au choix).<br><i>Niveaux : jusqu'à ton Bonus de Dextérité.</i>", "132", [], ""],
+["talent", "Assaut féroce", "Une fois par Round, si tu touches au corps à corps, dépense 1 Avantage ou ton Mouvement pour attaquer encore.<br>+1 DR par niveau à un Test réussi : Corps à corps, pour l'attaque supplémentaire.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "132", [], ""],
+["talent", "Attirant", "Sur un Charme réussi envers eux, tu peux utiliser le chiffre des unités du dé comme DR.<br>+1 DR par niveau à un Test réussi : Charme envers ceux qui te trouvent attirant.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "132", [], ""],
+["talent", "Baratiner", "Test opposé de Charme contre Intelligence : la cible gagne 1 État Sonné, plus 1 par niveau. Elle t'écoute, ahurie, tant que tu parles. Une fois par scène.<br>+1 DR par niveau à un Test réussi : Charme pour baratiner.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "132", [], ""],
+["talent", "Battement", "Ton Action : Test de Corps à corps, l'adversaire perd 1 Avantage, plus 1 par DR. Inutile s'il est sans arme ou plus grand que toi.<br>+1 DR par niveau à un Test réussi : Corps à corps pour un Battement.<br><i>Niveaux : jusqu'à ton Bonus de Capacité de Combat.</i>", "132", [], ""],
+["talent", "Béni", "Tu peux utiliser les Bénédictions de ton dieu.<br><i>Un seul niveau.</i>", "132", [], ""],
+["talent", "Bon marcheur", "Aucun malus de Mouvement sur le terrain choisi.<br>+1 DR par niveau à un Test réussi : Athlétisme sur ce terrain.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "132", [], ""],
+["talent", "Bonnes jambes", "+1 DR par niveau pour sauter.<br><i>Niveaux : jusqu'à ton Bonus de Force.</i>", "132", [], ""],
+["talent", "Bricoleur", "Pour réparer un objet, tous les Métiers comptent comme des Compétences de base.<br>+1 DR par niveau à un Test réussi : Métier pour réparer.<br><i>Niveaux : jusqu'à ton Bonus de Dextérité.</i>", "132", [], ""],
+["talent", "Brouet", "Tu vis avec moitié moins de nourriture, et tu ne testes la faim que tous les 3 jours.<br>+1 DR par niveau à un Test réussi : Résistance à la faim.<br><i>Niveaux : jusqu'à ton Bonus d'Endurance.</i>", "132", [], ""],
+["talent", "Caïd", "Tu ignores la perte de Statut due au Talent Criminel.<br><i>Un seul niveau.</i>", "133", [], ""],
+["talent", "Cavalier émérite", "Ta monture peut faire une Action, pas seulement un Mouvement, sans Test.<br>+1 DR par niveau à un Test réussi : Chevaucher (Cheval) en combat.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "133", [], ""],
+["talent", "Chanceux", "+1 Point de Chance maximum par niveau.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "133", [], ""],
+["talent", "Charge berserk", "Quand tu charges, +1 Dégât par niveau à tes attaques de corps à corps.<br>+1 DR par niveau à un Test réussi : Corps à corps lors d'une charge.<br><i>Niveaux : jusqu'à ton Bonus de Force.</i>", "133", [], ""],
+["talent", "Chat de gouttière", "En ville, tu peux inverser les chiffres d'un Test raté si ça le fait réussir en Discrétion.<br>+1 DR par niveau à un Test réussi : Discrétion (Urbaine).<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "134", [], ""],
+["talent", "Chirurgie", "Tu peux traiter les Blessures Critiques qui demandent une Chirurgie. Opération lourde : Test étendu, avec 1d10 Blessures et 1 État Hémorragique par Test.<br>+1 DR par niveau à un Test réussi : Guérison hors combat.<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "134", [], ""],
+["talent", "Claquer le fouet", "Avec un fouet, tes animaux gagnent +1 en Mouvement quand ils courent ou fuient.<br>+1 DR par niveau à un Test réussi : Conduite d'attelage ou Chevaucher, en fuite ou en course.<br><i>Niveaux : jusqu'à ton Bonus de Dextérité.</i>", "134", [], ""],
+["talent", "Combat déloyal", "+1 Dégât par niveau en Bagarre.<br>+1 DR par niveau à un Test réussi : Corps à corps (Bagarre).<br><i>Niveaux : jusqu'à ton Bonus de Capacité de Combat.</i>", "134", [], ""],
+["talent", "Combat instinctif", "+10 par niveau à ton Initiative, seulement pour l'ordre du combat.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "134", [], ""],
+["talent", "Combattant au contact", "Aucun malus contre une arme plus longue que la tienne.<br>+1 DR par niveau à un Test réussi : Corps à corps au contact.<br><i>Niveaux : jusqu'à ton Bonus de Dextérité.</i>", "134", [], ""],
+["talent", "Combattant en espace clos", "Aucun malus en espace étroit, et tu peux toujours y esquiver.<br>+1 DR par niveau à un Test réussi : Esquive en espace clos.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "134", [], ""],
+["talent", "Concocter", "Tu fabriques potions et décoctions sans atelier, une fois par période entre deux aventures.<br>+1 DR par niveau à un Test réussi : Savoir (Apothicaire).<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "134", [], ""],
+["talent", "Contorsionniste", "Tu te glisses dans des endroits improbables.<br>+1 DR par niveau à un Test réussi : Représentation et Agilité pour te contorsionner.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "134", [], ""],
+["talent", "Contrôle de la Frénésie", "À la fin du Round, un Test de Calme réussi met fin à ta Frénésie.<br>+1 DR par niveau à un Test réussi : Corps à corps en Frénésie.<br><i>Niveaux : jusqu'à ton Bonus de Force Mentale.</i>", "134", [], ""],
+["talent", "Coopératif", "Sur un Test social réussi envers quelqu'un de plus haut Statut, tu peux utiliser le chiffre des unités du dé comme DR.<br>+1 DR par niveau à un Test réussi : Tests sociaux envers un supérieur.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "134", [], ""],
+["talent", "Costaud", "+2 Points d'Encombrement par niveau.<br>+1 DR par niveau à un Test réussi : Force pour soulever.<br><i>Niveaux : jusqu'à ton Bonus de Force.</i>", "134", [], ""],
+["talent", "Coup puissant", "+1 Dégât par niveau avec une arme de corps à corps.<br><i>Niveaux : jusqu'à ton Bonus de Force.</i>", "135", [], ""],
+["talent", "Criminel", "Tu gagnes plus d'argent, mais les gens honnêtes te voient d'un Statut inférieur et la garde se méfie.<br><i>Sans limite de niveaux.</i>", "135", [], ""],
+["talent", "Désarmer", "Ton Action : Test opposé de Corps à corps, l'adversaire perd son arme. Avec 6 DR d'écart, tu l'attrapes. Inutile s'il est sans arme ou plus grand que toi.<br>+1 DR par niveau à un Test réussi : Corps à corps pour désarmer.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "135", [], ""],
+["talent", "Destinée", "Ta mort a été prédite. Si tu meurs ainsi, ton prochain personnage reçoit la moitié de tes PX.<br><i>Un seul niveau.</i>", "135", [], ""],
+["talent", "Détection d'artefact", "En touchant un objet magique, un Test d'Intuition te dit qu'il l'est, plus une de ses règles par DR.<br>+1 DR par niveau à un Test réussi : Intuition sur un objet magique.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "135", [], ""],
+["talent", "Déterminé", "Quand tu charges, +1 par niveau à ton Bonus de Force.<br><i>Niveaux : jusqu'à ton Bonus de Force.</i>", "135", [], ""],
+["talent", "Diction instinctive", "Un double réussi en incantant ne cause pas d'Incantation Imparfaite.<br>+1 DR par niveau à un Test réussi : Langue (Magick) pour incanter.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "135", [], ""],
+["talent", "Discret", "Pour suivre quelqu'un, un seul Test : Perception ou Discrétion, le meilleur des deux.<br>+1 DR par niveau à un Test réussi : Filature.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "136", [], ""],
+["talent", "Distraire", "Ton Mouvement : Test opposé d'Athlétisme contre Calme. L'adversaire ne gagne plus d'Avantage jusqu'à la fin du prochain Round.<br>+1 DR par niveau à un Test réussi : Athlétisme pour distraire.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "136", [], ""],
+["talent", "Doigts de fée", "+5 en Dextérité de départ.<br><i>Un seul niveau.</i>", "136", [], ""],
+["talent", "Doué en calcul", "Tu calcules de tête : tu peux te servir d'une calculatrice.<br>+1 DR par niveau à un Test réussi : Évaluation, Pari.<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "136", [], ""],
+["talent", "Dur à cuire", "Ton Bonus d'Endurance s'ajoute à tes Blessures maximum, à chaque niveau.<br><i>Niveaux : jusqu'à ton Bonus d'Endurance.</i>", "136", [], ""],
+["talent", "Effraction", "+1 Dégât par niveau contre les portes, coffres et autres objets.<br>+1 DR par niveau à un Test réussi : Corps à corps pour briser un objet.<br><i>Niveaux : jusqu'à ton Bonus de Force.</i>", "136", [], ""],
+["talent", "Effrayant", "Si tu le veux, tu causes la Peur (1), +1 par niveau supplémentaire.<br><i>Niveaux : jusqu'à ton Bonus de Force.</i>", "136", [], ""],
+["talent", "Endurci", "Tu ignores la Blessure perdue par 1 État Hémorragique par niveau.<br><i>Niveaux : jusqu'à ton Bonus d'Endurance.</i>", "136", [], ""],
+["talent", "Ergoteur", "Sur un débat réussi, tu peux utiliser le chiffre des unités du dé comme DR.<br>+1 DR par niveau à un Test réussi : Charme pour débattre.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "136", [], ""],
+["talent", "Escroquer", "Quand tu gagnes de l'argent, un Test opposé d'Intelligence permet d'en détourner en plus. Un gros échec te fait repérer.<br>+1 DR par niveau à un Test réussi : Intelligence pour escroquer.<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "136", [], ""],
+["talent", "Exaltant", "À la guerre, ton Commandement touche bien plus de soldats : 5 fois plus au niveau 1, 10 fois au niveau 2, 20 fois au niveau 3…<br>+1 DR par niveau à un Test réussi : Commandement à la guerre.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "136", [], ""],
+["talent", "Faire la manche", "Tu mendies toutes les demi-heures au lieu de toutes les heures.<br>+1 DR par niveau à un Test réussi : Charme pour mendier.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "137", [], ""],
+["talent", "Feinte", "Ton Action : Test opposé d'Escrime contre Corps à corps. Réussi, ces DR s'ajoutent à ta prochaine attaque contre lui, avant la fin du prochain Round.<br>+1 DR par niveau à un Test réussi : Corps à corps (Escrime) pour feinter.<br><i>Niveaux : jusqu'à ton Bonus de Capacité de Combat.</i>", "137", [], ""],
+["talent", "Ferveur ardente", "Quand tu défends ta cause en public, ta Sociabilité compte double pour le nombre de personnes touchées.<br>+1 DR par niveau à un Test réussi : Charme pour défendre ta cause.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "137", [], ""],
+["talent", "Flagellant", "Chaque jour, tu te fais perdre 1 Blessure par niveau en priant. Tu entres alors en Frénésie sans Test. Sinon, ni Résilience ni Détermination.<br>+1 DR par niveau à un Test réussi : Résister au Chaos.<br><i>Niveaux : jusqu'à ton Bonus d'Endurance.</i>", "137", [], ""],
+["talent", "Flairer les ennuis", "Un Test d'Intuition repère ceux qui te veulent du mal. S'ils attaquent, tu n'es pas Surpris.<br>+1 DR par niveau à un Test réussi : Repérer les fauteurs de troubles.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "137", [], ""],
+["talent", "Frappe assommante", "Viser la tête avec une arme Assommante ne donne aucun malus. Toute arme improvisée compte comme Assommante.<br>+1 DR par niveau à un Test réussi : Corps à corps pour assommer.<br><i>Niveaux : jusqu'à ton Bonus de Capacité de Combat.</i>", "137", [], ""],
+["talent", "Frappe blessante", "+1 Blessure par niveau quand tu causes une Blessure Critique.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "137", [], ""],
+["talent", "Frappe précise", "Tu peux déplacer la localisation touchée de 10 par niveau, en plus ou en moins.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "137", [], ""],
+["talent", "Frappe réactive", "Quand on te charge, un Test d'Initiative te donne une attaque gratuite tout de suite. Une fois par niveau et par Round.<br>+1 DR par niveau à un Test réussi : Initiative pour ce Talent.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "137", [], ""],
+["talent", "Frénésie", "Tu peux entrer en Frénésie.<br><i>Un seul niveau.</i>", "137", [], ""],
+["talent", "Fuite !", "+1 en Mouvement quand tu fuis.<br>+1 DR par niveau à un Test réussi : Athlétisme en fuyant.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "137", [], ""],
+["talent", "Grand orateur", "+1 DR par niveau en Charme devant une foule.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "137", [], ""],
+["talent", "Grimpeur", "Tu grimpes même sur du lisse, sans malus dû à la surface.<br>+1 DR par niveau à un Test réussi : Escalade.<br><i>Niveaux : jusqu'à ton Bonus de Force.</i>", "137-138", [], ""],
+["talent", "Guerrier né", "+5 en Capacité de Combat de départ.<br><i>Un seul niveau.</i>", "138", [], ""],
+["talent", "Guide fluvial", "Sur une rivière dangereuse, tu réussis d'office les Tests plus faciles que Complexe (–10).<br>+1 DR par niveau à un Test réussi : Savoir sur les rivières.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "138", [], ""],
+["talent", "Haine", "Tu hais un groupe, un de plus par niveau.<br>+1 DR par niveau à un Test réussi : Force Mentale contre ce groupe.<br><i>Niveaux : jusqu'à ton Bonus de Force Mentale.</i>", "138", [], ""],
+["talent", "Haine sacrée", "+1 Dégât par niveau avec tes Miracles.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "138", [], ""],
+["talent", "Harmonisation aethyrique", "Un double réussi en focalisant ne cause pas d'Incantation Imparfaite.<br>+1 DR par niveau à un Test réussi : Focalisation.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "138", [], ""],
+["talent", "Identité secrète", "Bien habillé, tu utilises le Statut d'une autre Carrière. Une identité par niveau.<br>+1 DR par niveau à un Test réussi : Divertissement (Interprétation) pour la tenir.<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "138", [], ""],
+["talent", "Imitation", "Après une journée d'écoute, un Test d'Initiative te fait copier un accent à la perfection.<br>+1 DR par niveau à un Test réussi : Divertissement (Interprétation) avec accent.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "138", [], ""],
+["talent", "Imperturbable", "+5 en Force Mentale de départ.<br><i>Un seul niveau.</i>", "138", [], ""],
+["talent", "Impitoyable", "Quand tu te désengages avec tes Avantages, tu en gardes 1 par niveau, et tu peux le faire même en ayant moins que l'adversaire.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "138", [], ""],
+["talent", "Inébranlable", "Tu ne testes la panique des tirs que si tu es blessé, pas si tu es seulement visé.<br>+1 DR par niveau à un Test réussi : Calme face à la Poudre noire.<br><i>Niveaux : jusqu'à ton Bonus de Force Mentale.</i>", "138", [], ""],
+["talent", "Infatigable", "+1 DR par niveau aux Tests opposés de Force, et +1 Point d'Encombrement par niveau.<br>+1 DR par niveau à un Test réussi : Ramer et Natation.<br><i>Niveaux : jusqu'à ton Bonus de Force.</i>", "138", [], ""],
+["talent", "Insignifiant", "Les gens de Statut supérieur ne te remarquent pas, et ne gagnent pas d'Avantage en te battant.<br>+1 DR par niveau à un Test réussi : Discrétion à la vue de tous.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "138", [], ""],
+["talent", "Intrigant", "Une fois par séance, pose au MJ une question sur une intrigue politique ou sociale.<br>+1 DR par niveau à un Test réussi : Intelligence pour ce Talent.<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "138", [], ""],
+["talent", "Invocation", "Tu peux accomplir un Miracle de ton dieu. Les suivants coûtent 100 PX par Miracle déjà connu.<br><i>Un seul niveau.</i>", "138", [], ""],
+["talent", "Lecture rapide", "En Recherche, tu peux inverser les chiffres d'un Test raté si ça le fait réussir.<br>+1 DR par niveau à un Test réussi : Recherche et Langue, si la vitesse compte.<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "138-139", [], ""],
+["talent", "Linguistique", "Après un mois d'écoute, un Test d'Intelligence fait de cette langue une Compétence de base. Pas pour le Magick.<br>+1 DR par niveau à un Test réussi : Langue.<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "139", [], ""],
+["talent", "Lire/Écrire", "Tu lis et écris toutes les langues que tu parles.<br><i>Un seul niveau.</i>", "139", [], ""],
+["talent", "Lire sur les lèvres", "Si tu vois sa bouche, un Test de Perception te dit ce qu'il raconte.<br>+1 DR par niveau à un Test réussi : Perception pour ce Talent.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "139", [], ""],
+["talent", "Loup de mer", "En mer, tu ignores les malus de la météo et du roulis. Tu comptes comme deux marins.<br>+1 DR par niveau à un Test réussi : Voile en mer.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "139", [], ""],
+["talent", "Mâchoires d'acier", "Quand tu gagnes des États Sonné, un Test de Résistance en ignore 1, plus 1 par DR.<br>+1 DR par niveau à un Test réussi : Résistance contre Sonné.<br><i>Niveaux : jusqu'à ton Bonus d'Endurance.</i>", "139", [], ""],
+["talent", "Mage de guerre", "À ton tour, un sort de NI 5 ou moins sans dépenser ton Action. C'est alors ton seul sort du tour.<br><i>Un seul niveau.</i>", "139", [], ""],
+["talent", "Magie des Arcanes", "Tu connais un domaine de magie et peux en apprendre les sorts : 100 PX chacun jusqu'à ton Bonus d'Intelligence, puis 200, 300…<br><i>Un seul niveau.</i>", "140", [], ""],
+["talent", "Magie du Chaos", "Un sort de ton dieu du Chaos par niveau, avec 1 Point de Corruption à chaque fois.<br><i>Sans limite de niveaux.</i>", "140", [], ""],
+["talent", "Magie mineure", "Tu connais autant de Sorts mineurs que ton Bonus de Force Mentale. Les suivants coûtent 50 PX, puis 100, 150…<br><i>Un seul niveau.</i>", "140", [], ""],
+["talent", "Magnum opus", "Tu crées une œuvre unique avec ton Métier. Elle impressionne et vaut au moins dix fois le prix normal.<br><i>Sans limite de niveaux.</i>", "140", [], ""],
+["talent", "Mains agiles", "On ne remarque tes tours que si on te surveille déjà. +10 par niveau pour simplement toucher quelqu'un.<br>+1 DR par niveau à un Test réussi : Escamotage, Bagarre pour toucher.<br><i>Niveaux : jusqu'à ton Bonus de Dextérité.</i>", "140", [], ""],
+["talent", "Maître artisan", "Ce Métier s'ajoute à toutes tes Carrières, ou coûte 5 PX de moins.<br>+1 DR par niveau à un Test réussi : Métier (au choix).<br><i>Niveaux : jusqu'à ton Bonus de Dextérité.</i>", "140", [], ""],
+["talent", "Maître en déguisement", "Tu te fais passer pour un autre par la posture et les vêtements, sans matériel.<br>+1 DR par niveau à un Test réussi : Divertissement (Interprétation) déguisé.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "140", [], ""],
+["talent", "Maîtrise des dés", "Sur un succès aux dés, tu peux utiliser le chiffre des unités du dé comme DR.<br>+1 DR par niveau à un Test réussi : Pari et Escamotage aux dés.<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "140", [], ""],
+["talent", "Maîtrise du combat", "Tu comptes comme une personne de plus par niveau quand ton camp est en infériorité numérique.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "140", [], ""],
+["talent", "Maniement de deux armes", "Une seule Action pour deux attaques. Si la première touche, la seconde utilise le même jet, inversé, avec le malus de main secondaire. Tes défenses ont –10 jusqu'à ton prochain tour. Avantage seulement si les deux touchent.<br>+1 DR par niveau à un Test réussi : Corps à corps ou Projectiles à deux armes.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "140", [], ""],
+["talent", "Marinier", "Aucun malus sur un bateau de rivière qui tangue. Tu comptes comme deux bateliers.<br>+1 DR par niveau à un Test réussi : Voile en rivière.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "140", [], ""],
+["talent", "Menaçant", "+1 DR par niveau en Intimidation.<br>+1 DR par niveau à un Test réussi : Intimidation.<br><i>Niveaux : jusqu'à ton Bonus de Force.</i>", "140", [], ""],
+["talent", "Menteur", "On ne peut pas opposer son Intuition à tes mensonges.<br>+1 DR par niveau à un Test réussi : Charme pour mentir.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "141", [], ""],
+["talent", "Nageur endurant", "+1 par niveau à ton Bonus d'Endurance pour retenir ton souffle.<br>+1 DR par niveau à un Test réussi : Natation.<br><i>Niveaux : jusqu'à ton Bonus de Force.</i>", "141", [], ""],
+["talent", "Nanti", "+1 couronne d'or par niveau quand tu gagnes de l'argent.<br><i>Sans limite de niveaux.</i>", "141", [], ""],
+["talent", "Négociateur", "10 % de mieux sur les prix que tu marchandes.<br>+1 DR par niveau à un Test réussi : Marchandage.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "141", [], ""],
+["talent", "Noblesse", "Bien habillé, tu as toujours un Statut supérieur, sauf face à un autre noble.<br>+1 DR par niveau à un Test réussi : Tests influencés par ton Statut.<br><i>Un seul niveau.</i>", "141", [], ""],
+["talent", "Noctambule", "En Résistance à l'alcool, tu peux inverser les chiffres d'un Test raté si ça le fait réussir.<br>+1 DR par niveau à un Test réussi : Charme et Ragot en fête, Résistance à l'alcool.<br><i>Niveaux : jusqu'à ton Bonus d'Endurance.</i>", "141", [], ""],
+["talent", "Nomade", "Dans la nature, on ne te repère que si on te cherche.<br>+1 DR par niveau à un Test réussi : Discrétion en nature.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "141", [], ""],
+["talent", "Numismate", "Tu connais la valeur d'une pièce sans Test, et tu repères une fausse avec un simple Test.<br>+1 DR par niveau à un Test réussi : Évaluation de pièces.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "142", [], ""],
+["talent", "Obstiné", "+1 Point de Détermination maximum par niveau.<br><i>Niveaux : jusqu'à ton Bonus de Force Mentale.</i>", "142", [], ""],
+["talent", "Œil du chasseur", "En région giboyeuse, tu nourris sans Test toi et 1 personne par niveau.<br>+1 DR par niveau à un Test réussi : Traquer du gibier.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "142", [], ""],
+["talent", "Orateur", "En public, ton Charme touche plus de monde : 5 fois plus au niveau 1, 10 fois au niveau 2, 20 fois au niveau 3…<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "142", [], ""],
+["talent", "Oreille absolue", "Tu reconnais et reproduis une note sans Test. Le Chant s'ajoute à toutes tes Carrières, ou coûte 5 PX de moins.<br>+1 DR par niveau à un Test réussi : Chant, langues tonales.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "142", [], ""],
+["talent", "Pansement de fortune", "Avec des bandages, tu peux inverser les chiffres d'un Test raté si ça le fait réussir en Guérison, avec +1 DR au plus.<br>+1 DR par niveau à un Test réussi : Guérison en combat.<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "142", [], ""],
+["talent", "Pas de côté", "Si ton Esquive gagne, tu te déplaces de 2 mètres et tu n'es plus Engagé, sans attaque gratuite contre toi.<br>+1 DR par niveau à un Test réussi : Esquive pour ce Talent.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "142", [], ""],
+["talent", "Pêcheur", "En une heure ou deux, tu nourris sans Test toi et 1 personne par niveau.<br>+1 DR par niveau à un Test réussi : Pêche.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "143", [], ""],
+["talent", "Perception de la Magie", "Un Test d'Intuition Accessible (+20) te dit si quelqu'un lance des sorts. Avec +6 DR, tu connais aussi son Vent.<br>+1 DR par niveau à un Test réussi : Intuition pour repérer un sorcier.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "143", [], ""],
+["talent", "Persévérant", "Tes Tests de Résistance réussis contre une épreuve durent deux fois plus longtemps.<br>+1 DR par niveau à un Test réussi : Résistance aux épreuves.<br><i>Niveaux : jusqu'à ton Bonus d'Endurance.</i>", "143", [], ""],
+["talent", "Perspicace", "+5 en Intelligence de départ.<br><i>Un seul niveau.</i>", "143", [], ""],
+["talent", "Petit", "Tu es de Taille Petite.<br><i>Un seul niveau.</i>", "143", [], ""],
+["talent", "Pharmacologie", "En Métier (Apothicaire), tu peux inverser les chiffres d'un Test raté si ça le fait réussir.<br>+1 DR par niveau à un Test réussi : Métier (Apothicaire).<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "143", [], ""],
+["talent", "Pied marin", "Pas de mal de mer en temps normal, et aucun malus dans une tempête.<br>+1 DR par niveau à un Test réussi : Résister au mal de mer.<br><i>Niveaux : jusqu'à ton Bonus d'Endurance.</i>", "143", [], ""],
+["talent", "Pilote", "En eaux dangereuses, tu peux inverser les chiffres d'un Test raté si ça le fait réussir, avec +1 DR au plus.<br>+1 DR par niveau à un Test réussi : Ramer ou Voile en eaux dangereuses.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "143", [], ""],
+["talent", "Porte-bouclier", "Si tu perds un Test opposé en te défendant au bouclier, tu gagnes 1 Avantage par niveau.<br>+1 DR par niveau à un Test réussi : Défendre au bouclier.<br><i>Niveaux : jusqu'à ton Bonus de Force.</i>", "143", [], ""],
+["talent", "Présence imposante", "Les gens de Statut inférieur ne peuvent pas résister à ton Commandement. Les ennemis, si.<br>+1 DR par niveau à un Test réussi : Commandement.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "143", [], ""],
+["talent", "Prévoyant", "Une fois par niveau et par séance, tu sors de ton sac un petit objet crédible, dont tu paies le prix.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "143-144", [], ""],
+["talent", "Rat d'égout", "Sous terre, on ne te repère que si on te cherche.<br>+1 DR par niveau à un Test réussi : Discrétion en souterrain.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "144", [], ""],
+["talent", "Rechargement rapide", "+1 DR par niveau pour recharger une arme à distance.<br><i>Niveaux : jusqu'à ton Bonus de Dextérité.</i>", "144", [], ""],
+["talent", "Réflexes foudroyants", "+5 en Agilité de départ.<br><i>Un seul niveau.</i>", "144", [], ""],
+["talent", "Renversement", "Si tu gagnes le Test opposé, prends tous les Avantages de l'adversaire au lieu d'en gagner 1. Dans ce cas, aucun Dégât.<br>+1 DR par niveau à un Test réussi : Corps à corps en défense.<br><i>Niveaux : jusqu'à ton Bonus de Capacité de Combat.</i>", "144", [], ""],
+["talent", "Résistance (Menace)", "À chaque séance, tu réussis d'office le premier Test contre la menace choisie (Magie, Poison, Maladie, Mutation…).<br>+1 DR par niveau à un Test réussi : Résister à cette menace.<br><i>Niveaux : jusqu'à ton Bonus d'Endurance.</i>", "144", [], ""],
+["talent", "Riposte", "Avec une arme Rapide, tu infliges tes Dégâts quand tu gagnes en défense. Une fois par niveau et par Round.<br>+1 DR par niveau à un Test réussi : Corps à corps en défense.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "144", [], ""],
+["talent", "Robuste", "–1 Dégât subi par niveau, même contre ce qui ignore tout. Toujours 1 Blessure minimum.<br><i>Niveaux : jusqu'à ton Bonus d'Endurance.</i>", "144", [], ""],
+["talent", "Saut carpé", "Quand tu te retrouves À Terre, un Test d'Athlétisme te remet debout tout de suite.<br><i>Un seul niveau.</i>", "144", [], ""],
+["talent", "Savant", "Dans ton domaine, tu connais sans Test 1 information juste par niveau.<br>+1 DR par niveau à un Test réussi : Savoir (au choix).<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "144", [], ""],
+["talent", "Savoir-vivre", "Tu te fonds dans un milieu : nobles, criminels, soldats, érudits…<br>+1 DR par niveau à un Test réussi : Charme et Ragot avec ce groupe.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "144", [], ""],
+["talent", "Sens de l'orientation", "Tu sais toujours où est le nord.<br>+1 DR par niveau à un Test réussi : Orientation.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "145", [], ""],
+["talent", "Sixième sens", "Le MJ peut te prévenir d'un danger. Un Test d'Intuition t'évite d'être Surpris.<br>+1 DR par niveau à un Test réussi : Intuition pour ce Talent.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "145", [], ""],
+["talent", "Sociable", "En Ragot, tu peux inverser les chiffres d'un Test raté si ça le fait réussir.<br>+1 DR par niveau à un Test réussi : Ragot avec les voyageurs.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "145", [], ""],
+["talent", "Sorcier !", "Magicien autodidacte. Un Point de Résilience te fait lancer et apprendre un sort de n'importe quel domaine, une fois par niveau.<br><i>Niveaux : jusqu'à ton Bonus de Force Mentale.</i>", "145", [], ""],
+["talent", "Souplesse féline", "Test d'Athlétisme quand tu tombes : 1 mètre de moins, plus 1 par DR.<br>+1 DR par niveau à un Test réussi : Athlétisme en tombant.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "145", [], ""],
+["talent", "Sprinter", "+1 en Mouvement quand tu cours.<br>+1 DR par niveau à un Test réussi : Athlétisme pour courir.<br><i>Niveaux : jusqu'à ton Bonus de Force.</i>", "145", [], ""],
+["talent", "Studieux", "En Recherche, tu peux inverser les chiffres d'un Test raté si ça le fait réussir.<br>+1 DR par niveau à un Test réussi : Recherche.<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "145", [], ""],
+["talent", "Suborneur", "Les pots-de-vin coûtent 10 % de moins par niveau.<br>+1 DR par niveau à un Test réussi : Subornation.<br><i>Niveaux : jusqu'à ton Bonus de Sociabilité.</i>", "145-146", [], ""],
+["talent", "Tireur d'élite", "Aucun modificateur dû à la taille de la cible quand tu tires.<br><i>Un seul niveau.</i>", "146", [], ""],
+["talent", "Tireur de précision", "+5 en Capacité de Tir de départ.<br><i>Un seul niveau.</i>", "146", [], ""],
+["talent", "Tireur embusqué", "Aucun malus à longue portée, la moitié à portée extrême.<br>+1 DR par niveau à un Test réussi : Tirs à longue et extrême portée.<br><i>Jusqu'à 4 niveaux.</i>", "146", [], ""],
+["talent", "Tir mortel", "À distance, tu choisis la localisation touchée.<br><i>Un seul niveau.</i>", "146", [], ""],
+["talent", "Tir précis", "+1 Dégât par niveau avec une arme à distance.<br><i>Niveaux : jusqu'à ton Bonus de Capacité de Tir.</i>", "146", [], ""],
+["talent", "Tir rapide", "Arme chargée, tu tires avant tout le monde. Ça coûte l'Action et le Mouvement de ton prochain tour.<br>+1 DR par niveau à un Test réussi : Projectiles pour un Tir rapide.<br><i>Niveaux : jusqu'à ton Bonus d'Agilité.</i>", "146", [], ""],
+["talent", "Tir sûr", "Tes tirs ignorent 1 PA par niveau.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "146", [], ""],
+["talent", "Tour des souvenirs", "Tu retiens parfaitement une série aussi longue que ton Intelligence. +20 à +60 en Pari selon le jeu.<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "146", [], ""],
+["talent", "Trappeur", "Tu peux repérer les pièges sans avoir à le demander.<br>+1 DR par niveau à un Test réussi : Perception des pièges, Piégeage.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "146", [], ""],
+["talent", "Travailleur qualifié", "1 DR de moins à atteindre par niveau dans les Tests étendus de ce Métier.<br>+1 DR par niveau à un Test réussi : Tests étendus de ce Métier.<br><i>Niveaux : jusqu'à ton Bonus de Dextérité.</i>", "146", [], ""],
+["talent", "Très fort", "+5 en Force de départ.<br><i>Un seul niveau.</i>", "146", [], ""],
+["talent", "Très résistant", "+5 en Endurance de départ.<br><i>Un seul niveau.</i>", "146", [], ""],
+["talent", "Tricheur", "Sur un succès aux cartes, tu peux utiliser le chiffre des unités du dé comme DR.<br>+1 DR par niveau à un Test réussi : Pari et Escamotage aux cartes.<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "146", [], ""],
+["talent", "Tueur", "Pour les Dégâts, le Bonus d'Endurance de l'adversaire remplace ton Bonus de Force s'il est plus haut. Critique contre plus grand que toi : Dégâts multipliés par l'écart de Taille.<br><i>Un seul niveau.</i>", "146", [], ""],
+["talent", "Véloce", "+1 en Mouvement.<br><i>Un seul niveau.</i>", "146", [], ""],
+["talent", "Vigilance", "Un Test de Perception Intermédiaire (+0) t'évite d'être Surpris.<br>+1 DR par niveau à un Test réussi : Perception en mêlée.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "146", [], ""],
+["talent", "Vision nocturne", "Avec un peu de lumière, tu vois à 20 mètres par niveau.<br>+1 DR par niveau à un Test réussi : Perception par faible lumière.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "146", [], ""],
+["talent", "Visions sacrées", "Tu reconnais un sol sacré, et un Test d'Intuition peut t'y donner une vision.<br>+1 DR par niveau à un Test réussi : Intuition en lieu sacré.<br><i>Niveaux : jusqu'à ton Bonus d'Initiative.</i>", "146", [], ""],
+["talent", "Vivacité", "+5 en Initiative de départ.<br><i>Un seul niveau.</i>", "146", [], ""],
+["talent", "Volonté de fer", "L'Intimidation ne te fait pas peur et ne t'empêche pas de t'opposer.<br>+1 DR par niveau à un Test réussi : Calme contre Intimidation.<br><i>Niveaux : jusqu'à ton Bonus de Force Mentale.</i>", "146", [], ""],
+["talent", "Voyageur aguerri", "Savoir (Région) s'ajoute à toutes tes Carrières, ou coûte 5 PX de moins.<br>+1 DR par niveau à un Test réussi : Particularités locales.<br><i>Niveaux : jusqu'à ton Bonus d'Intelligence.</i>", "146", [], ""]];
 const TRAITS=[["À distance", "Attaque à distance. Le premier chiffre donne les Dégâts, Force comprise, celui entre parenthèses la portée en mètres.", 338], ["À Sang-froid", "Lente à réagir : elle peut inverser ses Tests de Force Mentale ratés.", 338, ["À sang-froid"]], ["Affamé", "Dès qu'elle tue ou neutralise quelqu'un, ou trouve un cadavre frais : Test de Force Mentale Accessible (+20), ou elle s'arrête pour manger et perd sa prochaine Action et son prochain Mouvement.", 338], ["Amphibie", "Nage à sa pleine vitesse de Mouvement et ajoute son Bonus d'Agilité au DR en Natation.", 338], ["Arboricole", "En forêt, ajoute son Bonus d'Agilité au DR en Escalade et en Discrétion.", 338], ["Arme", "Arme de Corps à corps, griffes ou dents. Le chiffre donne les Dégâts, Force déjà comprise.", 338], ["Armure", "Peau épaisse ou protection : autant de PA que l'indice, sur toutes les localisations.", 338, ["Peau"]], ["Attaque caudale", "À son tour, une Attaque gratuite avec la queue pour 1 Avantage. Une cible plus petite qui perd des Blessures est aussi mise À Terre.", 339], ["Belliqueux", "Tant qu'elle a plus d'Avantages que son adversaire, elle est immunisée à la Psychologie.", 339], ["Béni", "Peut accorder les Bénédictions de la divinité indiquée.", 339], ["Bestial", "Sans raison ni langage. Ne se défend qu'avec Esquive. Touchée par le feu, elle gagne 1 État Brisé. Elle fuit après avoir perdu plus de la moitié de ses Blessures, sauf acculée, Territoriale ou protégeant son petit : elle entre alors en Frénésie.", 339], ["Bond", "Double son Mouvement quand elle Charge ou Court, et passe par-dessus terrains et personnages.", 339], ["Brutal", "Profil modifié : –1 en Mouvement, –10 en Agilité, +10 en Force et en Endurance.", 339], ["Champion", "Quand elle gagne le Test opposé en se défendant au Corps à corps, elle inflige ses Dégâts comme si elle attaquait.", 339], ["Constricteur", "Chaque coup réussi donne 1 État Empêtré, et elle peut enchaîner sur une Empoignade.", 339], ["Coriace", "Profil modifié : +10 en Endurance et en Force Mentale.", 339], ["Cornes", "Quand elle gagne un Avantage en Chargeant, elle a une Attaque gratuite de cornes. L'indice donne les Dégâts, Force comprise.", 339], ["Corruption (Trait)", "Souillée par le Chaos : la côtoyer expose à la Corruption, au degré indiqué.", 339], ["Corruption mentale", "Son esprit est atteint : tire son effet sur le tableau de la page 185.", 339], ["Démoniaque", "Après chaque coup reçu, lance 1d10 : si le résultat atteint l'indice, le coup est ignoré, même un Critique. À 0 Blessure, elle quitte ce monde. Ses attaques sont magiques.", 339], ["Dressé", "Animal entraîné. Dompté : ignore Bestial. Guerre : +10 en CC et ne craint plus le bruit. Magie : ne craint plus la magie. Garder : devient Territorial. Monture : accepte un cavalier. Trait : tire un véhicule. Rapporter, Divertir, Revenir : ce que leur nom indique.", 339], ["Effrayé", "Ressent la Peur (indice 0) devant la cible indiquée.", 339, ["Craintif"]], ["Élite", "Profil modifié : +20 en CC, CT et Force Mentale.", 339], ["Endurant", "Gagne autant de Blessures que son Bonus d'Endurance, avant l'effet de la Taille.", 339], ["Éthéré", "Immatérielle : traverse les objets, et seules les attaques magiques la blessent.", 339], ["Étreinte glaciale", "Pour 2 Avantages et son Action : Test opposé de Corps à corps contre Corps à corps ou Esquive. Réussi, la cible perd 1d10 + DR Blessures, sans Endurance ni PA. Attaque magique.", 339], ["Fabriqué", "Créature animée par magie, sans Int, FM ni Soc : ces Tests sont réussis d'office. Sans maître, elle erre. Ses attaques sont magiques.", 339], ["Foulée", "Son Mouvement de Course est multiplié par 1,5.", 339], ["Furtif", "Ajoute son Bonus d'Agilité au DR en Discrétion.", 339], ["Grand", "Profil modifié : +10 en Force et en Endurance, –5 en Agilité.", 339], ["Grimpant", "Se déplace à pleine vitesse sur les murs et les plafonds, et réussit d'office en Escalade.", 339], ["Hurlement fantomatique", "Dépense tous ses Avantages (2 minimum), sans utiliser son Action. Tous les vivants à portée (son Initiative en mètres) perdent 1d10 Blessures sans Endurance ni PA, gagnent 3 États Assourdi, et font un Test de Résistance Accessible (+20) ou gagnent 1 État Brisé.", 339], ["Immunité", "Ignore tous les Dégâts du type indiqué, Critiques compris.", 339], ["Immunité Psychologique", "Rien ne lui fait peur : elle ignore les règles de Psychologie.", 340], ["Increvable", "Se remet de toute Blessure Critique non mortelle si on rattache les morceaux. Même morte et recollée, elle tente un Test de Résistance (6 DR) à chaque Round, pendant autant de Rounds que son Bonus d'Endurance, pour revenir avec 1 Blessure.", 340], ["Infecté", "Qui perd des Blessures à cause d'elle fait un Test de Résistance Facile (+40), ou attrape une Blessure Purulente (p. 186).", 340], ["Infravision", "Voit dans le noir comme en plein jour.", 340], ["Insensible à la douleur", "Ignore les pénalités des Blessures Critiques, sauf les amputations. Les États s'appliquent normalement.", 340], ["Instable", "Si elle finit le Round Engagée avec un adversaire qui a plus d'Avantages, elle perd autant de Blessures que l'écart. Si elle était déjà à 0, elle est détruite.", 340], ["Intelligent", "Profil modifié : +20 en Intelligence, +10 en Initiative.", 340], ["Lanceur de Sorts", "Peut lancer les sorts du domaine indiqué entre parenthèses.", 340], ["Langue préhensile", "À son tour, une Attaque gratuite à distance pour 1 Avantage. Touchée, la cible gagne 1 État Empêtré et, si elle est plus petite, elle est tirée jusqu'à la créature.", 340], ["Limicole", "Se déplace sans pénalité dans les marais.", 341], ["Magique", "Toutes ses attaques comptent comme magiques.", 341], ["Maladie", "Porteuse de la maladie indiquée : un Test permet d'éviter de l'attraper (p. 186).", 341], ["Meneur", "Profil modifié : +10 en Sociabilité et en Force Mentale.", 341], ["Miracles", "Peut accomplir les Miracles de la divinité indiquée.", 341], ["Morsure", "À son tour, une Attaque gratuite pour 1 Avantage. L'indice donne les Dégâts, Force comprise.", 341], ["Mort-vivant", "Ni vivante ni morte : ni air, ni eau, ni nourriture. Certains sorts et Miracles ne touchent que ces créatures.", 341], ["Mutation", "A au moins une mutation, à tirer page 184.", 341], ["Nerveux", "Un bruit fort ou de la magie l'effraie : 3 États Brisé.", 341], ["Nuée", "Un grand nombre de petites créatures traitées comme une seule : 5 fois plus de Blessures, +10 en CC, ignore la Psychologie et la Taille. +40 pour lui tirer dessus. À la fin du Round, tous ceux qui sont Engagés avec elle perdent 1 Blessure.", 341], ["Parasité", "Couverte de vermine : –10 pour la toucher au Corps à corps.", 341], ["Perturbant", "Odeur, aspect ou musc : –20 à tous les Tests de ceux qui sont proches (son Bonus d'Endurance en mètres). Une seule fois, même face à plusieurs.", 341], ["Pisteur", "Ajoute son Bonus d'Initiative au DR en Pistage.", 341], ["Préjugé", "Test de Psychologie face au groupe visé. Réussi : seulement –10 en Sociabilité avec lui. Raté : elle y succombe, avec un nouveau Test possible à chaque Round (p. 190).", 341], ["Protection", "Après chaque coup reçu, lance 1d10 : si le résultat atteint l'indice, le coup est ignoré, même un Critique.", 341], ["Rage", "Peut dépenser tous ses Avantages : 1 minimum pour la Haine contre ses adversaires au Corps à corps, 3 minimum pour la Frénésie.", 341], ["Rapide (Trait)", "Profil modifié : +1 en Mouvement, +10 en Agilité.", 341], ["Regard pétrifiant", "Pour son Action et au moins 1 Avantage : Test opposé de CT contre Initiative, +1 DR par Avantage dépensé. La cible gagne 1 État Sonné par tranche de 2 DR. À 6 DR ou plus, elle est changée en pierre.", 341], ["Régénération", "Au début du Round, regagne 1d10 Blessures. À 0 Blessure, elle n'en regagne qu'une, sur 8 ou plus. Un 10 guérit aussi une Blessure Critique. Le feu ne se régénère pas.", 341], ["Résistance à la Magie (Trait)", "Le DR des sorts qui la visent baisse de l'indice.", 341, ["Résistance magique"]], ["Rusé", "Profil modifié : +10 en Sociabilité, en Intelligence et en Initiative.", 341], ["Sang corrosif", "Blessée, elle éclabousse : tous ceux qui sont Engagés avec elle subissent 1d10 Dégâts, réduits par l'Endurance et les PA (1 minimum).", 341], ["Se cabrer", "Contre plus petit qu'elle, son Mouvement peut servir à une attaque de Piétinement.", 341], ["Souffle", "Attaque gratuite pour 2 Avantages. Portée : Bonus d'Endurance + 20 mètres. Touche la cible, ceux qui l'entourent (Bonus de Force en mètres) et ceux sur le trajet. Test opposé de CT contre Esquive pour chacun. Feu, électricité et poison ignorent les PA et donnent Enflammé, Sonné ou Empoisonné. Froid : 1 Sonné par tranche de 5 Blessures. Corrosif : 1 Dégât aux armes et armures.", 341], ["Stupide", "Sans allié plus malin pour la guider : Test d'Intelligence Facile (+40) au début du Round, ou elle perd son Mouvement et son Action.", 341], ["Taille (Trait)", "Sept tailles : Minuscule, Très petite, Petite, Moyenne (humain, nain, elfe), Grande, Énorme, Monstrueuse. Contre plus petit : Dévastatrice, Percutante à partir de 2 tailles d'écart, et Dégâts multipliés par l'écart. Contre plus grand : +10 pour toucher, mais –2 DR par taille d'écart en parade. Une grande créature agressive cause la Peur, ou la Terreur à 2 tailles d'écart. Piétinement : Attaque gratuite pour 1 Avantage, Dégâts BF+0.", 342], ["Tentacules", "Une Attaque gratuite par tentacule. Si elle blesse, elle peut donner 1 État Empêtré et passer en Empoignade.", 343], ["Territorial", "Défend son territoire jusqu'à la mort, mais ne poursuit pas au-delà.", 343], ["Toile", "Chaque coup réussi donne 1 État Empêtré, dont la Force est l'indice.", 343], ["Vampirique", "Sa Morsure lui rend autant de Blessures qu'elle en fait perdre. C'est sa seule façon de guérir.", 343], ["Venin", "Quand elle fait perdre des Blessures, sa cible gagne 1 État Empoisonné. La difficulté pour y résister est entre parenthèses, Intermédiaire (+0) sinon.", 343], ["Vision nocturne", "Voit bien dans l'obscurité, dès qu'il y a un peu de lumière.", 343], ["Vol", "Vole jusqu'à l'indice en mètres, par-dessus tout, et peut Charger ainsi. En vol, elle a –20 à distance, et on lui tire dessus comme si elle était une portée plus loin.", 343], ["Vomissement", "Attaque gratuite pour 3 Avantages, à portée de son Bonus d'Endurance en mètres. CT Facile (+40) contre Esquive, pour la cible et tous ceux à moins de 2 mètres. Raté : Dégâts égaux au Bonus d'Endurance + 4, 1 État Sonné, et 1 Dégât aux armes et armures.", 343]];
 // [type, nom, définition résumée, page, autres formes reconnues dans les textes]
 const LEX=[
@@ -2935,13 +3187,19 @@ const LEX=[
   ['talent','Sens aiguisé',"Un de tes sens est très développé : tu perçois avec lui des détails normalement imperceptibles.",'144',[]]
 ,...TRAITS.map(t=>['trait',t[0],t[1],String(t[2]),t[3]||[]])
 ].map(a=>({g:a[0],nom:a[1],def:a[2],p:a[3],al:a[4]}))
-  .sort((a,b)=>LEX_G.findIndex(g=>g[0]===a.g)-LEX_G.findIndex(g=>g[0]===b.g)||a.nom.localeCompare(b.nom,'fr'));
+  .concat(REGLES.map(a=>({g:a[0],nom:a[1],def:a[2],p:a[3],al:a[4],mots:a[5],nl:true})))
+  .map((x,i,l)=>{if(x.nl&&l.some(y=>y!==x&&!y.nl&&[y.nom,...y.al].includes(x.nom)))x.nom+=x.g==='comp'?' (Compétence)':' (Talent)';return x;})
+  .sort((a,b)=>a.g==='guide'&&b.g==='guide'?0:LEX_G.findIndex(g=>g[0]===a.g)-LEX_G.findIndex(g=>g[0]===b.g)||a.nom.localeCompare(b.nom,'fr'));
 const LEX_BY=Object.fromEntries(LEX.flatMap(x=>[x.nom,...x.al].map(n=>[n,x])));
 // Mots courants : liés seulement là où ils désignent sûrement l'atout, pas dans les phrases
 const LEX_AMB=['Explosion','Lente','Pistolet','Pointue','Précise','Rapide','Recharge','Répétition','Taille','Protectrice','Imprécise','Dangereuse','Défensive','Perturbante','Partielle','Flexible','Poudre noire','État','États','Surprise'];
 // Traits au nom assez particulier pour être reconnus dans une phrase
+// Compétence ou Talent d'une fiche → son explication
+const lexKey=n=>arsNorm(n||'').replace(/\s*\(.*$/,'').trim(),COMP_BY={},TAL_BY={};
+LEX.forEach(x=>{if(x.g==='comp')COMP_BY[lexKey(x.nom)]=x;if(x.g==='talent')TAL_BY[lexKey(x.nom)]=x;});
+COMP_BY.marchandages=COMP_BY.marchandage;COMP_BY.navigation=COMP_BY.orientation;COMP_BY.survie=COMP_BY['survie en exterieur'];
 const LEX_TR=['Éthéré','Infravision','Vision nocturne','Démoniaque','Regard pétrifiant','Insensible à la douleur'];
-const LEX_RE=new RegExp('(?<![\\p{L}\\d-])('+Object.keys(LEX_BY).filter(k=>!LEX_AMB.includes(k)&&(LEX_BY[k].g!=='trait'||LEX_TR.includes(k))).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\d-])','gu');
+const LEX_RE=new RegExp('(?<![\\p{L}\\d-])('+Object.keys(LEX_BY).filter(k=>!LEX_AMB.includes(k)&&!LEX_BY[k].nl&&(LEX_BY[k].g!=='trait'||LEX_TR.includes(k))).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\d-])','gu');
 function lexBtn(txt,x){const b=document.createElement('button');b.type='button';b.className='lx';b.textContent=txt;b.dataset.lx=x.nom;return b;}
 // Rend cliquables les mots-clés d'un bloc : une fois par mot, sauf « self », le terme déjà affiché
 function lexify(root,self){
@@ -2995,7 +3253,7 @@ function lexGo(v,i){
   if(v==='armes'){
     document.getElementById('ars_search').value='';document.getElementById('ars_group').value='';
     arsSel=-1;arsRenderList();arsOpen(i);
-  }else{CATS[v].setGroup('');CATS[v].open(i);}
+  }else{CATS[v].setGroup(CATS[v].picker?CATS[v].items[i].g:'');CATS[v].open(i);}
   const it=document.querySelector(`#${v==='armes'?'ars':v}_list .ars-item[data-i="${i}"]`);if(it&&!arsNarrow.matches)it.scrollIntoView({block:'center'});
 }
 document.addEventListener('click',e=>{
@@ -3008,7 +3266,7 @@ document.addEventListener('click',e=>{
 // o : items, groups [[clé,titre]], right(item), text(item), card(item), vide, picker, head()
 const CATS={};
 function makeCat(id,o){
-  const $=x=>document.getElementById(id+'_'+x),c={sel:-1,grp:''};
+  const $=x=>document.getElementById(id+'_'+x),c={sel:-1,grp:'',picker:o.picker,items:o.items};
   const sel=$('group'),names=Object.fromEntries(o.groups);
   if(sel){
     sel.innerHTML='<option value="">'+o.tous+'</option>'+o.groups.map(g=>`<option value="${g[0]}">${g[1]}</option>`).join('');
@@ -3020,7 +3278,12 @@ function makeCat(id,o){
     $('head').innerHTML=o.head?o.head(c,s):'';
     $('list').parentNode.style.display=pick?'none':'';
     let h='',cur=null;
-    if(!pick)o.items.forEach((w,i)=>{
+    // Recherche avec o.nom : d'abord les noms qui correspondent, puis les textes qui en parlent
+    if(s&&o.nom&&!pick){
+      const mot=s.split(/\s+/),ok=t=>{const n=arsNorm(t);return mot.every(m=>n.includes(m));},row=(w,i)=>`<button type="button" class="ars-item" data-i="${i}" aria-expanded="false"><span>${arsEsc(w.nom)}</span><span class="ars-dg">${o.right(w)}</span></button>`;let h2='';
+      o.items.forEach((w,i)=>{if(PJ&&w.g==='trait')return;if(ok(o.nom(w))){if(w.g!==cur){cur=w.g;h+=`<div class="ars-group">${names[cur]}</div>`;}h+=row(w,i);}else if(ok(o.text(w)+' '+names[w.g]))h2+=row(w,i);});
+      if(h2)h+='<div class="ars-group">On en parle aussi dans</div>'+h2;
+    }else if(!pick)o.items.forEach((w,i)=>{
       if(c.grp&&w.g!==c.grp&&!(o.picker&&s))return;
       if(s&&!arsNorm(o.text(w)+' '+names[w.g]).includes(s))return;
       if(w.g!==cur){cur=w.g;if(!(o.picker&&!s))h+=`<div class="ars-group">${names[cur]}</div>`;}
@@ -3070,8 +3333,10 @@ function armureAdd(i,b){
 }
 
 makeCat('lexique',{
-  self:true,items:LEX,groups:LEX_G,tous:'Tous les mots-clés',vide:'Choisis un mot-clé dans la liste pour voir sa signification.',
-  right:w=>w.p?'p. '+w.p:'',text:w=>[w.nom,...w.al].join(' '),
+  picker:true,nom:w=>[w.nom,...w.al,w.mots||''].join(' '),
+  head:(c,s)=>s?'':c.grp?`<div class="dom-head"><button type="button" class="btn" onclick="CATS.lexique.setGroup('')">Tous les thèmes</button><h3>${LEX_G.find(g=>g[0]===c.grp)[1]}</h3></div>`:'<div class="dom-grid">'+LEX_G.filter(g=>!(PJ&&g[0]==='trait')).map(g=>`<button type="button" class="dom-btn" onclick="CATS.lexique.setGroup('${g[0]}')"><i style="background:var(--blood)"></i><b>${g[1]}</b><span>${LEX.filter(x=>x.g===g[0]).length} fiches</span></button>`).join('')+'</div>',
+  self:true,items:LEX,groups:LEX_G,tous:'Tous les thèmes',vide:'Choisis une ligne dans la liste pour lire la règle.',
+  right:w=>w.p?'p. '+w.p:'',text:w=>[w.nom,...w.al,w.mots||'',w.def.replace(/<[^>]+>/g,' ')].join(' '),
   card:w=>`<h3>${w.nom}</h3><div class="ars-sub">${LEX_G.find(g=>g[0]===w.g)[1]}</div>`+lexBody(w)
 });
 const EQUIP_N=Object.fromEntries(EQUIP_G.map(g=>[g[0],g]));
@@ -4317,6 +4582,7 @@ function pjRender(){
     show=pjAll?sk:sk.filter(x=>x.t),tal=(d.tal||[]).filter(t=>(t.name||'').trim()),pos=(d.pos||[]).filter(p=>(p||'').trim()),notes=[['Psychologie','f_psycho'],['Motivation','f_motivation'],['Ambition à court terme','f_amb_ct'],['Ambition à long terme','f_amb_lt']].filter(x=>(d[x[1]]||'').trim()),src=cb$('portrait_img').getAttribute('src');
   b.innerHTML=(roster.list.length>1?`<div class="char-bar">${roster.list.map(c=>`<button type="button" class="char-chip${c.id===roster.active?' active':''}" aria-pressed="${c.id===roster.active}" onclick="selectChar('${e(c.id)}');pjRender()">${e(c.id===roster.active?charNom():c.nom||'Personnage sans nom')}</button>`).join('')}</div>`:'')+
     `<div class="pj-head">${src?`<img src="${e(src)}" alt="Portrait">`:''}<div><h2>${e(f.nom)}</h2><p>${e([d.f_race,d.f_carriere,d.f_statut].map(x=>(x||'').trim()).filter(Boolean).join(', '))}</p></div><button class="btn" onclick="showMain('perso')">Modifier</button></div>
+    <div class="pj-des"><button type="button" class="btn" onclick="pjDe(this,10)">Lancer 1d10</button><button type="button" class="btn" onclick="pjDe(this,100)">Lancer 1d100</button><span id="pj_de" role="status"></span></div>
     <div class="pj-cnt">${cnt('w','Blessures',f.w+' / '+f.wmax,f.w<=f.wmax/3)}${cnt('f_chance','Chance',n('f_chance')+' / '+n('f_destin'))}${cnt('f_corruption','Corruption',cor+' / '+seuil,cor>seuil)}</div>
     ${!f.w&&f.wmax?'<p class="ars-note" style="font-size:17px">À 0 Blessure : tu es À Terre, et tu perds connaissance après '+f.be+' Rounds sans soin.</p>':''}${cor>seuil?'<p class="ars-note" style="font-size:17px">Seuil de Corruption dépassé : préviens ton MJ.</p>':''}
     <div class="pj-line"><span>Destin <b>${n('f_destin')}</b></span><span>Résilience <b>${n('f_resilience')}</b></span><span>Mouvement <b>${n('f_marche')}</b></span><span>PX disponibles <b>${xpCurrent}</b></span></div>
@@ -4324,9 +4590,9 @@ function pjRender(){
     ${h('Compétences',`<button class="btn" onclick="pjAll=!pjAll;pjRender()">${pjAll?'Seulement les miennes':'Toutes'}</button>`)}${show.length?`<div class="pj-sk">${show.map(x=>`<button type="button" class="${x.t?'tr':''}" data-t="${e(x.n)}" data-v="${x.v}"><span>${e(x.n)}</span><b>${x.v}</b></button>`).join('')}</div>`:'<p class="ars-q" style="font-size:17px">Aucune compétence améliorée. « Toutes » montre les compétences de base.</p>'}
     ${h('Armes')}${f.arme.length?f.arme.map((w,i)=>{const m=w.deg.replace(/\s/g,'').replace('–','-').match(/^(BF)?([+-]?\d+)?$/i),x=m&&(m[1]||m[2])?(m[1]?f.bf:0)+(parseInt(m[2])||0):null,o=(d.wep||[]).filter(y=>y.name)[i];return `<div class="pj-w"><h3>${e(w.nom)}</h3><button type="button" class="btn" data-t="${e(w.nom)}" data-v="${w.sk||(w.dist?f.ct:f.cc)}" data-d="${x===null?'':x}">Attaquer : ${w.sk||(w.dist?f.ct:f.cc)}</button><div>${x===null?'Dégâts '+e(w.deg):`<b>${x} Dégâts</b> + DR`}${o&&o.portee&&o.portee!=='—'?', portée '+e(o.portee):''}<br>${w.q.map(q=>{const l=LEX_BY[q.replace(/ \d+$/,'')];return l?`<button type="button" class="lx" data-lx="${l.nom}">${e(q)}</button>`:e(q);}).join(', ')}</div></div>`;}).join(''):'<p class="ars-q" style="font-size:17px">Aucune arme sur la fiche.</p>'}
     ${h('Armure')}<div class="pj-arm">${[['Tête','t'],['Bras','b'],['Corps','c'],['Jambes','j']].map(([t,k])=>`<div>${t}<b>${f.pa[k]}</b></div>`).join('')}</div><p class="ars-q" style="margin-top:8px;font-size:16px">Tu retires en plus ton Bonus d'Endurance : ${f.be}.</p>
-    ${tal.length?h('Talents')+li(tal,t=>`<li><span class="pj-q">${e(t.name)}</span>${t.niv&&t.niv!=='—'&&t.niv!=='1'?' (niveau '+e(t.niv)+')':''}${t.desc?`<small>${e(t.desc)}</small>`:''}</li>`):''}
+    ${tal.length?h('Talents')+li(tal,t=>`<li>${TAL_BY[lexKey(t.name)]?`<button type="button" class="lx" data-lx="${TAL_BY[lexKey(t.name)].nom}">${e(t.name)}</button>`:e(t.name)}${t.niv&&t.niv!=='—'&&t.niv!=='1'?' (niveau '+e(t.niv)+')':''}${t.desc?`<small>${e(t.desc)}</small>`:''}</li>`):''}
     ${h('Bourse')}<div class="pj-cnt">${cnt('f_or',"Couronnes d'or",n('f_or'))}${cnt('f_argent',"Pistoles d'argent",n('f_argent'))}${cnt('f_cuivre','Sous de cuivre',n('f_cuivre'))}</div>
-    ${pos.length?h('Possessions')+li(pos,p=>`<li>${e(p)}</li>`):''}${notes.length?h('À garder en tête')+li(notes,x=>`<li>${x[0]}<small>${e(d[x[1]])}</small></li>`):''}`;
+    ${pjLog.length?h('Mes derniers jets')+li(pjLog.slice(0,5),x=>`<li>${e(x.t)} : ${e(x.o)}<small>${e(x.d)}</small></li>`):''}${pos.length?h('Possessions')+li(pos,p=>`<li>${e(p)}</li>`):''}${notes.length?h('À garder en tête')+li(notes,x=>`<li>${x[0]}<small>${e(d[x[1]])}</small></li>`):''}`;
   b.querySelectorAll('.pj-q').forEach(x=>lexify(x));
 }
 function pjAdd(k,n){
@@ -4334,24 +4600,79 @@ function pjAdd(k,n){
   grWrite(roster.active,o=>{if(k==='w')o.wounds(f.wmax-Math.min(f.wmax,Math.max(0,f.w+n)),f.wmax);else o.set(k,Math.max(0,(parseInt(o.get(k))||0)+n));});
   const y=window.scrollY;pjRender();window.scrollTo(0,y);
 }
-// Toucher une compétence : que faut-il faire, et que donne le jet ?
-function pjTest(t,v,deg){
-  const D=cb$('pjd');
-  D.innerHTML=`<h3 id="pjd_t">${arsEsc(t)}</h3><label for="pjd_x">Difficulté donnée par le MJ</label><select id="pjd_x">${CB_DIFF.map(x=>`<option value="${x}"${x?'':' selected'}>${CB_DN[x]} (${cbSg(x)})</option>`).join('')}</select>
-    <label for="pjd_r">Ton jet (1 à 100)</label><input type="number" id="pjd_r" min="1" max="100" inputmode="numeric"><div class="big" id="pjd_o" role="status"></div><button class="btn" style="width:100%" onclick="cb$('pjd').close()">Fermer</button>`;
-  const calc=()=>{
-    const c=v+ +cb$('pjd_x').value,x=parseInt(cb$('pjd_r').value),o=cb$('pjd_o');
-    if(!(x>=1&&x<=100)){o.innerHTML=`Fais ${Math.max(5,Math.min(95,c))} ou moins`;return;}
-    const T=cbTest(x,c),inv=x===100?100:(x%10)*10+Math.floor(x/10)||100;
-    o.innerHTML=`<span class="${T.ok?'gr-ok':'gr-ko'}">${T.ok?'Réussi':'Raté'}, ${cbSg(T.dr)} DR</span><small>${deg===undefined?(T.dbl?'Double : dis-le au MJ.':''):T.ok?`Localisation : ${cbTab(CB_LOC,inv)[1].toLowerCase()}. Annonce ton jet au MJ, il calcule les Dégâts.`:T.dbl?'Double raté : Maladresse, dis-le au MJ.':''}${deg!==undefined&&T.ok&&T.dbl?' Double : Coup Critique !':''}</small>`;
-  };
-  cb$('pjd_x').onchange=calc;cb$('pjd_r').oninput=calc;calc();D.showModal();
+// Dés de la tablette
+function pjRnd(n){const a=new Uint32Array(1),m=Math.floor(4294967296/n)*n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n+1;}
+function pjSpin(el,n,v,fin){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=v;fin();return;}
+  let k=0;const t=setInterval(()=>{if(++k>9){clearInterval(t);el.textContent=v;fin();}else el.textContent=pjRnd(n);},55);
 }
+function pjDe(b,n){const o=cb$('pj_de');b.disabled=true;pjSpin(o,n,pjRnd(n),()=>{b.disabled=false;});}
+let pjLog=[];try{pjLog=(JSON.parse(localStorage.getItem('wfrp_jets'))||[]).filter(x=>x&&x.t);}catch(e){}
+function pjLogSave(){try{localStorage.setItem('wfrp_jets',JSON.stringify(pjLog));}catch(e){}}
+const PJ_NIV=d=>d>=6?'stupéfiant':d>=4?'impressionnant':d>=2?'':'minime';
+// Toucher une compétence : difficulté, jet, résultat
+let PT=null;
+function pjTest(t,v,deg){
+  const D=cb$('pjd'),x=deg===undefined?COMP_BY[lexKey(t)]:null;PT={t,v,deg,roll:null,plus:0,re:false,log:null};
+  D.innerHTML=`<div class="pjd-h"><h3 id="pjd_t">${arsEsc(t)}</h3>${x?`<button type="button" class="btn" onclick="lexOpen('${x.nom.replace(/'/g,"\\'")}')">Explication</button>`:''}</div>
+    <div class="pjd-2"><div><label for="pjd_x">Difficulté donnée par le MJ</label><select id="pjd_x">${CB_DIFF.map(z=>`<option value="${z}"${z?'':' selected'}>${CB_DN[z]} (${cbSg(z)})</option>`).join('')}</select></div>
+    <div><label id="pjd_ml">Autre bonus ou malus</label><div class="pjd-m" role="group" aria-labelledby="pjd_ml"><button type="button" class="pj-pm" aria-label="Moins 10" onclick="pjMod(-10)">−</button><strong id="pjd_m">+0</strong><button type="button" class="pj-pm" aria-label="Plus 10" onclick="pjMod(10)">+</button></div></div></div>
+    <p class="pjd-n">Chaque Avantage donne +10 en combat.</p>
+    <div class="pjd-c" id="pjd_c"></div>
+    <button type="button" class="btn pjd-go" id="pjd_go" onclick="pjRoll()">Lancer les dés</button>
+    <div class="big" id="pjd_o" role="status"></div><div class="pjd-b" id="pjd_b"></div>
+    <details><summary>J'ai lancé de vrais dés</summary><label for="pjd_r">Résultat du jet (1 à 100)</label><input type="number" id="pjd_r" min="1" max="100" inputmode="numeric"></details>
+    <button type="button" class="btn" style="width:100%" onclick="cb$('pjd').close()">Fermer</button>`;
+  PT.mod=0;
+  cb$('pjd_x').onchange=pjCalc;
+  cb$('pjd_r').oninput=e=>{const n=parseInt(e.target.value);if(n>=1&&n<=100){PT.roll=n;PT.plus=0;PT.re=false;PT.log=null;pjCalc();}else{PT.roll=null;pjCalc();}};
+  pjCalc();D.showModal();
+}
+const pjCible=()=>PT.v+ +cb$('pjd_x').value+PT.mod;
+function pjMod(n){PT.mod=Math.max(-90,Math.min(90,PT.mod+n));pjCalc();}
+function pjRoll(){
+  const g=cb$('pjd_go');g.disabled=true;cb$('pjd_b').innerHTML='';cb$('pjd_r').value='';PT.log=null;PT.plus=0;PT.re=false;
+  pjAnim();
+}
+function pjAnim(){
+  const n=pjRnd(100),g=cb$('pjd_go'),me=PT;g.disabled=true;cb$('pjd_b').innerHTML='';
+  cb$('pjd_o').innerHTML='<span class="pjd-d" id="pjd_d" aria-hidden="true"></span>';
+  pjSpin(cb$('pjd_d'),100,n,()=>{if(PT!==me)return;PT.roll=n;g.disabled=false;pjCalc();});
+}
+function pjCalc(){
+  const c=pjCible(),o=cb$('pjd_o'),b=cb$('pjd_b'),e=arsEsc;
+  cb$('pjd_m').textContent=cbSg(PT.mod);cb$('pjd_c').innerHTML=`Il faut faire <b>${Math.max(5,Math.min(95,c))}</b> ou moins`;
+  cb$('pjd_go').textContent=PT.roll===null?'Lancer les dés':'Nouveau jet';
+  if(PT.roll===null){o.innerHTML='';b.innerHTML='';return;}
+  const R=PT.roll,T=cbTest(R,c),dr=T.dr+PT.plus,inv=R===100?100:(R%10)*10+Math.floor(R/10)||100,att=PT.deg!==undefined,niv=PJ_NIV(Math.abs(dr)),
+    out=(T.ok?'Réussi':'Raté')+', '+cbSg(dr)+' DR',nt=[];
+  if(!att)nt.push((T.ok?'Succès ':'Échec ')+niv);
+  if(att&&T.ok)nt.push('Si l\'attaque passe, elle touche : '+cbTab(CB_LOC,inv)[1].toLowerCase());
+  if(T.dbl)nt.push(att?(T.ok?'Double : Coup Critique !':'Double raté : Maladresse, dis-le au MJ'):'Double : dis-le au MJ');
+  o.innerHTML=`<span class="pjd-d">${R===100?'00':String(R).padStart(2,'0')}</span><span class="${T.ok?'gr-ok':'gr-ko'}">${out}</span><small>${nt.map(z=>/!$/.test(z.trim())?z.trim():z.trim()+'.').join(' ')}</small>`;
+  // Chance et Sombre Pacte
+  const d=gatherData(),ch=parseInt(d.f_chance)||0,h=[];
+  if(!T.ok&&!PT.re&&ch)h.push(`<button type="button" class="btn" onclick="pjUse('re')">Relancer : 1 Chance (il t'en reste ${ch})</button>`);
+  if(ch)h.push(`<button type="button" class="btn" onclick="pjUse('dr')">+1 DR : 1 Chance (il t'en reste ${ch})</button>`);
+  if(!T.ok&&(PT.re||!ch))h.push('<button type="button" class="btn btn-danger" onclick="pjPacte()">Sombre Pacte : relancer pour 1 Corruption</button>');
+  b.innerHTML=h.join('');
+  // Le même jet corrigé (difficulté, +1 DR) remplace sa ligne
+  const l={t:PT.t,o:out,d:`Jet de ${R} pour ${c}`+(PT.re?', relancé':'')};
+  if(PT.log)Object.assign(PT.log,l);else{PT.log=l;pjLog.unshift(l);pjLog.length=Math.min(pjLog.length,20);}
+  pjLogSave();
+}
+function pjUse(k){
+  pjAdd('f_chance',-1);
+  if(k==='dr'){PT.plus++;pjCalc();}else{PT.re=true;PT.plus=0;pjAnim();}
+}
+function pjPacte(){ask('Prendre 1 Point de Corruption pour relancer ce Test ?','Conclure le pacte',()=>{pjAdd('f_corruption',1);PT.re=true;PT.plus=0;pjAnim();});}
+cb$('pjd').addEventListener('close',()=>{if(PT){PT=null;if(cb$('view-fiche').classList.contains('active')){const y=window.scrollY;pjRender();window.scrollTo(0,y);}}});
 cb$('pj_box').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)pjTest(b.dataset.t,+b.dataset.v,b.dataset.d);});
 if(PJ){
   document.body.classList.add('joueur');document.title='Ma fiche — Warhammer';
   const ok=['fiche','armes','armures','equip','sorts','lexique'];
-  document.querySelectorAll('.main-tab').forEach(b=>{b.hidden=!ok.includes(b.dataset.view);});
+  document.querySelectorAll('.main-tab').forEach(b=>{b.hidden=!ok.includes(b.dataset.view);if(b.dataset.view==='lexique')b.textContent='Règles';});
+  cb$('lexique_titre').textContent='Règles';cb$('lexique_group').querySelector('[value=trait]').remove();
 }
 
 loadAll();
