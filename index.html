@@ -443,6 +443,17 @@ select{cursor:pointer}
   .section{border:1px solid var(--gold2);background:rgba(154,117,32,0.03)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
+/* ═══ MOTS-CLÉS ET LEXIQUE ═══ */
+.lx{display:inline;background:none;border:0;padding:3px 0;margin:-3px 0;font:inherit;color:var(--blood);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;text-align:left}
+.lx:hover{background:rgba(154,117,32,0.25)}
+.lx:focus-visible{outline:2px solid var(--blood);outline-offset:1px}
+#lexd{margin:auto;width:min(520px,calc(100vw - 32px));max-height:min(80vh,720px);overflow-y:auto;border:3px double var(--gold);background:var(--parch);color:var(--ink);padding:20px;font-size:17px;line-height:1.5}
+#lexd::backdrop{background:rgba(13,6,0,0.7)}
+#lexd h3{font-family:'Cinzel',serif;font-size:22px;color:var(--blood);line-height:1.2}
+#lexd p{margin-top:8px}
+.lex-src{font-size:15px;color:#5a3508}
+.lex-w{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lex-w button{min-height:40px;padding:6px 12px;font-family:'IM Fell English',Georgia,serif;font-size:16px;color:var(--ink);background:rgba(255,248,220,0.7);border:1px solid var(--gold2);cursor:pointer}
 /* ═══ BOÎTES DE DIALOGUE ═══ */
 #dlg{margin:auto;width:min(480px,calc(100vw - 32px));border:3px double var(--gold);background:var(--parch);color:var(--ink);padding:20px;font-size:17px;line-height:1.45}
 #dlg::backdrop{background:rgba(13,6,0,0.7)}
@@ -486,6 +497,7 @@ select{cursor:pointer}
     <button type="button" class="main-tab" data-view="armures" aria-pressed="false" onclick="showMain('armures')">Armures</button>
     <button type="button" class="main-tab" data-view="equip" aria-pressed="false" onclick="showMain('equip')">Équipement</button>
     <button type="button" class="main-tab" data-view="sorts" aria-pressed="false" onclick="showMain('sorts')">Sorts</button>
+    <button type="button" class="main-tab" data-view="lexique" aria-pressed="false" onclick="showMain('lexique')">Lexique</button>
     <button type="button" class="main-tab" id="tab_regles_chat" data-view="chat" aria-pressed="false" onclick="showMain('chat')" hidden>Règles</button>
   </nav>
 
@@ -969,6 +981,22 @@ select{cursor:pointer}
     </div>
   </div>
 
+  <!-- LEXIQUE -->
+  <div id="view-lexique" class="main-view no-print">
+    <div class="section">
+      <div class="section-title">Lexique des mots-clés</div>
+      <div class="ars-tools">
+        <input type="text" id="lexique_search" placeholder="Chercher un mot-clé" aria-label="Chercher un mot-clé">
+        <select id="lexique_group" aria-label="Type de mot-clé"></select>
+      </div>
+      <div id="lexique_head"></div>
+      <div class="ars-layout">
+        <div id="lexique_list"></div>
+        <div class="ars-side" id="lexique_side"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- RÈGLES : CHAT (seulement quand la page est hébergée sur Claude) -->
   <div id="view-chat" class="main-view no-print">
     <div class="section">
@@ -989,6 +1017,7 @@ select{cursor:pointer}
   </div>
 
 </div></div></div></div>
+<dialog id="lexd" aria-labelledby="lex_t"><div id="lex_c"></div><div class="dlg-btns" id="lex_b"></div></dialog>
 <dialog id="dlg"><p id="dlg_t"></p><textarea id="dlg_x" aria-label="Contenu de la fiche" hidden></textarea><div class="dlg-btns" id="dlg_b"></div></dialog>
 
 <script>
@@ -2029,7 +2058,7 @@ const ARS_AMMO={
 };
 function arsAmmoHTML(w){
   const l=ARS_AMMO[w.vo==='Blunderbuss'?'tromblon':w.g];if(!l)return '';
-  return '<div class="ars-q"><b>Munitions</b></div><table class="ars-stats"><tbody>'+l.map(a=>`<tr><th>${a[0]}<br>${a[1]}, ${a[2].toLowerCase()}</th><td>${a[3]}</td></tr>`).join('')+'</tbody></table>';
+  return '<div class="ars-q"><b>Munitions</b></div><table class="ars-stats"><tbody>'+l.map(a=>`<tr><th>${a[0]}<br>${a[1]}, ${a[2].toLowerCase()}</th><td data-q>${a[3]}</td></tr>`).join('')+'</tbody></table>';
 }
 function arsBrackets(w,bf){
   if(arsMelee(w)||w.g==='ent')return '';
@@ -2167,6 +2196,7 @@ function arsShow(){
     if(on&&arsNarrow.matches)b.insertAdjacentHTML('afterend',arsCardHTML(arsSel));
   });
   if(!arsNarrow.matches)document.getElementById('ars_side').innerHTML=arsSel<0?'<div class="ars-empty">Choisis une arme dans la liste pour voir sa fiche.</div>':arsCardHTML(arsSel);
+  if(arsSel>=0)lexify(document.getElementById('ars_card'));
 }
 function arsOpen(i){
   arsSel=(arsSel===i&&arsNarrow.matches)?-1:i;
@@ -2603,6 +2633,124 @@ function catPrix(p){
 }
 function catRow(l,v){return v===''||v==null?'':`<tr><th>${l}</th><td>${v}</td></tr>`;}
 
+// ── LEXIQUE ──
+const LEX_G=[['atout',"Atouts d'arme"],['defaut',"Défauts d'arme"],['armure',"Atouts et défauts d'armure"],['etat','États'],['regle','Règles de base'],['psy','Psychologie'],['talent','Talents']];
+// [type, nom, définition résumée, page, autres formes reconnues dans les textes]
+const LEX=[
+  ...Object.entries(ARS_Q).map(([k,v])=>[v[0]==='a'?'atout':'defaut',k,v[1].replace(/\bN\b/g,"(l'indice de l'arme)"),v[0]==='a'?'297-298':'299',[]]),
+  ['atout','Perforante',"Ignore les Points d'Armure qui ne sont pas en métal, et le premier Point d'Armure de toutes les autres protections.",'298',[]],
+  ['atout','Incassable',"Dans presque toutes les situations, l'arme ne peut être ni brisée, ni corrodée, ni émoussée.",'298',[]],
+  ...Object.entries(ARM_Q).map(([k,v])=>['armure',k,(v[0]==='a'?'Atout. ':'Défaut. ')+v[1],'300',[]]),
+  ['etat','À Terre',"Tu ne peux que te relever ou ramper de la moitié de ton Mouvement. –20 aux Tests de déplacement, et l'adversaire a +20 pour te toucher au Corps à corps. Ne se cumule pas. Se retire en te relevant ; à 0 Blessure, il faut d'abord guérir 1 Point de Blessure.",'167',[]],
+  ['etat','Assourdi',"–10 aux Tests d'audition. Une attaque de flanc ou de dos a +10 de plus pour te toucher. Un État se retire à la fin de chaque Round, sauf le premier.",'167',[]],
+  ['etat','Aveuglé',"–10 aux Tests qui demandent la vue, et +10 à l'adversaire pour te toucher en combat rapproché. Un État se retire à la fin de chaque Round, à partir du suivant.",'167',[]],
+  ['etat','Brisé',"Tu dois fuir et te cacher : Mouvement et Action y passent. –10 aux autres Tests. Si tu n'es pas Engagé, Test de Calme en fin de Round pour retirer 1 État, plus 1 par DR. Un Round entier caché en retire 1. Quand il n'en reste plus : 1 État Exténué.",'167',['Brisée','Brisés']],
+  ['etat','Empêtré',"Pas de Mouvement, et –10 aux actions qui demandent de bouger. Avec ton Action, un Test opposé de Force contre la source retire 1 État, plus 1 par DR.",'167-168',[]],
+  ['etat','Empoisonné',"À la fin de chaque Round, 1 Blessure perdue, sans rien pour la réduire. –10 à tous les Tests. En fin de Round, Test de Résistance (ou de Guérison) : retire 1 État, plus 1 par DR. Quand il n'en reste plus : 1 État Exténué. À 0 Blessure, impossible de guérir tant qu'il en reste.",'168',[]],
+  ['etat','En flammes',"À la fin de chaque Round, 1d10 Dégâts, +1 par État supplémentaire, réduits par le Bonus d'Endurance et les PA de la zone la moins protégée (1 Blessure minimum). Un Test d'Athlétisme retire 1 État, plus 1 par DR. Le livre dit aussi « Enflammé ».",'168',['Enflammé','Enflammés']],
+  ['etat','Exténué',"–10 à tous les Tests. Se retire en se reposant, ou par un sort ou un effet divin. Le MJ fixe la durée du repos.",'168',[]],
+  ['etat','Hémorragique',"À la fin de chaque Round, 1 Blessure perdue, sans rien pour la réduire. À 0 Blessure : Inconscient, puis 10 % de risque de mourir par État à chaque fin de Round. Un Test de Guérison retire 1 État, plus 1 par DR ; un soin magique en retire 1 par Blessure guérie. Quand il n'en reste plus : 1 État Exténué.",'168',[]],
+  ['etat','Inconscient',"Tu ne peux rien faire. Une attaque au Corps à corps te touche automatiquement, ou te tue si le MJ préfère ; un tir touche comme à bout portant. Ne se cumule pas. Au réveil : À Terre et Exténué.",'169',['Inconsciente']],
+  ['etat','Sonné',"Pas d'Action, et Mouvement réduit de moitié. –10 à tous les Tests, et chaque attaquant au Corps à corps gagne +1 Avantage avant de frapper. En fin de Round, Test de Résistance Intermédiaire (+0) : retire 1 État, plus 1 par DR. Quand il n'en reste plus : 1 État Exténué, si tu n'en as pas déjà.",'169',[]],
+  ['etat','Surpris',"Ni Mouvement ni Action, et tu ne peux pas te défendre dans un Test opposé. +20 pour te toucher au Corps à corps. Ne se cumule pas. Se retire à la fin du Round ou après la première attaque contre toi.",'169',['Surprise']],
+  ['regle','État',"Marque un effet subi. Plusieurs fois le même : les pénalités s'additionnent. États différents : seule la plus forte pénalité compte. Gagner un État fait perdre tous les Avantages. Un Point de Détermination en retire un.",'166-167',['États']],
+  ['regle','DR',"Degrés de Réussite : la dizaine de ta valeur moins la dizaine du dé. Avec 47 et un jet de 21, tu as +2 DR. Négatif en cas d'échec. En combat, l'écart de DR s'ajoute aux Dégâts.",'152',[]],
+  ['regle','Test opposé',"Chacun fait son Test, et le plus haut DR l'emporte. L'écart entre les deux donne le DR de la victoire.",'153',['Tests opposés']],
+  ['regle','Test étendu',"Un Test par Round : on additionne les DR jusqu'au total demandé. Si le total passe sous 0, on recommence.",'154',['Tests étendus']],
+  ['regle','Avantage',"Chaque Avantage donne +10 aux Tests de combat ou de psychologie appropriés. Tous perdus si tu rates un Test opposé en combat, perds une Blessure ou gagnes un État, et à la fin du combat. –1 si tu n'en as pas gagné ce Round, ou si vous êtes en infériorité numérique.",'164',['Avantages']],
+  ['regle','Engagé',"Tu es Engagé dès que tu attaques ou qu'on t'attaque au Corps à corps. Un Round complet sans vous attaquer y met fin.",'159',['Engagés','Engagée']],
+  ['regle','Coup Critique',"En combat, un Test réussi avec un double (11, 22, 33…). L'adversaire reçoit tout de suite une Blessure Critique, même si c'est toi qui te défendais.",'159',['Coups Critiques','Coup critique','Critique','Critiques']],
+  ['regle','Blessure Critique',"Blessure grave tirée sur le Tableau des Critiques. Elle vient d'un Coup Critique, ou de Dégâts qui dépassent les Blessures restantes. Dans ce second cas, –20 au jet sur le tableau si le dépassement est inférieur au Bonus d'Endurance.",'172',['Blessures Critiques','Blessure critique','Blessures critiques']],
+  ['regle','Maladresse',"En combat, un Test raté avec un double. On lance alors sur le Tableau des Oups !",'159-160',['Maladresses']],
+  ['regle','PA',"Points d'Armure. Ils réduisent les Dégâts reçus à l'endroit touché, en plus du Bonus d'Endurance.",'159',["Points d'Armure","Point d'Armure"]],
+  ['regle','Bonus de Caractéristique',"La dizaine d'une Caractéristique : 38 en Force donne un Bonus de Force de 3. BF : Force. BE : Endurance. BFM : Force Mentale. BI : Initiative. BInt : Intelligence. BSoc : Sociabilité.",'',['BF','BE','BFM','BI','BInt','BSoc',"Bonus d'Endurance",'Bonus de Force']],
+  ['regle','Points de Chance',"Un point permet de relancer un Test raté, d'ajouter +1 DR à un Test déjà lancé, ou de choisir en début de Round le moment où tu agis.",'170',['Point de Chance']],
+  ['regle','Points de Destin',"En sacrifier un pour de bon permet d'éviter la mort.",'170',['Point de Destin']],
+  ['regle','Points de Détermination',"Un point permet d'ignorer la Psychologie jusqu'à la fin du prochain Round, d'ignorer les modificateurs d'une Blessure Critique jusqu'au début du prochain Round, ou de retirer un État.",'171',['Point de Détermination']],
+  ['regle','Corruption',"Mesure la dérive vers le Chaos. On en gagne par un Sombre Pacte ou une influence corruptrice (malepierre, démons, Dhar…). Avec trop de points, le corps ou l'esprit risque de muter.",'181-182',['Point de Corruption','Points de Corruption']],
+  ['regle','Focalisation',"Compétence avancée (Force Mentale) pour attirer et contrôler un Vent de Magie. Chaque Vent est une spécialisation.",'122',[]],
+  ['regle','Suffocation',"1 Blessure perdue par Round sans air. À 0 : Inconscient, puis mort après autant de Rounds que le Bonus d'Endurance. Si tu t'y prépares, tu retiens ton souffle Bonus d'Endurance × 10 secondes.",'180',[]],
+  ['regle','Surchargé',"Tu portes plus que ta limite d'Encombrement. Jusqu'au double : –1 en Mouvement et –10 en Agilité. Jusqu'au triple : –2 et –20.",'293',[]],
+  ['regle','Infection mineure',"Plaie qui guérit mal. Test de Résistance Très facile (+60) après un combat où tu as subi une Blessure Critique ; raté, elle se déclare. Incubation et durée : 1d10 jours chacune.",'186',[]],
+  ['psy','Peur',"Test étendu de Calme en fin de Round, jusqu'à atteindre l'indice de Peur. D'ici là : –1 DR aux Tests liés à la source, et un Test de Calme Intermédiaire (+0) pour t'en approcher. Si elle s'approche : même Test, ou 1 État Brisé.",'190',[]],
+  ['psy','Terreur',"À la première rencontre, Test de Psychologie. Raté : autant d'États Brisé que l'indice de Terreur, plus les DR négatifs. Ensuite, la créature cause la Peur avec le même indice.",'190',[]],
+  ['psy','Frénésie',"Test de Force Mentale pour y entrer. Tu fonces sur l'ennemi le plus proche, avec une attaque gratuite par Round, +1 au Bonus de Force et l'immunité aux autres effets psychologiques. Finit quand il n'y a plus d'ennemi en vue, ou si tu es Sonné ou Inconscient. Ensuite : 1 État Exténué.",'190',[]],
+  ['psy','Haine',"Test de Psychologie en présence du groupe haï. Raté : tu dois tout faire pour le détruire. +1 DR aux Tests de combat contre lui, et l'immunité à la Peur et à l'Intimidation (pas à la Terreur) qu'il cause.",'190',[]],
+  ['psy','Animosité',"Test de Psychologie en présence du groupe visé. Réussi : seulement –20 en Sociabilité avec lui. Raté : tu y succombes, avec un nouveau Test à la fin de chaque Round pour te calmer.",'189',[]],
+  ['talent','Cœur vaillant',"Tu peux tenter un Test de Calme pour retirer un État Brisé à la fin de ton Tour, en plus de la fin du Round.",'134',[]],
+  ['talent','Coude-à-coude',"À côté d'un allié actif qui a aussi ce Talent, tu gardes 1 Avantage par niveau quand un ennemi te les fait perdre.",'134-135',[]],
+  ['talent','Résistance à la Magie',"Le DR de tout sort qui te touche baisse de 2 par niveau.",'144',['Résistance à la magie']],
+  ['talent','Sans peur',"Un seul Test de Calme Accessible (+20) suffit pour ignorer l'Intimidation, la Peur ou la Terreur de l'ennemi choisi.",'144',[]],
+  ['talent','Seconde vue',"Tu perçois les Vents de Magie.",'144',[]],
+  ['talent','Seigneur de guerre',"Une fois par Round, les subalternes qui te voient ajoutent ton niveau de Seigneur de guerre au DR d'un Test de Force Mentale.",'144',[]],
+  ['talent','Sens aiguisé',"Un de tes sens est très développé : tu perçois avec lui des détails normalement imperceptibles.",'144',[]]
+].map(a=>({g:a[0],nom:a[1],def:a[2],p:a[3],al:a[4]}))
+  .sort((a,b)=>LEX_G.findIndex(g=>g[0]===a.g)-LEX_G.findIndex(g=>g[0]===b.g)||a.nom.localeCompare(b.nom,'fr'));
+const LEX_BY=Object.fromEntries(LEX.flatMap(x=>[x.nom,...x.al].map(n=>[n,x])));
+// Mots courants : liés seulement là où ils désignent sûrement l'atout, pas dans les phrases
+const LEX_AMB=['Explosion','Lente','Pistolet','Pointue','Précise','Rapide','Recharge','Répétition','Taille','Protectrice','Imprécise','Dangereuse','Défensive','Perturbante','Partielle','Flexible','Poudre noire','État','États','Surprise'];
+const LEX_RE=new RegExp('(?<![\\p{L}\\d-])('+Object.keys(LEX_BY).filter(k=>!LEX_AMB.includes(k)).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\d-])','gu');
+function lexBtn(txt,x){const b=document.createElement('button');b.type='button';b.className='lx';b.textContent=txt;b.dataset.lx=x.nom;return b;}
+// Rend cliquables les mots-clés d'un bloc : une fois par mot, sauf « self », le terme déjà affiché
+function lexify(root,self){
+  if(!root)return;
+  const seen=new Set(self?[self]:[]);
+  root.querySelectorAll('.ars-q>b,[data-q]').forEach(b=>{
+    const parts=b.textContent.split(', ');
+    if(!parts.some(t=>LEX_BY[t.replace(/ \d+$/,'')]))return;
+    b.textContent='';
+    parts.forEach((t,i)=>{const x=LEX_BY[t.replace(/ \d+$/,'')];if(i)b.append(', ');if(x){b.append(lexBtn(t,x));seen.add(x.nom);}else b.append(t);});
+  });
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('button,h3,.ars-sub,.ars-dmg strong')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{
+    const t=n.data.replace(/’/g,"'"),f=document.createDocumentFragment();let last=0;
+    for(const m of t.matchAll(LEX_RE)){
+      const x=LEX_BY[m[1]];if(seen.has(x.nom))continue;
+      seen.add(x.nom);f.append(n.data.slice(last,m.index),lexBtn(m[1],x));last=m.index+m[1].length;
+    }
+    if(last){f.append(n.data.slice(last));n.replaceWith(f);}
+  });
+}
+// Armes et armures qui portent un mot-clé
+function lexUsers(x){
+  if(x.g==='armure')return ARMURES.map((a,i)=>[a[8].split(','),a[1],'armures',i]).filter(a=>a[0].includes(x.nom));
+  if(x.g!=='atout'&&x.g!=='defaut')return [];
+  return ARS_W.map((w,i)=>[w.q.map(q=>q.replace(/ \d+$/,'')).concat(w.g==='pou'||w.g==='ing'?['Poudre noire','Dévastatrice']:[]),w.nom,'armes',i]).filter(a=>a[0].includes(x.nom));
+}
+function lexBody(x){
+  const u=lexUsers(x);
+  return `<p>${x.def}</p>${x.p?`<p class="lex-src">Livre p. ${x.p}</p>`:''}${u.length?`<p class="lex-src">${x.g==='armure'?'Armures concernées':'Armes concernées'}</p><div class="lex-w">${u.map(a=>`<button type="button" data-go="${a[2]}" data-i="${a[3]}">${a[1]}</button>`).join('')}</div>`:''}`;
+}
+const lexStack=[];
+function lexOpen(nom,back){
+  const x=LEX_BY[nom],d=document.getElementById('lexd'),c=document.getElementById('lex_c'),b=document.getElementById('lex_b');if(!x)return;
+  if(!back){if(!d.open)lexStack.length=0;lexStack.push(x.nom);}
+  c.innerHTML=`<h3 id="lex_t">${x.nom}</h3><div class="ars-sub">${LEX_G.find(g=>g[0]===x.g)[1]}</div>`+lexBody(x);
+  lexify(c,x.nom);
+  b.textContent='';
+  const add=(l,fn)=>{const e=document.createElement('button');e.type='button';e.className='btn';e.textContent=l;e.onclick=fn;b.append(e);return e;};
+  if(lexStack.length>1)add('← '+lexStack[lexStack.length-2],()=>{lexStack.pop();lexOpen(lexStack[lexStack.length-1],true);});
+  const f=add('Fermer',()=>d.close());
+  if(!d.open)d.showModal();
+  d.scrollTop=0;f.focus({preventScroll:true});
+}
+// Ouvre la fiche d'une arme ou d'une armure depuis le lexique
+function lexGo(v,i){
+  const d=document.getElementById('lexd');if(d.open)d.close();
+  showMain(v);
+  if(v==='armes'){
+    document.getElementById('ars_search').value='';document.getElementById('ars_group').value='';
+    arsSel=-1;arsRenderList();arsOpen(i);
+  }else{CATS[v].setGroup('');CATS[v].open(i);}
+  const it=document.querySelector(`#${v==='armes'?'ars':v}_list .ars-item[data-i="${i}"]`);if(it&&!arsNarrow.matches)it.scrollIntoView({block:'center'});
+}
+document.addEventListener('click',e=>{
+  const l=e.target.closest('.lx'),g=e.target.closest('[data-go]');
+  if(l)lexOpen(l.dataset.lx);else if(g)lexGo(g.dataset.go,+g.dataset.i);
+  else if(e.target.id==='lexd')e.target.close();
+});
+
 // Catalogue générique : liste + fiche (à droite sur grand écran, sous la ligne sur téléphone)
 // o : items, groups [[clé,titre]], right(item), text(item), card(item), vide, picker, head()
 const CATS={};
@@ -2642,6 +2790,7 @@ function makeCat(id,o){
       if(on&&arsNarrow.matches)b.insertAdjacentHTML('afterend',card);
     });
     $('side').innerHTML=arsNarrow.matches?'':(card||`<div class="ars-empty">${o.vide}</div>`);
+    if(w)lexify((arsNarrow.matches?$('list'):$('side')).querySelector('.ars-card'),o.self?w.nom:'');
   };
   c.setGroup=g=>{c.grp=g;c.sel=-1;$('search').value='';if(sel)sel.value=g;c.render();};
   arsNarrow.addEventListener('change',c.show);
@@ -2667,6 +2816,11 @@ function armureAdd(i,b){
   renderArmors();markUnsaved();catAdded(b);
 }
 
+makeCat('lexique',{
+  self:true,items:LEX,groups:LEX_G,tous:'Tous les mots-clés',vide:'Choisis un mot-clé dans la liste pour voir sa signification.',
+  right:w=>w.p?'p. '+w.p:'',text:w=>[w.nom,...w.al].join(' '),
+  card:w=>`<h3>${w.nom}</h3><div class="ars-sub">${LEX_G.find(g=>g[0]===w.g)[1]}</div>`+lexBody(w)
+});
 const EQUIP_N=Object.fromEntries(EQUIP_G.map(g=>[g[0],g]));
 makeCat('equip',{
   items:EQUIP.map(a=>({g:a[0],nom:a[1],prix:a[2],enc:a[3],dispo:a[4],cont:a[5],note:a[6]})),
@@ -2751,8 +2905,7 @@ function rgCards(q,n){
   const w=rgWords(q);if(!w.length)return [];
   const all=[
     ...ARS_W.map(a=>[a.nom,`Arme ${a.nom} (${ARS_G[a.g][0]}, ${a.mains} main${a.mains>1?'s':''}) : dégâts ${a.deg}, ${arsMelee(a)?'allonge':'portée'} ${a.port}, enc ${a.enc}, prix ${a.prix}, ${a.dispo}, ${a.q.join(', ')||'aucun atout'}${a.g==='pou'||a.g==='ing'?', Poudre noire, Dévastatrice':''}. ${a.note} (livre p. ${arsMelee(a)?294:295})`]),
-    ...Object.entries(ARS_Q).map(([k,v])=>[k,`${v[0]==='a'?'Atout':'Défaut'} d'arme ${k} : ${v[1]} (livre p. 297-299)`]),
-    ...Object.entries(ARM_Q).map(([k,v])=>[k,`${v[0]==='a'?'Atout':'Défaut'} d'armure ${k} : ${v[1]} (livre p. 300)`]),
+    ...LEX.map(x=>[x.nom,`${x.nom} (${LEX_G.find(g=>g[0]===x.g)[1]}) : ${x.def}${x.p?` (livre p. ${x.p})`:''}`]),
     ...ARMURES.map(a=>[a[1],`Armure ${a[1]} : ${a[7]} PA, ${a[6]}, enc ${a[3]}, prix ${a[2]}, ${a[4]}, pénalité ${a[5]||'aucune'}, ${a[8]||'aucun atout'} (livre p. 300-301)`]),
     ...EQUIP.map(a=>[a[1],`Équipement ${a[1]} : prix ${a[2]}, enc ${a[3]}, ${a[4]}${a[5]?', contenu '+a[5]:''}. ${a[6]} (livre p. ${EQUIP_N[a[0]][2]})`]),
     ...SORTS.map(a=>[a.nom,`Sort ${a.nom} (${DOM_N[a.g].nom}) : NI ${a.ni}, portée ${a.por}, cible ${a.cib}, durée ${a.dur}. ${a.ef} (livre p. ${a.p})`])
@@ -2812,6 +2965,7 @@ async function rgAsk(q){
     msgs[0]={role:'user',content:RG_RULES+'\n\n'+msgs[0].content};
     const res=await RG.sample(msgs,{signal:ctl.signal,cache:false,modelTier:'default',tools:rgTools(),onText:({text})=>{part=text;a.innerHTML=rgHTML(text);}});
     a.innerHTML=rgHTML(res.text)+(res.truncated?'<p><i>Réponse coupée.</i></p>':'');
+    lexify(a);
     RG.hist.push({q,a:res.text});
   }catch(e){
     const c=e&&e.code;
