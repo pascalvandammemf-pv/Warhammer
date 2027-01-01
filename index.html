@@ -443,7 +443,7 @@ select{cursor:pointer}
 
 /* ═══ PAGE JOUEUR ═══ */
 .pj-back,.joueur [data-mj]{display:none}
-.joueur .pj-back{display:block;margin-bottom:12px}
+.joueur .pj-back{display:none;margin-bottom:12px}
 .joueur{padding:8px}
 .joueur .outer-frame{border-width:3px;padding:3px}
 .joueur .parchment{padding:14px}
@@ -817,6 +817,29 @@ body:not(.joueur) #view-perso [style*="1fr 80px 55px 75px 80px 24px"]{grid-templ
 @media screen and (max-width:700px){.parchment .talent-row{display:flex!important;flex-wrap:wrap;gap:4px;margin-bottom:10px}.parchment .talent-row input:nth-of-type(1){flex:1 1 0!important;width:0!important;min-width:0}.parchment .talent-row input:nth-of-type(2){flex:0 0 52px!important;width:52px!important}.parchment .talent-row input:nth-of-type(3){order:5;flex:1 0 100%!important;width:100%!important}}
 input.car-ok{outline:2px solid #8b1a10;outline-offset:-2px}
 </style>
+<style id="tel">
+@media screen and (max-width:700px){
+#view-perso .section{min-width:0}
+#tab-general>div[style*="180px"]{grid-template-columns:minmax(0,1fr)!important}
+#view-perso .grid2>*,#view-perso .grid3>*{min-width:0}
+#view-perso .grid2 input,#view-perso .grid3 input{width:100%;min-width:0;box-sizing:border-box}
+/* caractéristiques : une ligne par caractéristique */
+#tab-carac .carac-table{display:flex}
+#tab-carac .carac-table thead,#tab-carac .carac-table tbody{display:flex;min-width:0}
+#tab-carac .carac-table thead{flex:0 0 46px}#tab-carac .carac-table tbody{flex:1}
+#tab-carac .carac-table tr{display:flex;flex-direction:column;flex:1 1 0;min-width:0}
+#tab-carac .carac-table th,#tab-carac .carac-table td{height:46px;width:auto!important;display:flex;align-items:center;justify-content:center;box-sizing:border-box;overflow:hidden;padding:1px!important}
+#tab-carac .carac-table tr>:first-child{font-size:12px!important;line-height:1.1;text-align:center}
+#tab-carac .carac-table td input{width:100%;min-width:0;height:100%}
+#tab-xp .carac-table th,#tab-xp .carac-table td,#view-perso .cost-table th,#view-perso .cost-table td{padding:3px 2px!important;font-size:12px!important;overflow-wrap:anywhere}
+#tab-xp .carac-table .btn{padding:4px!important;min-width:0;font-size:13px}
+#view-perso .skills-cols{grid-template-columns:minmax(0,1fr)!important}
+#view-perso .skills-cols>div{min-width:0}
+#view-perso .skills-cols>div+div>.skills-header{display:none}
+#view-perso .skill-row,#view-perso .skills-header{grid-template-columns:minmax(0,1fr) 46px 38px 36px 42px!important;gap:3px!important}
+#view-perso .skill-row>*,#view-perso .skills-header>*{min-width:0;overflow-wrap:anywhere}
+}
+</style>
 </head>
 <body>
 <div class="sheet">
@@ -1003,7 +1026,7 @@ input.car-ok{outline:2px solid #8b1a10;outline-offset:-2px}
             <td><input type="number" id="fm_i" value="0" onchange="calcCarac();markUnsaved()"></td>
             <td><input type="number" id="soc_i" value="0" onchange="calcCarac();markUnsaved()"></td>
           </tr>
-          <tr><td class="row-label">+ Augmentations</td>
+          <tr><td class="row-label">+ Augm.</td>
             <td><input type="number" id="cc_a" value="0" onchange="calcCarac();markUnsaved()"></td>
             <td><input type="number" id="ct_a" value="0" onchange="calcCarac();markUnsaved()"></td>
             <td><input type="number" id="f_a" value="0" onchange="calcCarac();markUnsaved()"></td>
@@ -5026,13 +5049,13 @@ cb$('pjd').addEventListener('close',()=>{if(PT){PT=null;if(cb$('view-fiche').cla
 cb$('pj_box').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)pjTest(b.dataset.t,+b.dataset.v,b.dataset.d);});
 if(PJ){
   document.body.classList.add('joueur');document.title='Ma fiche — Warhammer';
-  const ok=['fiche','armes','armures','equip','sorts','lexique'];
-  document.querySelectorAll('.main-tab').forEach(b=>{b.hidden=!ok.includes(b.dataset.view);if(b.dataset.view==='lexique')b.textContent='Règles';});
+  const ok=['perso','fiche','armes','armures','equip','sorts','lexique'];
+  document.querySelectorAll('.main-tab').forEach(b=>{b.hidden=!ok.includes(b.dataset.view);if(b.dataset.view==='lexique')b.textContent='Règles';if(b.dataset.view==='perso')b.textContent='Ma fiche';if(b.dataset.view==='fiche')b.textContent='Fiche simplifiée';});
   cb$('lexique_titre').textContent='Règles';cb$('lexique_group').querySelector('[value=trait]').remove();
 }
 
 loadAll();
-if(PJ)showMain('fiche');
+if(PJ)showMain('perso');
 </script>
 </body>
 </html>
