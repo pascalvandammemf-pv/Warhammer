@@ -840,6 +840,18 @@ input.car-ok{outline:2px solid #8b1a10;outline-offset:-2px}
 #view-perso .skill-row>*,#view-perso .skills-header>*{min-width:0;overflow-wrap:anywhere}
 }
 </style>
+<style id="jets">@media screen{
+.de-aide{margin:0 0 8px;text-align:center;font-style:italic;font-size:15px;color:var(--ink2)}
+#view-perso .skill-name[role=button],#tab-carac thead th[role=button]{cursor:pointer}
+#view-perso .skill-name[role=button]:not(:empty)::after{content:" 🎲";font-size:.8em}
+#view-perso .skill-name[role=button]:not(:empty){padding:7px 0;text-decoration:underline dotted;text-underline-offset:3px}
+#tab-carac thead th[role=button]::after{content:"🎲";display:block;font-size:11px;line-height:1.2}
+#view-perso .skill-name[role=button]:active,#tab-carac thead th[role=button]:active{background:#7a1a10;color:#f4e6c1}
+}@media print{.de-aide{display:none}}</style>
+<style id="pdf">.pdf-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid rgba(196,162,68,.5)}
+.pdf-r span{flex:1 1 180px;min-width:0;overflow-wrap:anywhere;font-size:16px}.pdf-r small{opacity:.7}
+.pdf-add{display:inline-block;margin-top:8px;cursor:pointer;position:relative}.pdf-add input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.pdf-n{font-size:13px;font-style:italic;margin:6px 0 0}</style>
 </head>
 <body>
 <div class="sheet">
@@ -1011,6 +1023,7 @@ input.car-ok{outline:2px solid #8b1a10;outline-offset:-2px}
     <div id="tab-carac" class="panel tab-section">
     <div class="section">
       <div class="section-title">Caractéristiques</div>
+      <p class="de-aide no-print">Touche une caractéristique 🎲 pour lancer les dés.</p>
       <table class="carac-table">
         <thead><tr><th style="width:110px"></th><th>CC</th><th>CT</th><th>F</th><th>E</th><th>I</th><th>Ag</th><th>Dex</th><th>Int</th><th>FM</th><th>Soc</th></tr></thead>
         <tbody>
@@ -1110,6 +1123,7 @@ input.car-ok{outline:2px solid #8b1a10;outline-offset:-2px}
   <div id="tab-comp" class="panel tab-section">
     <div class="section">
       <div class="section-title">Compétences de Base</div>
+      <p class="de-aide no-print">Touche le nom d'une compétence 🎲 pour lancer les dés.</p>
       <div class="skills-cols">
         <div>
           <div class="skills-header"><span>Compétence</span><span style="text-align:center">Carac.</span><span style="text-align:center">Aug.</span><span style="text-align:center">Total</span><span style="text-align:center" class="no-print">Coût+1</span></div>
@@ -2087,7 +2101,7 @@ function gCV(n){const m={CC:'cc',CT:'ct',F:'f',E:'e',I:'i',Ag:'ag',Dex:'dex',Int
 function skHTML(sk,pfx,idx){
   const base=gCV(sk.car),aug=sk.aug||0,cost=getCost(aug,'comp');
   return `<div class="skill-row">
-    <span class="skill-name">${sk.name}</span>
+    <span class="skill-name" role="button" tabindex="0">${sk.name}</span>
     <span class="skill-carac">${sk.car}(${base})</span>
     <input type="number" value="${aug}" min="0" style="width:100%;font-size:10px;text-align:center"
       onchange="${pfx}[${idx}].aug=parseInt(this.value)||0;rSR(this,${base});markUnsaved();carRender()">
@@ -4608,12 +4622,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('.gr-sk');if(!b)r
 
 // ── CARNET DE CAMPAGNE ──
 const CN_T={
+  sc:{t:'Scènes',un:'Nouvelle scène',nom:'Titre de la scène',vide:'Scène sans titre',f:[['etat','État',['À jouer','Jouée']],['lieu','Où elle se passe','ligne'],['notes','Déroulement et secrets','texte']]},
   s:{t:'Séances',un:'Nouvelle séance',nom:'Titre de la séance',vide:'Séance sans titre',f:[['date','Date','date'],['notes','Ce qui s\'est passé','texte'],['suite','À préparer pour la prochaine fois','ligne']]},
   p:{t:'PNJ',un:'Nouveau PNJ',nom:'Nom du PNJ',vide:'PNJ sans nom',f:[['role','Rôle ou métier','ligne'],['lieu','Où le trouver','ligne'],['att','Attitude envers le groupe',['Inconnue','Allié','Neutre','Méfiant','Hostile','Mort']],['notes','Notes et secrets','texte']]},
   l:{t:'Lieux',un:'Nouveau lieu',nom:'Nom du lieu',vide:'Lieu sans nom',f:[['type','Type de lieu','ligne'],['notes','Description et secrets','texte']]},
   q:{t:'Quêtes',un:'Nouvelle quête',nom:'Titre de la quête',vide:'Quête sans titre',f:[['etat','État',['En cours','Pas commencée','Réussie','Échouée','Abandonnée']],['qui','Donnée par','ligne'],['gain','Récompense','ligne'],['notes','Notes','texte']]}
 };
-let CN={s:[],p:[],l:[],q:[]},cnCat='s',cnSel=null,cnTimer,cnWarn=false;
+let CN={sc:[],s:[],p:[],l:[],q:[]},cnCat='s',cnSel=null,cnTimer,cnWarn=false;
 function cnClean(x){const o={};Object.keys(CN_T).forEach(k=>{o[k]=(Array.isArray(x&&x[k])?x[k]:[]).filter(e=>e&&typeof e==='object').map(e=>{const n={id:/^\w+$/.test(e.id)?e.id:enUid(),nom:String(e.nom||'')};CN_T[k].f.forEach(f=>{n[f[0]]=String(e[f[0]]||'');});if(k==='p')n.prof=String(e.prof||'');if(k==='s'){n.px=parseInt(e.px)||0;n.don=(Array.isArray(e.don)?e.don:[]).map(String);}return n;});});return o;}
 try{CN=cnClean(JSON.parse(localStorage.getItem('wfrp_carnet')));}catch(e){}
 function cnStore(){clearTimeout(cnTimer);cnTimer=0;try{localStorage.setItem('wfrp_carnet',JSON.stringify(CN));cnWarn=false;return true;}catch(e){if(!cnWarn){cnWarn=true;say("Le carnet n'a pas pu être enregistré : le navigateur n'a plus de place. Copie ton texte avant de fermer la page.");}return false;}}
@@ -4621,7 +4636,7 @@ window.addEventListener('pagehide',()=>{if(cnTimer)cnStore();});
 const cnFind=id=>{for(const k in CN){const e=CN[k].find(x=>x.id===id);if(e)return [k,e];}return null;};
 const cnDate=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d.split('-').reverse().join('/'):'';
 const cnNom=(k,e)=>e.nom.trim()||CN_T[k].vide;
-const cnRight=(k,e)=>k==='s'?cnDate(e.date):k==='p'?e.att:k==='q'?e.etat:e.type;
+const cnRight=(k,e)=>k==='s'?cnDate(e.date):k==='p'?e.att:k==='q'||k==='sc'?e.etat:e.type;
 function cnToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function cnOpen(){cnTabs();cnList();}
 function cnTabs(){
@@ -4653,13 +4668,13 @@ function cnCard(){
   const [k,e]=f,T=CN_T[k],c=document.createElement('div');c.className='ars-card cn-card';
   c.innerHTML=`<label for="cn_nom">${T.nom}</label><input type="text" class="ti" id="cn_nom" data-f="nom" value="${arsEsc(e.nom)}">`+T.f.map(([n,l,t])=>`<label for="cn_${n}">${l}</label>`+(Array.isArray(t)?`<select id="cn_${n}" data-f="${n}">${t.map(o=>`<option${o===e[n]?' selected':''}>${o}</option>`).join('')}</select>`:t==='texte'?`<textarea id="cn_${n}" data-f="${n}">${arsEsc(e[n])}</textarea>`:`<input type="${t==='date'?'date':'text'}" id="cn_${n}" data-f="${n}" value="${arsEsc(e[n])}">`)).join('')+
     (k==='p'?`<label for="cn_prof">Profil de combat</label><select id="cn_prof" data-f="prof"><option value="">Aucun</option>${EN_G.map(([g,t])=>{const l=ENS.filter(x=>x.g===g);return l.length?`<optgroup label="${t}">${l.map(x=>`<option value="${arsEsc(x.id)}"${x.id===e.prof?' selected':''}>${arsEsc(x.nom)}</option>`).join('')}</optgroup>`:'';}).join('')}</select>`:'')+
-    '<div id="cn_px"></div><div id="cn_men"></div>'+
+    '<div id="cn_doc"></div><div id="cn_px"></div><div id="cn_men"></div>'+
     `<div class="en-act">${k==='p'?'<button class="btn main" onclick="cnFight()">Au combat</button>':''}<button class="btn btn-danger" onclick="cnDel()">Supprimer</button><span class="ars-ok" id="cn_ok" role="status">Enregistré automatiquement</span></div>`;
   c.oninput=ev=>{const n=ev.target.dataset.f;if(!n)return;e[n]=ev.target.value;clearTimeout(cnTimer);cnTimer=setTimeout(cnStore,400);
     const b=cb$('cn_list').querySelector(`[data-id="${e.id}"]`);if(b){b.children[0].textContent=cnNom(k,e);b.children[1].textContent=cnRight(k,e)||'';}
     if(n==='nom')cnMen(k,e);};
   if(arsNarrow.matches)row.after(c);else side.append(c);
-  if(k==='s')cnPx(e);cnMen(k,e);
+  if(k==='s')cnPx(e);cnMen(k,e);cnDocs(e);
 }
 // Où ce nom est-il cité ailleurs dans le carnet ?
 function cnMen(k,e){
@@ -4668,7 +4683,52 @@ function cnMen(k,e){
   Object.keys(CN_T).forEach(c=>cnSorted(c).forEach(x=>{if(x!==e&&re.test(arsNorm(x.nom+' \n '+CN_T[c].f.map(f=>x[f[0]]).join(' \n '))))l.push(x);}));
   if(l.length)b.innerHTML='<p class="lex-src" style="margin-top:12px">Cité dans</p><div class="lex-w">'+l.map(x=>`<button type="button" onclick="cb$('cn_search').value='';cnSel=null;cnShow('${x.id}')">${arsEsc(cnNom(cnFind(x.id)[0],x))}</button>`).join('')+'</div>';
 }
-function cnDel(){const f=cnFind(cnSel);ask('Supprimer « '+cnNom(f[0],f[1])+' » du carnet ?','Supprimer',()=>{CN[f[0]]=CN[f[0]].filter(x=>x!==f[1]);cnSel=null;cnStore();cnOpen();});}
+function cnDel(){const f=cnFind(cnSel);ask('Supprimer « '+cnNom(f[0],f[1])+' » du carnet ? Ses PDF sont retirés aussi.','Supprimer',()=>{pdfPurge(f[1].id);CN[f[0]]=CN[f[0]].filter(x=>x!==f[1]);cnSel=null;cnStore();cnOpen();});}
+// PDF du MJ : gardés dans ce navigateur (IndexedDB), jamais envoyés ailleurs
+function pdfDb(mode,fn){
+  return new Promise((ok,ko)=>{
+    const o=indexedDB.open('wfrp_pdf',1);
+    o.onupgradeneeded=()=>o.result.createObjectStore('f',{keyPath:'id'});
+    o.onerror=()=>ko(o.error);
+    o.onsuccess=()=>{const t=o.result.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>{ok(q&&q.result);o.result.close();};t.onabort=t.onerror=()=>{ko(t.error);o.result.close();};};
+  });
+}
+const pdfTaille=n=>n<1048576?Math.max(1,Math.round(n/1024))+' Ko':(n/1048576).toFixed(1).replace('.',',')+' Mo';
+const pdfDe=async owner=>(await pdfDb('readonly',s=>s.getAll())).filter(x=>x.owner===owner).sort((a,b)=>a.nom.localeCompare(b.nom,'fr',{numeric:true}));
+async function cnDocs(e){
+  const b=cb$('cn_doc');if(!b)return;
+  b.innerHTML='<p class="lex-src" style="margin-top:12px">Documents PDF</p><div class="pdf-l"></div><label class="btn pdf-add">+ Ajouter des PDF<input type="file" accept="application/pdf,.pdf" multiple></label><p class="pdf-n">Ils restent dans ce navigateur, sur cet ordinateur. La sauvegarde complète ne les contient pas : garde tes fichiers d\'origine.</p>';
+  b.oninput=ev=>ev.stopPropagation();
+  b.querySelector('input').onchange=async ev=>{
+    const fs=[...ev.target.files],non=[];ev.target.value='';
+    for(const f of fs){
+      if(f.type!=='application/pdf'&&!/\.pdf$/i.test(f.name)){non.push(f.name+' (pas un PDF)');continue;}
+      try{await pdfDb('readwrite',s=>s.put({id:enUid(),owner:e.id,nom:f.name,taille:f.size,blob:f.slice(0,f.size,'application/pdf')}));}
+      catch(x){non.push(f.name+' (pas assez de place)');}
+    }
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    if(non.length)say('Non ajouté : '+non.join(', '));
+    cnDocs(e);
+  };
+  let l;const box=b.querySelector('.pdf-l');
+  try{l=await pdfDe(e.id);}catch(x){box.textContent='Ce navigateur ne permet pas de garder des fichiers ici.';b.querySelector('.pdf-add').hidden=true;return;}
+  l.forEach(d=>{
+    const row=document.createElement('div');row.className='pdf-r';
+    row.innerHTML=`<span>${arsEsc(d.nom)} <small>${pdfTaille(d.taille)}</small></span><button type="button" class="btn">${window.claude?'Télécharger':'Ouvrir'}</button><button type="button" class="btn btn-danger" aria-label="Retirer ${arsEsc(d.nom)}">Retirer</button>`;
+    const [o,x]=row.querySelectorAll('button');
+    o.onclick=()=>pdfOpen(d);
+    x.onclick=()=>ask('Retirer « '+d.nom+' » du carnet ? Ton fichier d\'origine n\'est pas touché.','Retirer',()=>{pdfDb('readwrite',s=>s.delete(d.id)).then(()=>cnDocs(e));});
+    box.append(row);
+  });
+}
+async function pdfOpen(d){
+  if(window.claude){
+    if(dlCap){try{await dlCap.save({filename:d.nom,data:d.blob});return;}catch(x){}}
+    say("Impossible de télécharger ici. Ouvre l'application depuis GitHub pour lire tes PDF.");return;
+  }
+  const u=URL.createObjectURL(d.blob),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(u),6e5);
+}
+function pdfPurge(owner){pdfDe(owner).then(l=>l.forEach(d=>pdfDb('readwrite',s=>s.delete(d.id)))).catch(()=>{});}
 function cnFight(){
   const e=cnFind(cnSel)[1],b=enGet(e.prof);if(!b){cb$('cn_ok').textContent='Choisis d\'abord un profil de combat.';return;}
   cb$('cn_ok').textContent=cbAddMany([[Object.assign({},b,{nom:cnNom('p',e),mineur:false}),1]])+' au combat';
@@ -5054,6 +5114,18 @@ if(PJ){
   cb$('lexique_titre').textContent='Règles';cb$('lexique_group').querySelector('[value=trait]').remove();
 }
 
+// Lancer depuis les listes de la fiche
+document.querySelectorAll('#tab-carac thead th').forEach(h=>{if(h.textContent.trim()){h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-label','Lancer les dés : '+h.textContent.trim());}});
+function ficheJet(el){
+  const row=el.closest('.skill-row');
+  if(row){const n=el.textContent.trim(),car=row.querySelector('.skill-carac').textContent.split('(')[0];
+    if(n)pjTest(n,gCV(car)+(parseInt(row.querySelector('input').value)||0));return;}
+  const l=el.textContent.trim(),v=gCV(l),k=GR_CAR.find(c=>c[2]===l);
+  pjTest(k&&k[1]?k[1]:l,v);
+}
+const FJ='.skill-name[role=button],#tab-carac thead th[role=button]';
+cb$('view-perso').addEventListener('click',e=>{const t=e.target.closest(FJ);if(t)ficheJet(t);});
+cb$('view-perso').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches(FJ)){e.preventDefault();ficheJet(e.target);}});
 loadAll();
 if(PJ)showMain('perso');
 </script>
